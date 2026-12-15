@@ -3841,14 +3841,6 @@ msgstr ""
 msgid "See tools"
 msgstr "Vedi gli strumenti"
 
-#: .\tools\templates\tools\include\drose_awakening_desktop_gate.html
-msgid "Desktop only for now"
-msgstr "Per ora solo da computer"
-
-#: .\tools\templates\tools\include\drose_awakening_desktop_gate.html
-msgid "Gadly is available on desktop while we finish the phone layout. Please open gadly.it on a computer."
-msgstr "Gadly è disponibile da computer mentre finiamo il layout sul telefono. Apri gadly.it da un PC."
-
 #: .\tools\templates\tools\drose_awakening_privacy.html:8
 msgid "Privacy policy for Gadly digital products and this site."
 msgstr "Informativa privacy per i prodotti digitali Gadly e questo sito."

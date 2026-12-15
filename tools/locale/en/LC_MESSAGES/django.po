@@ -3577,14 +3577,6 @@ msgstr ""
 msgid "See tools"
 msgstr ""
 
-#: .\tools\templates\tools\include\drose_awakening_desktop_gate.html
-msgid "Desktop only for now"
-msgstr ""
-
-#: .\tools\templates\tools\include\drose_awakening_desktop_gate.html
-msgid "Gadly is available on desktop while we finish the phone layout. Please open gadly.it on a computer."
-msgstr ""
-
 #: .\tools\templates\tools\drose_awakening_privacy.html:8
 #, fuzzy
 #| msgid "Drose Drone Services"
