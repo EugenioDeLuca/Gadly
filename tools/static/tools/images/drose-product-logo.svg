@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Drose">
+  <defs>
+    <linearGradient id="skyBands" x1="64" y1="6" x2="64" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1f3a"/>
+      <stop offset="22%" stop-color="#1557a0"/>
+      <stop offset="42%" stop-color="#1fa0d4"/>
+      <stop offset="58%" stop-color="#3ad0c4"/>
+      <stop offset="74%" stop-color="#ff9a3c"/>
+      <stop offset="100%" stop-color="#ffd089"/>
+    </linearGradient>
+    <radialGradient id="sunCore" cx="64" cy="54" r="17" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff7d2"/>
+      <stop offset="45%" stop-color="#ffcc33"/>
+      <stop offset="100%" stop-color="#ff7a00"/>
+    </radialGradient>
+    <clipPath id="disk">
+      <circle cx="64" cy="64" r="54"/>
+    </clipPath>
+  </defs>
+  <circle cx="64" cy="64" r="57" fill="#efe0c8" stroke="#c9ae86" stroke-width="2.5"/>
+  <circle cx="64" cy="64" r="54" fill="url(#skyBands)"/>
+  <g clip-path="url(#disk)">
+    <circle cx="64" cy="54" r="15.5" fill="url(#sunCore)"/>
+    <circle cx="64" cy="54" r="15.5" fill="none" stroke="#ffe08a" stroke-width="2"/>
+    <path d="M10 76 C30 64 46 60 64 60 C82 60 98 64 118 76 V120 H10 Z" fill="#071525"/>
+    <path d="M10 76 C30 65 46 61.5 64 61.5 C82 61.5 98 65 118 76" fill="none" stroke="#ffb84d" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

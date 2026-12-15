@@ -1,0 +1,85 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="UTF-8">
+  {% include "tools/include/drose_awakening_app_head.html" %}
+  <title>Gadly - {% trans "Privacy" %}</title>
+  <meta name="description" content="{% trans 'Privacy policy for Gadly digital products and this site.' %}">
+  {% include "tools/include/gadly_seo.html" with seo_title="Gadly - Privacy" seo_description="Privacy policy for Gadly digital products and this site." %}
+
+  {% include "tools/include/drose_fonts_boot.html" %}
+  <link rel="stylesheet" href="{% static 'tools/css/drose-awakening.css' %}?v=1059">
+</head>
+<body class="drose-awake da-doc-page da-doc-page--privacy da-doc-page--legal">
+  <div class="da-wrap da-wrap--short">
+    <div class="da-panel da-panel--doc">
+      {% include "tools/include/drose_awakening_nav.html" %}
+
+      <article class="da-doc" aria-label="{% trans 'Privacy' %}">
+        <div class="da-doc-inner">
+          <header class="da-privacy-intro">
+            <p class="da-doc-cat">{% trans "Legal" %}</p>
+            <h1>{% trans "Privacy" %}</h1>
+            <p class="da-doc-updated">
+              <span class="da-doc-updated__label">{% trans "Updated on" %}</span>
+              <span class="da-doc-updated__date">{% now "d.m.Y" %}</span>
+            </p>
+          </header>
+
+          <div class="da-privacy-grid">
+            <section>
+              <h2>{% trans "Controller" %}</h2>
+              <p>
+                {% blocktrans trimmed %}Gadly (gadly.it) is the controller of the data described here. We use it to run the site and sell digital PDF kits. Contact:{% endblocktrans %}
+                <a class="da-privacy-foot__link" href="mailto:info@gadly.it">info@gadly.it</a>.
+              </p>
+            </section>
+
+            <section>
+              <h2>{% trans "Scope" %}</h2>
+              <p>{% trans "This policy covers Gadly public pages, interest lists, checkout, and PDF download access." %}</p>
+            </section>
+
+            <section>
+              <h2>{% trans "Data we collect" %}</h2>
+              <p>{% trans "Your email when you preorder or buy; payment status and a personal access token after purchase; technical logs needed to run the service; messages you send from Contact." %}</p>
+            </section>
+
+            <section>
+              <h2>{% trans "Why we process it" %}</h2>
+              <p>{% trans "To confirm interest, take payment, deliver your PDF link, answer support, and keep the service secure. Legal bases: contract for purchases; consent or legitimate interest for the interest list and site operation; legal duties when they apply." %}</p>
+            </section>
+
+            <section>
+              <h2>{% trans "Payments (Stripe)" %}</h2>
+              <p>{% trans "Card data is processed by Stripe. Gadly keeps payment references and the email needed to unlock your download — not your full card number." %}</p>
+            </section>
+
+            <section>
+              <h2>{% trans "Retention" %}</h2>
+              <p>{% trans "Interest emails are kept until you ask deletion or the list is closed. Paid-access records are kept as long as needed for delivery, support, and accounting." %}</p>
+            </section>
+
+            <section>
+              <h2>{% trans "Cookies and session" %}</h2>
+              <p>{% trans "A session cookie may be used for language and download access after payment. Cookie-banner preferences may be stored locally. No advertising cookies here." %}</p>
+            </section>
+
+            <section>
+              <h2>{% trans "Your rights" %}</h2>
+              <p>{% trans "You can ask for access, correction, or deletion of your data where the law allows. Use Contact to write to us." %}</p>
+            </section>
+          </div>
+
+          <p class="da-privacy-foot da-privacy-foot--solo">
+            <a class="da-privacy-foot__link" href="{% url 'drose_awakening_contact' %}">{% trans "Contact" %}</a>
+          </p>
+        </div>
+      </article>
+
+      {% include "tools/include/drose_awakening_footer.html" %}
+    </div>
+  </div>
+</body>
+</html>

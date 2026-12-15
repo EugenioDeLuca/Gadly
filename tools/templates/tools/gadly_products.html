@@ -1,0 +1,140 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="UTF-8">
+  {% include "tools/include/drose_awakening_app_head.html" with da_tab_favicon_cat=initial_product.category_key|default:products.0.category_key %}
+  <title>Gadly - {% if browser_kind == 'bundles' and not initial_product %}{% trans "Bundles" %}{% elif initial_product %}{{ initial_product.name }}{% else %}{% trans "Tools" %}{% endif %}</title>
+  <meta name="description" content="{% if initial_product %}{{ initial_product.blurb }}{% else %}{% trans 'Gadly products: paid digital tools for everyday life, one clear focus at a time.' %}{% endif %}">
+  {% include "tools/include/gadly_seo.html" with seo_title="Gadly" seo_description="Gadly products: paid digital tools for everyday life, one clear focus at a time." seo_og_type="website" %}
+
+  {% include "tools/include/drose_fonts_boot.html" %}
+  <link rel="stylesheet" href="{% static 'tools/css/drose-awakening.css' %}?v=1059">
+</head>
+<body class="drose-awake da-doc-page da-doc-page--privacy da-doc-page--products-browser"{% if browser_kind == 'bundles' %} data-da-browser="bundles"{% endif %}{% if initial_slug %} data-da-product-start="{{ initial_slug }}"{% endif %}{% if initial_product.category_key %} data-da-wm-cat="{{ initial_product.category_key }}"{% elif products.0.category_key %} data-da-wm-cat="{{ products.0.category_key }}"{% endif %} data-da-product-url-pattern="{% url product_url_name slug='__SLUG__' %}">
+  <div class="da-wrap da-wrap--short">
+    <div class="da-panel da-panel--doc">
+      {% include "tools/include/drose_awakening_nav.html" %}
+
+      <div class="da-product-browser">
+        <div class="da-product-rail" data-da-product-rail tabindex="0" aria-label="{% if browser_kind == 'bundles' %}{% trans 'Bundles' %}{% else %}{% trans 'Tools' %}{% endif %}">
+          {% for product in products %}
+          <article class="da-product-slide{% if initial_slug == product.slug or not initial_slug and forloop.first %} is-active{% endif %}" id="product-{{ product.slug }}" data-da-product-slug="{{ product.slug }}"{% if product.category_key %} data-da-product-cat="{{ product.category_key }}"{% endif %} aria-label="{{ product.name }}"{% if initial_slug == product.slug or not initial_slug and forloop.first %} aria-hidden="false"{% else %} aria-hidden="true"{% endif %}>
+            <div class="da-product-slide__inner">
+              <div class="da-product-slide__copy">
+              {% if product.category %}
+              <p class="da-product-brochure__cat{% if product.category_key %} da-product-brochure__cat--{{ product.category_key }}{% endif %}"><span class="da-product-brochure__cat-label">{{ product.category }}</span></p>
+              {% endif %}
+              <h1 class="da-product-brochure__title">{{ product.name }}</h1>
+
+              {% if product.price_label %}
+              <p class="da-product-brochure__price">{{ product.price_label }}</p>
+              {% if product.save_label %}
+              <p class="da-product-brochure__save">{{ product.save_label }}</p>
+              {% endif %}
+              {% if product.format_label %}
+              <p class="da-product-brochure__format">{{ product.format_label }}</p>
+              {% endif %}
+              {% endif %}
+
+              {# Una frase = una riga (punto → a capo) #}
+              {% if product.blurb_lines %}
+              <p class="da-product-brochure__desc da-privacy-split">
+                {% for line in product.blurb_lines %}<span>{{ line }}</span>{% endfor %}
+              </p>
+              {% elif product.blurb %}
+              <p class="da-product-brochure__desc">{{ product.blurb }}</p>
+              {% endif %}
+
+              {% if product.deliverables %}
+              <div class="da-product-brochure__box">
+                <p class="da-product-brochure__box-label">{% trans "What you receive" %}</p>
+                <p class="da-product-brochure__names{% if product.is_bundle %} da-product-brochure__names--bundle{% endif %}">
+                  <span class="da-product-brochure__names-inner">
+                  {% if product.is_bundle %}
+                  {% for item in product.deliverables %}
+                  <span class="da-product-brochure__name"><strong>{{ item.title }}</strong>{% if not forloop.last %}&nbsp;<span class="da-product-brochure__sep" aria-hidden="true">·</span>{% endif %}</span>{% if not forloop.last %} {% endif %}
+                  {% endfor %}
+                  {% else %}
+                  {% for item in product.deliverables %}
+                  {% if product.category_key == "productivity" and forloop.counter == 3 %}<br><span class="da-product-brochure__name-tail da-product-brochure__name-tail--row">{% elif product.category_key != "productivity" and forloop.revcounter == 2 %}<br><span class="da-product-brochure__name-tail">{% endif %}<span class="da-product-brochure__name"><strong>{{ item.title }}</strong>{% if not forloop.last %}{% if product.category_key == "productivity" and forloop.counter == 2 %}{% elif product.category_key != "productivity" and forloop.revcounter == 3 %}{% else %}&nbsp;<span class="da-product-brochure__sep" aria-hidden="true">·</span>{% endif %}{% endif %}</span>{% if not forloop.last %}{% if product.category_key == "productivity" and forloop.counter == 2 %}{% elif product.category_key != "productivity" and forloop.revcounter == 3 %}{% else %} {% endif %}{% endif %}{% if forloop.last %}</span>{% endif %}
+                  {% endfor %}
+                  {% endif %}
+                  </span>
+                </p>
+                {% if product.brochure_prose %}
+                <p class="da-product-brochure__prose">{{ product.brochure_prose }}</p>
+                {% endif %}
+              </div>
+              {% elif product.sections %}
+              <div class="da-product-brochure__box">
+                <p class="da-product-brochure__box-label">{% trans "In short" %}</p>
+                <p class="da-product-brochure__prose">
+                  {% for section in product.sections %}
+                  {% if section.body_lines %}{{ section.body_lines|join:" " }}{% else %}{{ section.body }}{% endif %}{% if not forloop.last %} {% endif %}
+                  {% endfor %}
+                </p>
+              </div>
+              {% endif %}
+              </div>
+
+              {% if product.has_pdf %}
+              <div class="da-product-brochure__cta-stack">
+                <div class="da-product-brochure__cta-wrap">
+                  <p class="da-product-brochure__cta">
+                    {% if product.can_download %}
+                    <a class="da-privacy-foot__link" href="{% url product_pdf_url_name slug=product.slug %}">{% trans "Download the PDF" %}</a>
+                    {% else %}
+                    <a class="da-privacy-foot__link" href="{% url product_checkout_url_name slug=product.slug %}">{% if product.status == 'live' %}{% blocktrans with price=product.price_label %}Buy - {{ price }}{% endblocktrans %}{% else %}{% blocktrans with price=product.price_label %}Preorder - {{ price }}{% endblocktrans %}{% endif %}</a>
+                    {% endif %}
+                  </p>
+                </div>
+                {% if not product.can_download %}
+                <p class="da-product-brochure__preview">
+                  <a href="{% url product_preview_url_name slug=product.slug %}">{% trans "Preview" %}</a>
+                </p>
+                {% endif %}
+              </div>
+              {% endif %}
+            </div>
+          </article>
+          {% empty %}
+          <article class="da-product-slide">
+            <div class="da-product-slide__inner">
+              <p class="da-product-brochure__desc">{% trans "New tools will appear here." %}</p>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+
+        <div class="da-product-arrows" aria-label="{% trans 'Browse products' %}">
+          <button type="button" class="da-product-arrow" data-da-product-prev aria-label="{% trans 'Previous product' %}">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+              <path d="M15.5 4.5L8 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="da-product-dots" role="tablist" aria-label="{% trans 'Tool position' %}">
+            {% for product in products %}
+            <button
+              type="button"
+              class="da-product-dot"
+              data-da-product-dot="{{ forloop.counter0 }}"
+              aria-label="{{ product.name }}"
+              aria-current="{% if initial_slug == product.slug or not initial_slug and forloop.first %}true{% else %}false{% endif %}"
+            ></button>
+            {% endfor %}
+          </div>
+          <button type="button" class="da-product-arrow" data-da-product-next aria-label="{% trans 'Next product' %}">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+              <path d="M8.5 4.5L16 12l-7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {% include "tools/include/drose_awakening_footer.html" %}
+    </div>
+  </div>
+  <script src="{% static 'tools/js/gadly-products.js' %}?v=52" defer></script>
+</body>
+</html>

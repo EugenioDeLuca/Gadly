@@ -1,0 +1,94 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="UTF-8">
+  {% include "tools/include/drose_awakening_app_head.html" with da_tab_favicon_cat=product.category_key %}
+  <title>Gadly - {{ product.name }}</title>
+  <meta name="description" content="{{ product.blurb }}">
+
+  {% include "tools/include/drose_fonts_boot.html" %}
+  <link rel="stylesheet" href="{% static 'tools/css/drose-awakening.css' %}?v=1059">
+  {% if product_prev %}
+  <link rel="prefetch" href="{% url product_url_name slug=product_prev.slug %}">
+  {% endif %}
+  {% if product_next %}
+  <link rel="prefetch" href="{% url product_url_name slug=product_next.slug %}">
+  {% endif %}
+</head>
+<body class="drose-awake da-doc-page da-doc-page--privacy da-doc-page--product">
+  <div class="da-wrap da-wrap--short">
+    <div class="da-panel da-panel--doc">
+      {% include "tools/include/drose_awakening_nav.html" %}
+
+      <article class="da-doc" aria-label="{{ product.name }}">
+        <div class="da-doc-inner">
+          <header class="da-privacy-intro">
+            <h1>{{ product.name }}</h1>
+            {% if product.blurb_lines %}
+            <p class="da-products-lead da-privacy-split">
+              {% for line in product.blurb_lines %}
+              <span>{{ line }}</span>
+              {% endfor %}
+            </p>
+            {% else %}
+            <p class="da-products-lead">{{ product.blurb }}</p>
+            {% endif %}
+            {% if product.price_label %}
+            <p class="da-doc-updated da-product-price">{{ product.price_label }}{% if product.format_label %} · {{ product.format_label }}{% endif %}</p>
+            {% endif %}
+          </header>
+
+          {% if product.sections %}
+          <div class="da-privacy-grid">
+            {% for section in product.sections %}
+            <section>
+              <h2>{{ section.title }}</h2>
+              {% if section.body_lines %}
+              <p class="da-privacy-split">
+                {% for line in section.body_lines %}
+                <span>{{ line }}</span>
+                {% endfor %}
+              </p>
+              {% else %}
+              <p>{{ section.body }}</p>
+              {% endif %}
+            </section>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          {% if product.deliverables %}
+          <div class="da-privacy-grid da-product-deliverables">
+            <section>
+              <h2>{% trans "What you receive" %}</h2>
+              <p>{% trans "One PDF file. Inside you get:" %}</p>
+            </section>
+            {% for item in product.deliverables %}
+            <section>
+              <h2>{{ forloop.counter }}. {{ item.title }}</h2>
+              <p>{{ item.detail }}</p>
+            </section>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          {% if product.download_name %}
+          <p class="da-privacy-foot">
+            <a class="da-privacy-foot__link" href="{% url product.download_name %}">{% trans "Download the PDF" %}</a>
+          </p>
+          {% endif %}
+
+          <nav class="da-product-switch" aria-label="{% trans 'Browse products' %}">
+            <a class="da-product-switch__link" href="{% url product_url_name slug=product_prev.slug %}">{% trans "Previous" %}</a>
+            <p class="da-product-switch__pos">{{ product_position }} / {{ product_total }}</p>
+            <a class="da-product-switch__link" href="{% url product_url_name slug=product_next.slug %}">{% trans "Next" %}</a>
+          </nav>
+        </div>
+      </article>
+
+      {% include "tools/include/drose_awakening_footer.html" %}
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Drose">
+  <defs>
+    <linearGradient id="dawnSky" x1="64" y1="8" x2="64" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1a0a28"/>
+      <stop offset="35%" stop-color="#7a2a6a"/>
+      <stop offset="62%" stop-color="#ff7ab8"/>
+      <stop offset="82%" stop-color="#ffc4a0"/>
+      <stop offset="100%" stop-color="#fff4e8"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="64" cy="52" r="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff8e8"/>
+      <stop offset="55%" stop-color="#ffd08a"/>
+      <stop offset="100%" stop-color="#ff8a3a"/>
+    </radialGradient>
+    <clipPath id="disk">
+      <circle cx="64" cy="64" r="54"/>
+    </clipPath>
+  </defs>
+  <circle cx="64" cy="64" r="58" fill="#fff" opacity="0.9"/>
+  <circle cx="64" cy="64" r="54" fill="url(#dawnSky)"/>
+  <g clip-path="url(#disk)">
+    <circle cx="64" cy="52" r="16" fill="url(#sun)"/>
+    <path d="M8 78 C28 66 44 62 64 62 C84 62 100 66 120 78 V128 H8 Z" fill="#12081c"/>
+    <path d="M8 78 C28 67 44 63.5 64 63.5 C84 63.5 100 67 120 78" fill="none" stroke="#ffb0d0" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

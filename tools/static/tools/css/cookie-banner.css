@@ -42,6 +42,13 @@
     color: white;
 }
 
+.cookie-banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
 .cookie-banner-btn {
     padding: 10px 20px;
     background: white;
@@ -58,6 +65,17 @@
 
 .cookie-banner-btn:hover {
     background: #e8f4fd;
+}
+
+.cookie-banner-btn--refuse {
+    background: transparent;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.cookie-banner-btn--refuse:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
 }
 
 /* Desktop vero: testo leggermente più grande */
@@ -82,8 +100,16 @@
         min-width: 0;
         text-align: center;
     }
+    .cookie-banner-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        width: 100%;
+    }
+
     .cookie-banner-btn {
         align-self: stretch;
+        width: 100%;
         min-height: 44px;
         font-size: 16px;
     }

@@ -1,0 +1,49 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="UTF-8">
+  {% include "tools/include/drose_awakening_app_head.html" with da_tab_favicon_cat=product.category_key %}
+  <title>Gadly - {% blocktrans with name=product.name %}{{ name }} ready{% endblocktrans %}</title>
+  <meta name="description" content="{% blocktrans with name=product.name %}Your access to {{ name }} is ready. Download the PDF.{% endblocktrans %}">
+  {% include "tools/include/gadly_seo.html" with seo_title="Gadly" seo_description="Download ready" seo_robots="noindex, nofollow" %}
+
+  {% include "tools/include/drose_fonts_boot.html" %}
+  <link rel="stylesheet" href="{% static 'tools/css/drose-awakening.css' %}?v=1059">
+</head>
+<body class="drose-awake da-doc-page da-doc-page--privacy da-checkout-page da-checkout-page--confirm"{% if product.category_key %} data-da-wm-cat="{{ product.category_key }}"{% endif %}>
+  <div class="da-wrap da-wrap--short">
+    <div class="da-panel da-panel--doc">
+      {% include "tools/include/drose_awakening_nav.html" %}
+
+      <div class="da-checkout-main">
+        <div class="da-checkout-hero da-confirm-hero">
+          {% if product.category %}
+          <p class="da-checkout-cat{% if product.category_key %} da-checkout-cat--{{ product.category_key }}{% endif %}">{{ product.category }}</p>
+          {% endif %}
+          <h1>{{ product.name }}</h1>
+
+          <div class="da-confirm-seal" aria-hidden="true">
+            <span class="da-confirm-seal__ring"></span>
+            <svg class="da-confirm-seal__check" viewBox="0 0 48 48" width="48" height="48" focusable="false">
+              <path d="M14 24.5 L21 31.5 L34 16.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <p class="da-confirm-kicker">{% trans "Ready" %}</p>
+          <p class="da-sub da-sub--interest-ok">{% trans "Payment received. Your PDF is ready to download." %}</p>
+        </div>
+
+        <p class="da-actions">
+          <a class="da-btn da-btn--consigliato" href="{% url product_pdf_url_name slug=product.slug %}">{% trans "Download the PDF" %}</a>
+        </p>
+        <p class="da-checkout-back">
+          <a href="{% url product_url_name slug=product.slug %}">{% trans "Back to tool" %}</a>
+        </p>
+      </div>
+
+      {% include "tools/include/drose_awakening_footer.html" %}
+    </div>
+  </div>
+</body>
+</html>

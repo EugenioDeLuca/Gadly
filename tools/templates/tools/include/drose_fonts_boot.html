@@ -1,0 +1,28 @@
+{% load static %}
+{# Self-hosted: preload woff2 same-origin → brand fonts anche al hard refresh, senza swap Google #}
+<link rel="preload" href="{% static 'tools/fonts/syne-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{% static 'tools/fonts/outfit-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'tools/css/drose-fonts.css' %}?v=1">
+<script>
+(function () {
+  var done = false;
+  function mark() {
+    if (done) return;
+    done = true;
+    document.documentElement.classList.add("da-fonts-ready");
+  }
+  if (document.fonts && document.fonts.load) {
+    Promise.all([
+      document.fonts.load("700 2.15rem Syne"),
+      document.fonts.load("800 5rem Syne"),
+      document.fonts.load("600 1.2rem Syne"),
+      document.fonts.load("400 1rem Outfit"),
+      document.fonts.load("700 1rem Outfit"),
+      document.fonts.ready,
+    ]).then(mark).catch(mark);
+    window.setTimeout(mark, 800);
+  } else {
+    mark();
+  }
+})();
+</script>

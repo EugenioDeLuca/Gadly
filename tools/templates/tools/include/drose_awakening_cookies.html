@@ -1,0 +1,97 @@
+{% load i18n %}
+<div id="da-cookie-banner" class="da-cookie-banner" hidden>
+  <button
+    type="button"
+    class="da-cookie-minimize"
+    id="da-cookie-minimize"
+    aria-label="{% trans 'Hide cookie notice' %}"
+    title="{% trans 'Hide cookie notice' %}"
+  >
+    <span class="da-cookie-ear__dot" aria-hidden="true"></span>
+  </button>
+  <div class="da-cookie-banner__body">
+    <p>
+      {% blocktrans trimmed %}We use a session cookie for the site. Optional preferences can be refused.{% endblocktrans %}
+      <a href="{% url 'drose_awakening_privacy' %}">{% trans "Privacy" %}</a>
+    </p>
+    <div class="da-cookie-actions">
+      <button type="button" class="da-cookie-btn da-cookie-btn--refuse" id="da-cookie-refuse"><span class="da-cookie-btn-label">{% trans "Refuse" %}</span></button>
+      <button type="button" class="da-cookie-btn da-cookie-btn--accept" id="da-cookie-accept"><span class="da-cookie-btn-label">{% trans "Accept" %}</span></button>
+    </div>
+  </div>
+  <button
+    type="button"
+    class="da-cookie-ear"
+    id="da-cookie-ear"
+    aria-label="{% trans 'Cookies' %}"
+    title="{% trans 'Cookies' %}"
+  >
+    <span class="da-cookie-ear__dot" aria-hidden="true"></span>
+  </button>
+</div>
+<script>
+(function () {
+  var key = "drose-path-cookie-consent";
+  var minKey = "drose-path-cookie-minimized";
+  var banner = document.getElementById("da-cookie-banner");
+  var accept = document.getElementById("da-cookie-accept");
+  var refuse = document.getElementById("da-cookie-refuse");
+  var minimize = document.getElementById("da-cookie-minimize");
+  var ear = document.getElementById("da-cookie-ear");
+  if (!banner || !accept || !refuse || !minimize || !ear) return;
+
+  /* Fuori da .da-panel/.da-wrap (overflow:hidden) altrimenti il cerchietto viene ritagliato */
+  if (banner.parentElement !== document.body) {
+    document.body.appendChild(banner);
+  }
+
+  function showExpanded() {
+    banner.removeAttribute("hidden");
+    banner.classList.remove("is-hidden");
+    banner.classList.remove("is-minimized");
+    try { sessionStorage.removeItem(minKey); } catch (e) {}
+  }
+
+  function showMinimized() {
+    banner.removeAttribute("hidden");
+    banner.classList.remove("is-hidden");
+    banner.classList.add("is-minimized");
+    try { sessionStorage.setItem(minKey, "1"); } catch (e) {}
+  }
+
+  function readConsent() {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  function writeConsent(value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+
+  function readMinimized() {
+    try { return sessionStorage.getItem(minKey) === "1"; } catch (e) { return false; }
+  }
+
+  /* Dopo scelta (o minimize): resta il pallino per riaprire le preferenze */
+  var current = readConsent();
+  if (current === "1" || current === "0" || readMinimized()) {
+    showMinimized();
+  } else {
+    showExpanded();
+  }
+
+  accept.addEventListener("click", function () {
+    writeConsent("1");
+    showMinimized();
+  });
+  refuse.addEventListener("click", function () {
+    writeConsent("0");
+    showMinimized();
+  });
+  minimize.addEventListener("click", function () {
+    showMinimized();
+  });
+  ear.addEventListener("click", function () {
+    showExpanded();
+  });
+})();
+</script>

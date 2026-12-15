@@ -1,112 +1,175 @@
+from django.shortcuts import redirect
 from django.urls import path
-from . import views
+from . import drose_awakening
+from . import gadly_catalog
+from . import gadly_payments
+from . import ordine_del_giorno
+
+
+def _to_products(request):
+    return redirect("gadly_products_en")
+
+
+def _to_bundles(request):
+    return redirect("gadly_bundles_en")
+
+
+def _to_product(request, slug):
+    # Soft-launch renames
+    key = (slug or "").strip().lower()
+    if key == "menopausa-in-equilibrio":
+        slug = "sport-senza-scuse"
+    elif key == "famiglia-senza-schermo":
+        slug = "abitudini-che-restano"
+    elif key == "ordine-del-giorno":
+        slug = "ordine-nel-giorno"
+    return redirect("gadly_product_en", slug=slug)
+
+
+def _to_product_pdf(request, slug):
+    return redirect("gadly_product_pdf_en", slug=slug)
+
+
+def _to_product_preview(request, slug):
+    return redirect("gadly_product_preview_en", slug=slug)
+
+
+def _to_product_preview_file(request, slug):
+    return redirect("gadly_product_preview_file_en", slug=slug)
+
+
+def _to_product_checkout(request, slug):
+    return redirect("gadly_product_checkout_en", slug=slug)
+
+
+def _to_product_pay_success(request, slug):
+    return redirect("gadly_product_pay_success_en", slug=slug)
+
+
+def _to_product_thanks(request, slug):
+    return redirect("gadly_product_thanks_en", slug=slug)
+
+
+def _to_product_interest(request, slug):
+    return redirect("gadly_product_interest_en", slug=slug)
+
+
+def _to_ordine_pdf(request):
+    return redirect("ordine_del_giorno_pdf_en")
+
 
 urlpatterns = [
-    path('', views.home, name='home'),
-    path('drose/faq/', views.drose_faq, name='drose_faq'),
-    path('drose/about/', views.drose_about, name='drose_about'),
-    path('drose/works/manage/', views.drose_works_manage, name='drose_works_manage'),
-    path('drose/works/', views.drose_works, name='drose_works'),
-    path('drose/privacy/', views.drose_privacy, name='drose_privacy'),
-    path('drose/contact/', views.drose_contact, name='drose_contact'),
-    path('drose/email-preview/', views.drose_email_preview_index, name='drose_email_preview'),
-    path('drose/email-preview/verify/', views.drose_email_preview_verify, name='drose_email_preview_verify'),
-    path('drose/email-preview/password-reset/', views.drose_email_preview_password_reset, name='drose_email_preview_password_reset'),
-    path('drose/email-preview/quote-offer/', views.drose_email_preview_quote_offer, name='drose_email_preview_quote_offer'),
-    path('drose/email-preview/quote-received/', views.drose_email_preview_quote_received, name='drose_email_preview_quote_received'),
-    path('drose/request-quote/', views.drose_quote_request, name='drose_quote_request'),
-    path('drose/quotes/trash/', views.drose_quote_staff_trash, name='drose_quote_staff_trash'),
-    path('drose/quotes/', views.drose_quote_staff_list, name='drose_quote_staff_list'),
-    path('drose/quotes/<int:pk>/delete/', views.drose_quote_staff_delete, name='drose_quote_staff_delete'),
-    path('drose/quotes/<int:pk>/restore/', views.drose_quote_staff_restore, name='drose_quote_staff_restore'),
-    path('drose/quotes/<int:pk>/purge/', views.drose_quote_staff_purge, name='drose_quote_staff_purge'),
-    path('drose/quotes/<int:pk>/', views.drose_quote_staff_detail, name='drose_quote_staff_detail'),
-    path('drose/quote-response/<str:token>/', views.drose_quote_response, name='drose_quote_response'),
-    path('drose/', views.drose, name='drose'),
-    path('hidden-tools/', views.hidden_tools, name='hidden_tools'),
-    path('api/home-hidden-tools/', views.api_home_hidden_tools, name='api_home_hidden_tools'),
-    path('faq/', views.faq, name='faq'),
-    path('privacy/', views.privacy, name='privacy'),
-    path('about/', views.about, name='about'),
-    path('contact/', views.contact, name='contact'),
-    path('word-counter/', views.word_counter, name='word_counter'),
-    path('calculator/', views.calculator, name='calculator'),
-    path('Percentage/', views.calculator_single, {'panel': 'percent'}, name='calc_percentage'),
-    path('VAT/', views.calculator_single, {'panel': 'iva'}, name='calc_vat'),
-    path('Net-Salary/', views.calculator_single, {'panel': 'salary'}, name='calc_net_salary'),
-    path('Interest/', views.calculator_single, {'panel': 'interest'}, name='calc_interest'),
-    path('Currency/', views.calculator_single, {'panel': 'currency'}, name='calc_currency'),
-    path('Loan/', views.calculator_single, {'panel': 'loan'}, name='calc_loan'),
-    path('Discount/', views.calculator_single, {'panel': 'discount'}, name='calc_discount'),
-    path('Margin/', views.calculator_single, {'panel': 'margin'}, name='calc_margin'),
-    path('Split-Bill/', views.calculator_single, {'panel': 'split'}, name='calc_split_bill'),
-    path('translator/', views.translator, name='translator'),
-    path('translate/', views.translate_text, name='translate_text'),
-    path('file-analyzer/', views.file_analyzer, name='file_analyzer'),
-    path('analyze-file/', views.analyze_file, name='analyze_file'),
-    path('image-editor/', views.image_editor, name='image_editor'),
-    path('api/image-remove-bg/', views.image_remove_bg_api, name='image_remove_bg_api'),
-    path('api/image-upscale/', views.image_upscale_api, name='image_upscale_api'),
-    path('data-viz/', views.data_viz, name='data_viz'),
-    path('pdf-merger/', views.pdf_merger, name='pdf_merger'),
-    path('pdf-split/', views.pdf_split, name='pdf_split'),
-    path('qr-generator/', views.qr_generator, name='qr_generator'),
-    path('qr-decoder/', views.qr_decoder, name='qr_decoder'),
-    path('password-gen/', views.password_gen, name='password_gen'),
-    path('help/password-generator/', views.help_password_gen, name='help_password_gen'),
-    path('remove-spaces/', views.remove_spaces, name='remove_spaces'),
-    path('username-generator/', views.username_generator, name='username_generator'),
-    path('bio-generator/', views.bio_generator, name='bio_generator'),
-    path('markdown-preview/', views.markdown_preview, name='markdown_preview'),
-    path('diff-checker/', views.diff_checker, name='diff_checker'),
-    path('json-formatter/', views.json_formatter, name='json_formatter'),
-    path('base64-encoder/', views.base64_encoder, name='base64_encoder'),
-    path('case-converter/', views.case_converter, name='case_converter'),
-    path('uuid-generator/', views.uuid_generator, name='uuid_generator'),
-    path('lorem-ipsum/', views.lorem_ipsum, name='lorem_ipsum'),
-    path('regex-tester/', views.regex_tester, name='regex_tester'),
-    path('cron-explainer/', views.cron_explainer, name='cron_explainer'),
-    path('help/cron-explainer/', views.help_cron_explainer, name='help_cron_explainer'),
-    path('hash-generator/', views.hash_generator, name='hash_generator'),
-    path('color-converter/', views.color_converter, name='color_converter'),
-    path('meta-tag-checker/', views.meta_tag_checker, name='meta_tag_checker'),
-    path('sitemap-extractor/', views.sitemap_extractor, name='sitemap_extractor'),
-    path('robots-txt-generator/', views.robots_txt_generator, name='robots_txt_generator'),
-    path('site-speed-check/', views.site_speed_check, name='site_speed_check'),
-    path('api/meta-tag-check/', views.meta_tag_check_api, name='meta_tag_check_api'),
-    path('api/sitemap-extract/', views.sitemap_extract_api, name='sitemap_extract_api'),
-    path('api/robots-fetch/', views.robots_fetch_api, name='robots_fetch_api'),
-    path('api/site-speed/', views.site_speed_api, name='site_speed_api'),
-    path('api/vat-rates/', views.vat_rates_api, name='vat_rates_api'),
-    path('api/currency-convert/', views.currency_convert_api, name='currency_convert_api'),
-    path('api/cv-optimize/', views.cv_optimize_api, name='cv_optimize_api'),
-    path('hashtag-generator/', views.hashtag_generator, name='hashtag_generator'),
-    path('caption-generator/', views.caption_generator, name='caption_generator'),
-    path('cv-generator/', views.cv_generator, name='cv_generator'),
-    path('cv-preview-web/', views.cv_preview_web, name='cv_preview_web'),
-    path('cv-optimizer/', views.cv_optimizer, name='cv_optimizer'),
-    path('cover-letter-generator/', views.cover_letter_generator, name='cover_letter_generator'),
-    path('application-email-generator/', views.application_email_generator, name='application_email_generator'),
-    path('interview-simulator/', views.interview_simulator, name='interview_simulator'),
-    path('text-tools/', views.text_tools_page, name='text_tools_page'),
-    path('social-media-tools/', views.social_media_page, name='social_media_page'),
-    path('career-cv-tools/', views.career_cv_page, name='career_cv_page'),
-    path('file-image-tools/', views.file_image_page, name='file_image_page'),
-    path('finance-tools/', views.finance_page, name='finance_page'),
-    path('web-seo-tools/', views.web_seo_page, name='web_seo_page'),
-    path('security-misc-tools/', views.security_misc_page, name='security_misc_page'),
-    path('top-tools/', views.top_tools_page, name='top_tools_page'),
-    # Help pages for tools
-    path('help/robots-txt/', views.help_robots_txt, name='help_robots_txt'),
-    path('help/json-guide/', views.help_json_guide, name='help_json_guide'),
-    path('help/data-viz/', views.help_data_viz, name='help_data_viz'),
-    path('help/diff-checker/', views.help_diff_checker, name='help_diff_checker'),
-    path('help/text-tools/', views.help_text_tools, name='help_text_tools'),
-    path('help/cv-generator/', views.help_cv_generator, name='help_cv_generator'),
-    path('help/cv-optimizer/', views.help_cv_optimizer, name='help_cv_optimizer'),
-    path('help/cover-letter/', views.help_cover_letter, name='help_cover_letter'),
-    path('help/application-email/', views.help_application_email, name='help_application_email'),
-    path('help/interview-simulator/', views.help_interview_simulator, name='help_interview_simulator'),
-    path('api/interview-simulator-ai-reply/', views.interview_simulator_ai_reply, name='interview_simulator_ai_reply'),
+    path("", drose_awakening.landing, name="home"),
+    # Canonical English product URLs
+    path("products/", gadly_catalog.products_index, name="gadly_products_en"),
+    path("products/bundles/", gadly_catalog.bundles_index, name="gadly_bundles_en"),
+    path(
+        "products/stripe/webhook/",
+        gadly_payments.stripe_webhook,
+        name="gadly_stripe_webhook_en",
+    ),
+    path(
+        "products/order-in-the-day/pdf/",
+        ordine_del_giorno.pdf_response,
+        name="ordine_del_giorno_pdf_en",
+    ),
+    path(
+        "products/order-of-the-day/pdf/",
+        ordine_del_giorno.pdf_response,
+        name="ordine_del_giorno_pdf_en_legacy",
+    ),
+    path(
+        "products/<slug:slug>/pdf/",
+        gadly_catalog.product_pdf,
+        name="gadly_product_pdf_en",
+    ),
+    path(
+        "products/<slug:slug>/preview.pdf/",
+        gadly_catalog.product_preview_file,
+        name="gadly_product_preview_file_en",
+    ),
+    path(
+        "products/<slug:slug>/preview/",
+        gadly_catalog.product_preview,
+        name="gadly_product_preview_en",
+    ),
+    path(
+        "products/<slug:slug>/buy/",
+        gadly_payments.checkout,
+        name="gadly_product_checkout_en",
+    ),
+    path(
+        "products/<slug:slug>/payment/ok/",
+        gadly_payments.pay_success,
+        name="gadly_product_pay_success_en",
+    ),
+    path(
+        "products/<slug:slug>/thanks/",
+        gadly_payments.thanks,
+        name="gadly_product_thanks_en",
+    ),
+    path(
+        "products/<slug:slug>/interest/",
+        gadly_payments.interest_saved,
+        name="gadly_product_interest_en",
+    ),
+    path("products/<slug:slug>/", gadly_catalog.product_detail, name="gadly_product_en"),
+    # Legacy Italian aliases → English
+    path("prodotti/", _to_products, name="gadly_products"),
+    path("prodotti/bundles/", _to_bundles, name="gadly_bundles"),
+    path(
+        "prodotti/stripe/webhook/",
+        gadly_payments.stripe_webhook,
+        name="gadly_stripe_webhook",
+    ),
+    path(
+        "prodotti/ordine-nel-giorno/pdf/",
+        _to_ordine_pdf,
+        name="ordine_del_giorno_pdf",
+    ),
+    path(
+        "prodotti/ordine-del-giorno/pdf/",
+        _to_ordine_pdf,
+        name="ordine_del_giorno_pdf_legacy",
+    ),
+    path(
+        "prodotti/<slug:slug>/pdf/",
+        _to_product_pdf,
+        name="gadly_product_pdf",
+    ),
+    path(
+        "prodotti/<slug:slug>/anteprima.pdf/",
+        _to_product_preview_file,
+        name="gadly_product_preview_file",
+    ),
+    path(
+        "prodotti/<slug:slug>/anteprima/",
+        _to_product_preview,
+        name="gadly_product_preview",
+    ),
+    path(
+        "prodotti/<slug:slug>/acquista/",
+        _to_product_checkout,
+        name="gadly_product_checkout",
+    ),
+    path(
+        "prodotti/<slug:slug>/pagamento/ok/",
+        _to_product_pay_success,
+        name="gadly_product_pay_success",
+    ),
+    path(
+        "prodotti/<slug:slug>/grazie/",
+        _to_product_thanks,
+        name="gadly_product_thanks",
+    ),
+    path(
+        "prodotti/<slug:slug>/interesse/",
+        _to_product_interest,
+        name="gadly_product_interest",
+    ),
+    path("prodotti/<slug:slug>/", _to_product, name="gadly_product"),
+    # Gadly public pages
+    path("privacy/", drose_awakening.privacy, name="drose_awakening_privacy"),
+    path("terms/", drose_awakening.terms, name="drose_awakening_terms"),
+    path("contact/", drose_awakening.contact, name="drose_awakening_contact"),
 ]
-

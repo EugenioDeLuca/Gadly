@@ -1,0 +1,51 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="UTF-8">
+  {% include "tools/include/drose_awakening_app_head.html" with da_tab_favicon_cat="wellbeing" %}
+  <title>Gadly - {% trans "Contact" %}</title>
+  <meta name="description" content="{% trans 'Contact for Gadly: privacy and support.' %}">
+
+  {% include "tools/include/drose_fonts_boot.html" %}
+  <link rel="stylesheet" href="{% static 'tools/css/drose-awakening.css' %}?v=1059">
+</head>
+<body class="drose-awake da-doc-page da-doc-page--privacy da-doc-page--contact" data-da-wm-cat="wellbeing">
+  <div class="da-wrap da-wrap--short">
+    <div class="da-panel da-panel--doc">
+      {% include "tools/include/drose_awakening_nav.html" %}
+
+      <article class="da-doc" aria-label="{% trans 'Contact' %}">
+        <div class="da-doc-inner">
+          <header class="da-privacy-intro">
+            <p class="da-doc-cat">{% trans "Support" %}</p>
+            <h1>{% trans "Contact" %}</h1>
+            <p class="da-doc-updated">Gadly.it</p>
+          </header>
+
+          <div class="da-privacy-grid">
+            <section>
+              <h2>{% trans "Support" %}</h2>
+              <p>{% trans "Questions about tools, access, or your data: write to us and include the email you used with Gadly." %}</p>
+            </section>
+
+            <section>
+              <h2>{% trans "Reply time" %}</h2>
+              <p class="da-privacy-split">
+                <span>{% trans "We usually reply within 1-2 business days." %}</span>
+                <span>{% trans "Monday to Friday." %}</span>
+              </p>
+            </section>
+          </div>
+
+          <p class="da-privacy-foot da-privacy-foot--solo">
+            <a class="da-privacy-foot__link" href="mailto:info@gadly.it">info@gadly.it</a>
+          </p>
+        </div>
+      </article>
+
+      {% include "tools/include/drose_awakening_footer.html" %}
+    </div>
+  </div>
+</body>
+</html>

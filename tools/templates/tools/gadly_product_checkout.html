@@ -1,0 +1,107 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="UTF-8">
+  {% include "tools/include/drose_awakening_app_head.html" with da_tab_favicon_cat=product.category_key %}
+  <title>Gadly - {% blocktrans with name=product.name %}I want {{ name }}{% endblocktrans %}</title>
+  <meta name="description" content="{% blocktrans with name=product.name price=product.price_label %}Leave your email if you want {{ name }} ({{ price }}).{% endblocktrans %}">
+  {% include "tools/include/gadly_seo.html" with seo_title="Gadly" seo_description="Gadly checkout" seo_robots="noindex, nofollow" %}
+
+  {% include "tools/include/drose_fonts_boot.html" %}
+  <link rel="stylesheet" href="{% static 'tools/css/drose-awakening.css' %}?v=1059">
+</head>
+<body class="drose-awake da-doc-page da-doc-page--privacy da-checkout-page"{% if product.category_key %} data-da-wm-cat="{{ product.category_key }}"{% endif %}>
+  <div class="da-wrap da-wrap--short">
+    <div class="da-panel da-panel--doc">
+      {% include "tools/include/drose_awakening_nav.html" %}
+
+      <div class="da-checkout-main">
+      <div class="da-checkout-hero">
+        {% if product.category %}
+        <p class="da-checkout-cat{% if product.category_key %} da-checkout-cat--{{ product.category_key }}{% endif %}">{{ product.category }}</p>
+        {% endif %}
+        <h1>{{ product.name }}</h1>
+        {% if product.price_label %}
+        <p class="da-lead da-checkout-price">
+          <strong class="da-checkout-price__amount">{{ product.price_label }}</strong>{% if product.format_label %}<span class="da-checkout-price__fmt"> · {{ product.format_label }}</span>{% endif %}
+        </p>
+        {% endif %}
+        {% if product_can_pay %}
+        <p class="da-sub">{% trans "Enter your email to continue to secure payment." %}</p>
+        {% elif product_sellable %}
+        <p class="da-sub">{% trans "Leave your email. We will tell you when payment is ready." %}</p>
+        {% else %}
+        <p class="da-sub">{% trans "Leave your email. We will tell you when you can buy it." %}</p>
+        {% endif %}
+      </div>
+
+      <form class="da-form" method="post" action="{% url product_checkout_url_name slug=product.slug %}" novalidate>
+        {% csrf_token %}
+        <label for="gadly-buy-email">
+          {% trans "Email" %}
+          <span class="da-checkout-email-wrap{% if email_error or notice %} has-error{% endif %}">
+            <input
+              id="gadly-buy-email"
+              type="email"
+              name="email"
+              autocomplete="email"
+              value="{{ email|default:'' }}"
+              class="{% if email_error or notice_kind == 'warn' %}is-invalid{% endif %}"
+              placeholder="{% trans 'you@email.com' %}"
+            >
+            <span class="da-checkout-email-error{% if email_error or notice %} is-visible{% if notice_kind == 'ok' and not email_error %} is-ok{% endif %}{% endif %}"{% if email_error or notice %} role="alert"{% else %} aria-hidden="true"{% endif %}>{% if email_error %}{{ email_error }}{% elif notice %}{{ notice }}{% endif %}</span>
+          </span>
+        </label>
+        <button type="submit" class="da-btn da-btn--consigliato">
+          {% if product_can_pay %}{% trans "Buy" %}{% else %}{% trans "Preorder" %}{% endif %}
+        </button>
+      </form>
+
+      <p class="da-checkout-back">
+        <a href="{% url product_url_name slug=product.slug %}">{% trans "Back to tool" %}</a>
+      </p>
+      {% if product.has_pdf %}
+      <p class="da-checkout-back da-checkout-back--preview">
+        <a href="{% url product_preview_url_name slug=product.slug %}">{% trans "Preview" %}</a>
+      </p>
+      {% endif %}
+      </div>
+
+      {% include "tools/include/drose_awakening_footer.html" %}
+    </div>
+  </div>
+  <script>
+    (function () {
+      var wrap = document.querySelector(".da-checkout-email-wrap.has-error");
+      var err = document.querySelector(".da-checkout-email-error.is-visible");
+      var input = document.getElementById("gadly-buy-email");
+      if (!wrap || !err) return;
+
+      var hideTimer = null;
+      function hideError() {
+        if (!err.classList.contains("is-visible")) return;
+        err.classList.remove("is-visible", "is-ok");
+        err.removeAttribute("role");
+        err.setAttribute("aria-hidden", "true");
+        err.textContent = "";
+        wrap.classList.remove("has-error");
+        if (input) input.classList.remove("is-invalid");
+      }
+
+      function scheduleHide() {
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(hideError, 4000);
+      }
+
+      scheduleHide();
+      if (input) {
+        input.addEventListener("input", hideError, { once: true });
+        input.addEventListener("focus", function () {
+          hideError();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

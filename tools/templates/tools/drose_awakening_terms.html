@@ -1,0 +1,72 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="UTF-8">
+  {% include "tools/include/drose_awakening_app_head.html" %}
+  <title>Gadly - {% trans "Terms" %}</title>
+  <meta name="description" content="{% trans 'Terms of sale for Gadly digital products.' %}">
+  {% include "tools/include/gadly_seo.html" with seo_title="Gadly - Terms" seo_description="Terms of sale for Gadly digital products." %}
+
+  {% include "tools/include/drose_fonts_boot.html" %}
+  <link rel="stylesheet" href="{% static 'tools/css/drose-awakening.css' %}?v=1059">
+</head>
+<body class="drose-awake da-doc-page da-doc-page--privacy da-doc-page--legal da-doc-page--terms">
+  <div class="da-wrap da-wrap--short">
+    <div class="da-panel da-panel--doc">
+      {% include "tools/include/drose_awakening_nav.html" %}
+
+      <article class="da-doc" aria-label="{% trans 'Terms' %}">
+        <div class="da-doc-inner">
+          <header class="da-privacy-intro">
+            <p class="da-doc-cat">{% trans "Legal" %}</p>
+            <h1>{% trans "Terms" %}</h1>
+            <p class="da-doc-updated">
+              <span class="da-doc-updated__label">{% trans "Updated on" %}</span>
+              <span class="da-doc-updated__date">{% now "d.m.Y" %}</span>
+            </p>
+          </header>
+
+          <div class="da-privacy-grid">
+            <section>
+              <h2>{% trans "What you buy" %}</h2>
+              <p>{% trans "Gadly sells digital PDF kits for personal use. After payment you receive a personal download link by email and on the thank-you page." %}</p>
+            </section>
+
+            <section>
+              <h2>{% trans "Payment" %}</h2>
+              <p>{% trans "Card payments are processed by Stripe. Gadly does not store your full card details on its servers." %}</p>
+            </section>
+
+            <section>
+              <h2>{% trans "Delivery" %}</h2>
+              <p>{% trans "Access is digital and immediate after successful payment. Keep the email with your personal link." %}</p>
+            </section>
+
+            <section>
+              <h2>{% trans "Refunds" %}</h2>
+              <p>{% trans "Because this is an instant digital download, refunds are reviewed case by case. Contact us if payment failed or the file never arrived." %}</p>
+            </section>
+
+            <section>
+              <h2>{% trans "License" %}</h2>
+              <p>{% trans "The kit is for your personal use only. Do not resell, republish, or share the paid PDF as a product." %}</p>
+            </section>
+
+            <section>
+              <h2>{% trans "Contact" %}</h2>
+              <p>{% trans "For order questions, use Contact. When possible we reply to the email you used at checkout." %}</p>
+            </section>
+          </div>
+
+          <p class="da-privacy-foot da-privacy-foot--solo">
+            <a class="da-privacy-foot__link" href="{% url 'drose_awakening_contact' %}">{% trans "Contact" %}</a>
+          </p>
+        </div>
+      </article>
+
+      {% include "tools/include/drose_awakening_footer.html" %}
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{% comment %}
+  SEO block for Gadly soft-launch pages.
+  Pass: seo_title, seo_description, seo_robots (optional), seo_og_type (optional).
+{% endcomment %}
+{% if seo_robots %}
+<meta name="robots" content="{{ seo_robots }}">
+{% endif %}
+{% if canonical_url %}
+<link rel="canonical" href="{{ canonical_url }}">
+<meta property="og:url" content="{{ canonical_url }}">
+{% endif %}
+<meta property="og:type" content="{{ seo_og_type|default:'website' }}">
+<meta property="og:site_name" content="Gadly">
+<meta property="og:title" content="{{ seo_title }}">
+<meta property="og:description" content="{{ seo_description }}">
+<meta property="og:locale" content="{% if LANGUAGE_CODE|slice:':2' == 'it' %}it_IT{% else %}en_US{% endif %}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ seo_title }}">
+<meta name="twitter:description" content="{{ seo_description }}">

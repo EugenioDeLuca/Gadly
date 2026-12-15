@@ -2,6 +2,7 @@
     var key = "gadly-cookies-accepted";
     var banner = document.getElementById("cookie-banner");
     var btn = document.getElementById("cookie-accept");
+    var refuseBtn = document.getElementById("cookie-refuse");
     if (!banner || !btn) return;
 
     var root = document.documentElement;
@@ -11,7 +12,7 @@
             root.classList.contains("gadly-orient-settling");
     }
 
-    function applyAcceptedState() {
+    function applyClosedState() {
         root.classList.add("gadly-cookie-accepted");
         root.classList.remove("gadly-cookie-prompt");
         root.classList.remove("gadly-cookie-banner-ready");
@@ -35,30 +36,32 @@
     }
 
     function syncFromStorage() {
-        var accepted = false;
+        var choice = null;
         try {
-            accepted = localStorage.getItem(key) === "1";
+            choice = localStorage.getItem(key);
         } catch (e) {}
-        if (accepted) {
-            applyAcceptedState();
+        /* "1" = accept, "0" = refuse: in entrambi i casi il banner si chiude */
+        if (choice === "1" || choice === "0") {
+            applyClosedState();
             return;
         }
         applyPromptState();
     }
 
-    function wireAccept() {
-        if (btn.dataset.gadlyCookieWired === "1") return;
-        btn.dataset.gadlyCookieWired = "1";
-        btn.addEventListener("click", function() {
+    function wireChoice(el, value) {
+        if (!el || el.dataset.gadlyCookieWired === "1") return;
+        el.dataset.gadlyCookieWired = "1";
+        el.addEventListener("click", function() {
             try {
-                localStorage.setItem(key, "1");
+                localStorage.setItem(key, value);
             } catch (e) {}
-            applyAcceptedState();
+            applyClosedState();
         });
     }
 
     syncFromStorage();
-    wireAccept();
+    wireChoice(btn, "1");
+    wireChoice(refuseBtn, "0");
 
     window.addEventListener("orientationchange", function () {
         setTimeout(syncFromStorage, 50);

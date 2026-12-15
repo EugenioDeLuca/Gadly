@@ -1,0 +1,9 @@
+{% if visual == "pdf" %}
+<div class="da-preview-hero-art" aria-hidden="true">
+  {% include "tools/include/gadly_preview_icon.html" with icon="pdf" %}
+</div>
+{% elif visual == "mail" %}
+<div class="da-preview-hero-art da-preview-hero-art--mail" aria-hidden="true">
+  {% include "tools/include/gadly_preview_icon.html" with icon="mail" %}
+</div>
+{% endif %}

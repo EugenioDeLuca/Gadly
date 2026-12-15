@@ -1,12 +1,30 @@
 ---
-description: Non toccare mobile né i colori desktop salvo richiesta esplicita dell’utente.
+description: Mobile/tablet bloccati; colori desktop solo su richiesta esplicita.
 alwaysApply: true
 ---
 
-# Vincoli UI (mobile e colori desktop)
+# Vincoli UI (mobile bloccato + colori desktop)
 
-- **Mobile:** non modificare layout, comportamento, template o stili **per viewport mobile/tablet** (inclusi blocchi `@media` che riguardano telefono o tablet, tipicamente `max-width` ≤ 1024px o ≤ 768px / 480px, e file JS/CSS dedicati al comportamento su schermo stretto) **a meno che l’utente non chieda esplicitamente** di intervenire sul mobile.
+## Mobile / tablet — BLOCCATI (stato attuale OK)
 
-- **Colori desktop:** non modificare palette, token colore, contrasti o regole colore del tema **per la vista desktop** (es. `theme.css`, variabili colore in `base.css`, classi `dark-mode` / `warm-tone` legate ai colori della UI desktop) **a meno che l’utente non chieda esplicitamente** di cambiare i colori desktop.
+Mobile e tablet sono **congelati**: layout, stili, JS e template per viewport stretti sono considerati **finiti e corretti**.
 
-Se il task richiede inevitabilmente uno di questi ambiti, **fermarsi e chiedere conferma** prima di procedere.
+**Non modificare mai**, salvo che l’utente scriva esplicitamente di intervenire su mobile/tablet:
+
+- blocchi `@media (max-width: …)` tipicamente ≤ 1024px / ≤ 900px / ≤ 768px / ≤ 640px / ≤ 480px
+- regole base che esistono **solo** per schermi stretti
+- JS/CSS dedicati al comportamento touch / schermo stretto
+- “aggiustamenti” collaterali a mobile mentre si lavora sul desktop
+
+**Lavoro desktop:** intervenire solo su:
+
+- regole **senza** media query che valgono anche su desktop, **oppure**
+- `@media (min-width: 901px)` / `min-width: 1025px` (e simili)
+
+Se una modifica desktop rischia di cambiare il render mobile (stessa regola condivisa), **fermarsi e chiedere conferma** prima di toccare la regola condivisa — preferire un override solo-desktop.
+
+## Colori desktop
+
+Non modificare palette, token colore, contrasti o regole colore del tema **per la vista desktop** a meno che l’utente non lo chieda esplicitamente.
+
+Se il task richiede inevitabilmente mobile/tablet o colori desktop non richiesti: **fermarsi e chiedere conferma**.

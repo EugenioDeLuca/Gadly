@@ -1,0 +1,10 @@
+{% load i18n %}
+<footer class="da-footer">
+  <nav class="da-footer-links" aria-label="{% trans 'Legal' %}">
+    <a class="da-footer-link" href="{% url 'drose_awakening_privacy' %}">{% trans "Privacy" %}</a>
+    <a class="da-footer-link" href="{% url 'drose_awakening_terms' %}">{% trans "Terms" %}</a>
+    <a class="da-footer-link" href="{% url 'drose_awakening_contact' %}">{% trans "Contact" %}</a>
+  </nav>
+  <p class="da-footer-copy">© {% now "Y" %} Gadly.it</p>
+</footer>
+{% include "tools/include/drose_awakening_cookies.html" %}

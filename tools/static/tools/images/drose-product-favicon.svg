@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="32" height="32" role="img" aria-label="Drose">
+  <defs>
+    <linearGradient id="daFavSky" x1="32" y1="6" x2="32" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#163554"/>
+      <stop offset="42%" stop-color="#2f5f8a"/>
+      <stop offset="72%" stop-color="#7eafd6"/>
+      <stop offset="100%" stop-color="#f3d2a4"/>
+    </linearGradient>
+    <radialGradient id="daFavSun" cx="32" cy="30" r="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff6df"/>
+      <stop offset="55%" stop-color="#ffc36a"/>
+      <stop offset="100%" stop-color="#e07a28"/>
+    </radialGradient>
+    <clipPath id="daFavDisk">
+      <circle cx="32" cy="32" r="26"/>
+    </clipPath>
+  </defs>
+  <circle cx="32" cy="32" r="26" fill="url(#daFavSky)"/>
+  <g clip-path="url(#daFavDisk)">
+    <circle cx="32" cy="30" r="9.5" fill="url(#daFavSun)"/>
+    <path d="M6 38.5 C16 33 24 31.5 32 31.5 C40 31.5 48 33 58 38.5 V58 H6 Z" fill="#0b2a48" opacity="0.88"/>
+  </g>
+</svg>

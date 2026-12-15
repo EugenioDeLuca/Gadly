@@ -113,6 +113,14 @@ _admin_url = _normalize_admin_url(
 )
 ADMIN_URL = f"{_admin_url}/"
 
+# Optional kill-switch for the public site. Default open (DROSE product).
+# Set GADLY_CLOSED=1 on Render to suspend non soft-launch paths; Gadly hub stays open.
+_closed_raw = os.environ.get("GADLY_CLOSED")
+if _closed_raw is None:
+    GADLY_CLOSED = False
+else:
+    GADLY_CLOSED = _closed_raw.strip().lower() not in ("0", "false", "no", "off")
+
 
 # Application definition
 
@@ -131,6 +139,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
+    'tools.site_closed.SiteClosedMiddleware',
     'tools.bootstrap_admin.BootstrapAdminMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
@@ -214,13 +223,26 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
+# Locale: SQLite. Produzione (Render): DATABASE_URL → Postgres.
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+_database_url = (os.environ.get("DATABASE_URL") or "").strip()
+if _database_url:
+    import dj_database_url
+
+    DATABASES = {
+        "default": dj_database_url.config(
+            default=_database_url,
+            conn_max_age=600,
+            ssl_require=not DEBUG,
+        )
     }
-}
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 
 # Password validation
@@ -363,6 +385,11 @@ if _email_verify_raw is None:
     EMAIL_VERIFICATION_REQUIRED_LOGIN = not DEBUG
 else:
     EMAIL_VERIFICATION_REQUIRED_LOGIN = _email_verify_raw.strip().lower() in ('1', 'true', 'yes', 'on')
+
+# Stripe (Drose paid plans). Empty keys = payments disabled (free trial still works).
+STRIPE_SECRET_KEY = (os.environ.get('STRIPE_SECRET_KEY') or '').strip()
+STRIPE_PUBLISHABLE_KEY = (os.environ.get('STRIPE_PUBLISHABLE_KEY') or '').strip()
+STRIPE_WEBHOOK_SECRET = (os.environ.get('STRIPE_WEBHOOK_SECRET') or '').strip()
 
 # Local AI for Interview Simulator (no external APIs).
 INTERVIEW_AI_ENABLED = os.environ.get('INTERVIEW_AI_ENABLED', '0').strip().lower() in ('1', 'true', 'yes', 'on')

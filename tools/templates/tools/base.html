@@ -29,7 +29,8 @@
     (function() {
         var root = document.documentElement;
         try {
-            if (localStorage.getItem("gadly-cookies-accepted") === "1") {
+            var cookieChoice = localStorage.getItem("gadly-cookies-accepted");
+            if (cookieChoice === "1" || cookieChoice === "0") {
                 root.classList.add("gadly-cookie-accepted");
             } else {
                 root.classList.add("gadly-cookie-prompt");
@@ -1147,12 +1148,7 @@
     <script>
     window.GADLY_USER_AUTHENTICATED = {{ user.is_authenticated|yesno:"true,false" }};
     window.GADLY_USER_STORAGE_KEY = "{% if user.is_authenticated %}{{ user.id }}{% else %}anon{% endif %}";
-    window.GADLY_HIDDEN_TOOLS_URL = "{% url 'hidden_tools' %}";
-    window.GADLY_HOME_HIDDEN_TOOLS_API = "{% if user.is_authenticated %}{% url 'api_home_hidden_tools' %}{% endif %}";
     </script>
-    {% if user.is_authenticated %}
-    {{ user_home_hidden_tools|json_script:"gadly-server-hidden-tools" }}
-    {% endif %}
     <script>
     /*
      * Mobile: dopo reload/PTR porta in cima una sola volta, poi basta.
@@ -1828,7 +1824,7 @@
     </style>
     <title>{% block title %}Gadly{% endblock %}</title>
     {% if is_drose_site %}
-    <link rel="icon" type="image/svg+xml" href="{% static 'tools/images/drose-favicon.svg' %}?v=24">
+    <link rel="icon" type="image/jpeg" href="{% static 'tools/images/drose-favicon.svg' %}?v=24">
     {% else %}
     {# PNG prima dell'SVG: Google Search preferisce raster ?48px (multipli di 48). #}
     <link rel="icon" type="image/png" sizes="48x48" href="{% static 'tools/images/favicon-48.png' %}?v=3">
@@ -1836,7 +1832,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="{% static 'tools/images/favicon-192.png' %}?v=3">
     <link rel="icon" type="image/png" sizes="512x512" href="{% static 'tools/images/favicon-512.png' %}?v=3">
     <link rel="apple-touch-icon" sizes="192x192" href="{% static 'tools/images/favicon-192.png' %}?v=3">
-    <link rel="icon" type="image/svg+xml" href="{% static 'tools/images/favicon.svg' %}?v=3">
+    <link rel="icon" type="image/jpeg" href="{% static 'tools/images/favicon.svg' %}?v=3">
     <link rel="shortcut icon" href="{% static 'tools/images/favicon.ico' %}?v=3">
     {% endif %}
     {% if canonical_url %}
@@ -1868,7 +1864,7 @@
     </style>
     {% endif %}
     <link rel="stylesheet" href="{% static 'tools/css/footer.css' %}?v=34">
-    <link rel="stylesheet" href="{% static 'tools/css/cookie-banner.css' %}?v=11">
+    <link rel="stylesheet" href="{% static 'tools/css/cookie-banner.css' %}?v=12">
     <style id="gadly-cookie-banner-shield">
     /* Stato cookie deciso in <head> (.gadly-cookie-accepted | .gadly-cookie-prompt) prima del body ? niente frame ?neutro? ai refresh rapidi. */
     #cookie-banner {
@@ -2047,24 +2043,19 @@
         } catch (eBoot) {}
     })();
     </script>
-    {% if is_drose_site %}
-    {% url 'drose_privacy' as privacy_url %}
-    {% else %}
-    {% url 'privacy' as privacy_url %}
-    {% endif %}
+    {% url 'drose_awakening_privacy' as privacy_url %}
     <div id="cookie-banner" class="cookie-banner">
-        <p>{% blocktrans trimmed with privacy_url=privacy_url %}We use cookies to improve your experience. By continuing you accept our <a href="{{ privacy_url }}">Privacy Policy</a>.{% endblocktrans %}</p>
-        <button type="button" class="cookie-banner-btn" id="cookie-accept">{% trans "Accept" %}</button>
+        <p>{% blocktrans trimmed with privacy_url=privacy_url %}We use cookies to improve your experience. You can accept or refuse optional cookies. See our <a href="{{ privacy_url }}">Privacy Policy</a>.{% endblocktrans %}</p>
+        <div class="cookie-banner-actions">
+            <button type="button" class="cookie-banner-btn cookie-banner-btn--refuse" id="cookie-refuse">{% trans "Refuse" %}</button>
+            <button type="button" class="cookie-banner-btn" id="cookie-accept">{% trans "Accept" %}</button>
+        </div>
     </div>
     <!-- FAB subito dopo il tema: posizione salvata applicata prima del resto del body (evita flash al default) -->
     {% if not is_drose_home %}
     <div id="mobile-home-fab" class="mobile-home-fab mobile-home-fab--layout-pending" style="opacity:0;visibility:hidden;pointer-events:none">
-        <a href="{% if is_drose_site %}{% url 'drose' %}{% else %}{% url 'home' %}{% endif %}" class="mobile-home-fab-link{% if is_drose_site %} mobile-home-fab-link--drose{% else %} mobile-home-fab-link--gadly{% endif %}" aria-label="{% if is_drose_site %}{% trans 'Back to Drose' %}{% else %}{% trans 'Back to Home' %}{% endif %}" title="{% if is_drose_site %}{% trans 'Back to Drose' %}{% else %}{% trans 'Back to Home' %}{% endif %}">
-            {% if is_drose_site %}
-            {% include "tools/includes/drose_home_icon.html" with extra_class="mobile-home-fab-drose-logo" %}
-            {% else %}
+        <a href="{% url 'home' %}" class="mobile-home-fab-link mobile-home-fab-link--gadly" aria-label="{% trans 'Back to Home' %}" title="{% trans 'Back to Home' %}">
             {% include "tools/includes/gadly_home_icon.html" with size=30 extra_class="mobile-home-fab-gadly-logo" %}
-            {% endif %}
         </a>
     </div>
     {% endif %}
@@ -2493,39 +2484,11 @@
     </section>
     <header class="site-header">
         <div class="header-inner">
-            {% if is_drose_site %}
-            <a href="{% url 'drose' %}" class="header-logo header-logo--drose" aria-label="Drose Drone Services">
-                <span class="header-logo-icon-slot" aria-hidden="true">
-                    {% include "tools/includes/drose_logo_header_light.svg" %}
-                    {% include "tools/includes/drose_logo_header_dark.svg" %}
-                </span>
-                <span class="header-logo-text">Drose</span>
-            </a>
-            {% else %}
             <a href="{% url 'home' %}" class="header-logo">
                 <img src="{% static 'tools/images/logo.svg' %}" alt="" class="header-logo-icon header-logo-light">
                 <img src="{% static 'tools/images/logo-dark.svg' %}" alt="" class="header-logo-icon header-logo-dark">
                 <span class="header-logo-text">Gadly</span>
             </a>
-            <script>
-            (function () {
-                try {
-                    var phase = window.__gadlyLogoRotatePhase;
-                    if (typeof phase !== "number" || isNaN(phase)) return;
-                    var logo = document.currentScript.previousElementSibling;
-                    if (!logo || !logo.classList.contains("header-logo")) return;
-                    logo.querySelectorAll(".header-logo-icon").forEach(function (icon) {
-                        icon.style.setProperty(
-                            "animation",
-                            "logo-slow-rotate 22s linear " + (-phase) + "s infinite",
-                            "important"
-                        );
-                        icon.style.setProperty("transform-origin", "center", "important");
-                    });
-                } catch (eLogo) { /* ignore */ }
-            })();
-            </script>
-            {% endif %}
             <div class="header-actions">
                 <form action="{% url 'set_language' %}" method="post" class="header-lang-form" aria-label="Language">
                     {% csrf_token %}
@@ -2546,6 +2509,10 @@
                             event.preventDefault();
                             var lang = btn.getAttribute('value');
                             if (!lang) return;
+                            var nextInput = form.querySelector('input[type="hidden"][name="next"]');
+                            if (nextInput) {
+                                nextInput.value = window.location.pathname + window.location.search + window.location.hash;
+                            }
                             form.querySelectorAll('input[type="hidden"][name="language"]').forEach(function (node) {
                                 node.remove();
                             });
@@ -2586,26 +2553,13 @@
                     <span class="header-menu-icon"></span>
                 </button>
                 <nav class="header-nav" id="header-nav" aria-label="Main navigation">
-                <a href="{% url 'home' %}" class="header-link{% if is_drose_site %} header-link--gadly{% endif %}">{% if is_drose_site %}Gadly{% else %}Home{% endif %}</a>
-                <a href="{% if is_drose_site %}{% url 'drose_faq' %}{% else %}{% url 'faq' %}{% endif %}" class="header-link">FAQ</a>
-                <a href="{% if is_drose_site %}{% url 'drose_about' %}{% else %}{% url 'about' %}{% endif %}" class="header-link">About</a>
-                <a href="{% if is_drose_site %}{% url 'drose_contact' %}{% else %}{% url 'contact' %}{% endif %}" class="header-link header-link-mobile-only">Contact</a>
-                <a href="{% if is_drose_site %}{% url 'drose_privacy' %}{% else %}{% url 'privacy' %}{% endif %}" class="header-link header-link-mobile-only">Privacy</a>
-                {% if not is_drose_site %}
-                <a href="{% url 'hidden_tools' %}" class="header-link header-link-mobile-only header-link-bin-row" id="header-nav-bin">Bin</a>
-                {% endif %}
-                {% if is_drose_site or user.is_authenticated and user.is_staff %}
-                <div class="header-nav-manage-wrap">
-                {% if is_drose_site and user.is_authenticated and user.is_staff %}
-                <a href="{% url 'drose_quote_staff_list' %}" class="header-link header-link-mobile-only header-link--manage footer-link-quote-requests">{% trans "Quotes" %}{% if drose_unviewed_quote_count %}<sup class="footer-quote-badge{% if drose_unviewed_quote_count >= 10 %} footer-quote-badge--wide{% endif %}" aria-label="{% blocktrans count counter=drose_unviewed_quote_count %}{{ counter }} new quote request{% plural %}{{ counter }} new quote requests{% endblocktrans %}">{{ drose_unviewed_quote_count }}</sup>{% endif %}</a>
-                <a href="{% url 'drose_works_manage' %}" class="header-link header-link-mobile-only header-link--manage">{% trans "Portfolio" %}</a>
-                {% endif %}
+                <a href="{% url 'home' %}" class="header-link">Home</a>
+                <a href="{% url 'gadly_products_en' %}" class="header-link">Tools</a>
+                <a href="{% url 'drose_awakening_contact' %}" class="header-link header-link-mobile-only">Contact</a>
+                <a href="{% url 'drose_awakening_privacy' %}" class="header-link header-link-mobile-only">Privacy</a>
                 {% if user.is_authenticated and user.is_staff %}
+                <div class="header-nav-manage-wrap">
                 <a href="{% url 'accounts_home' %}" class="header-link header-link--manage">Accounts</a>
-                {% endif %}
-                {% if is_drose_site %}
-                <a href="{% url 'drose_quote_staff_trash' %}" class="header-link header-link-mobile-only header-link--manage" id="header-nav-bin">Bin</a>
-                {% endif %}
                 </div>
                 {% endif %}
                 {% if not user.is_authenticated %}
@@ -2627,7 +2581,6 @@
                     <a href="{% url 'password_change' %}" class="header-link">{% trans "Change password" %}</a>
                     <form method="post" action="{% url 'logout' %}" class="header-nav-logout-form">
                         {% csrf_token %}
-                        {% if is_drose_site %}<input type="hidden" name="next" value="{% url 'drose' %}">{% endif %}
                         <button type="submit" class="header-link header-link--logout">{% trans "Logout" %}</button>
                     </form>
                 </div>
@@ -2649,7 +2602,6 @@
                         <a href="{% url 'password_change' %}" class="header-dropdown-item">{% trans "Change password" %}</a>
                         <form method="post" action="{% url 'logout' %}" class="header-dropdown-form">
                             {% csrf_token %}
-                            {% if is_drose_site %}<input type="hidden" name="next" value="{% url 'drose' %}">{% endif %}
                             <button type="submit" class="header-dropdown-item header-dropdown-item--btn header-dropdown-item--logout">{% trans "Logout" %}</button>
                         </form>
                     </div>
@@ -2668,67 +2620,27 @@
         } catch (eHdr) {}
     })();
     </script>
-    {% if request.resolver_match and request.resolver_match.url_name == 'home' %}
-    <a href="{% url 'drose' %}" class="drose-float-entry is-layout-hidden{% if is_drose_site %} is-active{% endif %}" style="display:none!important" aria-label="{% trans 'Drose Drone Services' %}" title="{% trans 'Drose Drone Services' %}">
-        <span class="drose-float-entry__lift">
-        {% include "tools/includes/drose_drone_icon.svg" %}
-        </span>
-        <span class="drose-float-entry__label" aria-hidden="true">
-            <span class="drose-float-entry__label-brand">Drose</span>
-            <span class="drose-float-entry__label-tagline">Drone Services</span>
-        </span>
-    </a>
-    {% endif %}
     <main class="site-main">
         {% block content %}{% endblock %}
     </main>
     <footer class="site-footer">
             <div class="footer-inner">
                 <div class="footer-links">
-                    <a href="{% if is_drose_site %}{% url 'drose_privacy' %}{% else %}{% url 'privacy' %}{% endif %}">{% trans "Privacy" %}</a>
-                    <a href="{% if is_drose_site %}{% url 'drose_contact' %}{% else %}{% url 'contact' %}{% endif %}">{% trans "Contact" %}</a>
-                    <a href="{% if is_drose_site %}{% url 'drose_faq' %}{% else %}{% url 'faq' %}{% endif %}" class="footer-link-faq">{% trans "FAQ" %}</a>
-                    {% if not is_drose_site %}
-                    <a href="{% url 'drose' %}" class="footer-link-drose">{% trans "Drose" %}</a>
-                    {% endif %}
-                    {% if is_drose_site and user.is_authenticated and user.is_staff %}
-                    <a href="{% url 'drose_quote_staff_list' %}" class="footer-link-quote-requests">{% trans "Quotes" %}{% if drose_unviewed_quote_count %}<sup class="footer-quote-badge{% if drose_unviewed_quote_count >= 10 %} footer-quote-badge--wide{% endif %}" aria-label="{% blocktrans count counter=drose_unviewed_quote_count %}{{ counter }} new quote request{% plural %}{{ counter }} new quote requests{% endblocktrans %}">{{ drose_unviewed_quote_count }}</sup>{% endif %}</a>
-                    <a href="{% url 'drose_works_manage' %}">{% trans "Portfolio" %}</a>
-                    {% endif %}
+                    <a href="{% url 'drose_awakening_privacy' %}">{% trans "Privacy" %}</a>
+                    <a href="{% url 'drose_awakening_contact' %}">{% trans "Contact" %}</a>
+                    <a href="{% url 'gadly_products_en' %}">{% trans "Tools" %}</a>
                 </div>
-                {% if is_drose_site %}
-                <div class="footer-copy">&copy; Drose {% now "Y" %}. {% trans "All rights reserved." %}</div>
-                {% else %}
                 <div class="footer-copy">&copy; Gadly {% now "Y" %}. {% trans "All rights reserved." %}</div>
-                {% endif %}
             </div>
         </footer>
-    <script src="{% static 'tools/js/cookie-banner.js' %}?v=18"></script>
+    <script src="{% static 'tools/js/cookie-banner.js' %}?v=19"></script>
     <script src="{% static 'tools/js/gadly-page-scrollbar.js' %}?v=7"></script>
     <script src="{% url 'javascript_catalog' %}?lang={{ LANGUAGE_CODE|slice:':2' }}"></script>
     {% block page_scripts %}{% endblock %}
     <script src="{% static 'tools/js/theme.js' %}?v=44"></script>
-    {% if not is_drose_site %}
-    <script src="{% static 'tools/js/logo-rotate-continuity.js' %}?v=3"></script>
-    {% endif %}
     <script src="{% static 'tools/js/mobile-tap.js' %}?v=61"></script>
-    {% if not is_drose_site %}
-    {% include "tools/includes/tool_quick_nav.html" %}
-    {% endif %}
     {% block after_quick_nav %}{% endblock %}
-    <script src="{% static 'tools/js/home-hidden-tools.js' %}?v=36"></script>
-    {% if not is_drose_site %}
-    <script src="{% static 'tools/js/tool-quick-nav.js' %}?v=107"></script>
-    {% endif %}
-    <script src="{% static 'tools/js/drose-entry.js' %}?v=74"></script>
-    <script src="{% static 'tools/js/nav-link-hover-lock.js' %}?v=2"></script>
-    {% if is_drose_site %}
-    <script src="{% static 'tools/js/drose-hover-lock.js' %}?v=8"></script>
-    <script src="{% static 'tools/js/drose-orbit-ping.js' %}?v=42"></script>
-    {% endif %}
-    <script src="{% static 'tools/js/tool-favorites.js' %}?v=1"></script>
     <script src="{% static 'tools/js/gadly-android-scroll.js' %}?v=3"></script>
-    <script src="{% static 'tools/js/mobile-home-fab.js' %}?v=163"></script>
     <script src="{% static 'tools/js/orient-lock.js' %}?v=32"></script>
     <script>
     /*

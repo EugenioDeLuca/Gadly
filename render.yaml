@@ -1,6 +1,10 @@
 # Render Blueprint - Deploy Gadly
 # https://render.com/docs/blueprint-spec
 
+databases:
+  - name: gadly-db
+    plan: free
+
 services:
   - type: web
     name: gadly
@@ -19,19 +23,24 @@ services:
         generateValue: true
       - key: DJANGO_DEBUG
         value: "0"
+      # Soft-launch: hub (/, /products, privacy, contact, terms) stays open; other paths 410.
+      - key: GADLY_CLOSED
+        value: "1"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: gadly-db
+          property: connectionString
       - key: ALLOWED_HOSTS
         sync: false
-        # Imposta nel Dashboard Render quando aggiungi gadly.it: gadly.it,www.gadly.it
-        # Per il primo deploy l'URL .onrender.com viene aggiunto automaticamente
-      # Credenziali admin (createsuperuser automatico all'avvio - senza Shell)
+        # Imposta nel Dashboard: gadly.it,www.gadly.it,+ URL .onrender.com
+      # Admin opzionale (non serve per raccogliere email interesse)
       - key: DJANGO_SUPERUSER_USERNAME
         sync: false
       - key: DJANGO_SUPERUSER_EMAIL
         sync: false
       - key: DJANGO_SUPERUSER_PASSWORD
         sync: false
-      # Email (SMTP) - set in Dashboard to send verification emails
-      # Use SendGrid, Mailgun, or your provider (e.g. Aruba)
+      # SMTP obbligatorio per la conferma interesse (Aruba / SendGrid / …)
       - key: EMAIL_HOST
         sync: false
       - key: EMAIL_PORT
@@ -43,4 +52,11 @@ services:
       - key: EMAIL_HOST_PASSWORD
         sync: false
       - key: DEFAULT_FROM_EMAIL
+        sync: false
+      # Stripe: solo quando il prodotto è in vendita
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_PUBLISHABLE_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
         sync: false

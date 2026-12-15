@@ -1,0 +1,13 @@
+{% load static gadly_favicon %}
+<meta name="application-name" content="Gadly">
+<meta name="theme-color" content="#f3ebe0">
+<meta name="color-scheme" content="light">
+<link
+  rel="icon"
+  href="{% gadly_tab_favicon_href da_tab_favicon_cat %}"
+  type="image/svg+xml"
+  data-da-favicon-base="{% static 'tools/images/' %}"
+  data-da-favicon-ver="{% gadly_tab_favicon_ver %}"
+>
+<link rel="apple-touch-icon" href="{% static 'tools/images/favicon-192.png' %}?v={% gadly_tab_favicon_ver %}">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

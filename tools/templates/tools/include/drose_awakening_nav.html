@@ -1,0 +1,92 @@
+{% load static i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{% include "tools/include/drose_awakening_watermark.html" %}
+{% with url_name=request.resolver_match.url_name product_slug=request.resolver_match.kwargs.slug|default:'' %}
+<header class="da-nav">
+  <a class="da-brand" href="{% url 'home' %}" aria-label="Gadly">
+    <span class="da-brand-mark" aria-hidden="true"></span>
+    <span class="da-brand-text" aria-hidden="true">
+      <strong class="da-brand-name">Gadly</strong>
+      <span class="da-brand-tagline" lang="en">Get Digital, Daily</span>
+    </span>
+  </a>
+  <div class="da-nav-actions">
+    <details class="da-menu">
+      <summary class="da-menu-btn" aria-label="{% trans 'Open menu' %}">
+        <span class="da-menu-icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </summary>
+      <nav class="da-menu-panel" aria-label="{% trans 'Navigation' %}">
+        <a href="{% url 'home' %}"{% if url_name == 'home' or url_name == 'drose_awakening' %} class="is-current" aria-current="page"{% endif %}><span>{% trans "Home" %}</span></a>
+        <a href="{% url 'gadly_products_en' %}"{% if url_name == 'gadly_products' or url_name == 'gadly_products_en' or url_name == 'gadly_product' or url_name == 'gadly_product_en' or url_name == 'gadly_product_checkout' or url_name == 'gadly_product_checkout_en' or url_name == 'gadly_product_thanks' or url_name == 'gadly_product_thanks_en' or url_name == 'gadly_product_preview' or url_name == 'gadly_product_preview_en' %}{% if product_slug != 'bundle-daily-3' and product_slug != 'bundle-daily-5' %} class="is-current" aria-current="page"{% endif %}{% endif %}><span>{% trans "Tools" %}</span></a>
+        <a href="{% url 'gadly_bundles_en' %}"{% if url_name == 'gadly_bundles' or url_name == 'gadly_bundles_en' or product_slug == 'bundle-daily-3' or product_slug == 'bundle-daily-5' %} class="is-current" aria-current="page"{% endif %}><span>{% trans "Bundles" %}</span></a>
+        <form action="{% url 'set_language' %}" method="post" class="da-lang-form" aria-label="Language">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <button type="button" name="language" value="en" class="da-lang-btn{% if LANGUAGE_CODE|slice:':2' == 'en' %} is-active{% endif %}" lang="en">
+            <span class="da-lang-label">English</span>
+            {% if LANGUAGE_CODE|slice:':2' == 'en' %}
+            <svg class="da-lang-flag" viewBox="0 0 60 40" width="22" height="15" aria-hidden="true" focusable="false">
+              <rect width="60" height="40" fill="#012169"/>
+              <path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/>
+              <path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="5"/>
+              <path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/>
+              <path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/>
+            </svg>
+            {% endif %}
+          </button>
+          <button type="button" name="language" value="it" class="da-lang-btn{% if LANGUAGE_CODE|slice:':2' == 'it' %} is-active{% endif %}" lang="it">
+            <span class="da-lang-label">Italiano</span>
+            {% if LANGUAGE_CODE|slice:':2' == 'it' %}
+            <svg class="da-lang-flag" viewBox="0 0 60 40" width="22" height="15" aria-hidden="true" focusable="false">
+              <rect width="20" height="40" fill="#009246"/>
+              <rect x="20" width="20" height="40" fill="#fff"/>
+              <rect x="40" width="20" height="40" fill="#CE2B37"/>
+            </svg>
+            {% endif %}
+          </button>
+        </form>
+      </nav>
+    </details>
+  </div>
+</header>
+{% endwith %}
+<script>
+(function () {
+  document.querySelectorAll('.da-lang-form').forEach(function (form) {
+    if (form.dataset.langClickBound === '1') return;
+    form.dataset.langClickBound = '1';
+    form.addEventListener('click', function (event) {
+      var btn = event.target && event.target.closest
+        ? event.target.closest('.da-lang-btn')
+        : null;
+      if (!btn || !form.contains(btn)) return;
+      event.preventDefault();
+      var lang = btn.getAttribute('value');
+      if (!lang) return;
+      /* replaceState updates the bar; keep language redirect on the current product */
+      var nextInput = form.querySelector('input[type="hidden"][name="next"]');
+      if (nextInput) {
+        nextInput.value = window.location.pathname + window.location.search + window.location.hash;
+      }
+      form.querySelectorAll('input[type="hidden"][name="language"]').forEach(function (node) {
+        node.remove();
+      });
+      var hidden = document.createElement('input');
+      hidden.type = 'hidden';
+      hidden.name = 'language';
+      hidden.value = lang;
+      form.appendChild(hidden);
+      if (typeof form.requestSubmit === 'function') {
+        form.requestSubmit();
+      } else {
+        form.submit();
+      }
+    });
+  });
+})();
+</script>
+<script src="{% static 'tools/js/drose-awakening.js' %}?v=39" defer></script>

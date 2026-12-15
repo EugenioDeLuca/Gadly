@@ -148,6 +148,96 @@ class DroseWorkItem(models.Model):
         return f"{self.media_type} #{self.slot}"
 
 
+class DrosePathPass(models.Model):
+    """Access pass for the Drose autopilot path (free trial or paid via Stripe)."""
+
+    email = models.EmailField(max_length=254, db_index=True)
+    plan_id = models.CharField(max_length=32, default="prova")
+    access_token = models.CharField(max_length=64, unique=True, blank=True)
+    doors_done = models.JSONField(default=list, blank=True)
+    expires_at = models.DateTimeField(null=True, blank=True, db_index=True)
+    paid_at = models.DateTimeField(null=True, blank=True, db_index=True)
+    stripe_checkout_session_id = models.CharField(max_length=255, blank=True, default="", db_index=True)
+    stripe_payment_intent = models.CharField(max_length=255, blank=True, default="")
+    login_token = models.CharField(max_length=64, blank=True, default="", db_index=True)
+    login_token_expires_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    @property
+    def is_expired(self) -> bool:
+        if self.expires_at is None:
+            return False
+        from django.utils import timezone
+
+        return self.expires_at < timezone.now()
+
+    @property
+    def is_paid(self) -> bool:
+        return self.paid_at is not None
+
+    class Meta:
+        ordering = ("-updated_at",)
+        verbose_name_plural = "Drose path passes"
+
+    def __str__(self):
+        return f"{self.email} · {self.plan_id}"
+
+    def save(self, *args, **kwargs):
+        if not self.access_token:
+            import secrets
+
+            self.access_token = secrets.token_urlsafe(32)
+        super().save(*args, **kwargs)
+
+    def mark_door_done(self, door_n: int) -> None:
+        done = [int(x) for x in (self.doors_done or [])]
+        if door_n not in done:
+            done.append(door_n)
+            done.sort()
+            self.doors_done = done
+            self.save(update_fields=["doors_done", "updated_at"])
+
+
+class GadlyProductPass(models.Model):
+    """Paid access to one Gadly digital product (PDF) via Stripe Checkout."""
+
+    email = models.EmailField(max_length=254, db_index=True)
+    product_slug = models.SlugField(max_length=64, db_index=True)
+    access_token = models.CharField(max_length=64, unique=True, blank=True)
+    paid_at = models.DateTimeField(null=True, blank=True, db_index=True)
+    stripe_checkout_session_id = models.CharField(
+        max_length=255, blank=True, default="", db_index=True
+    )
+    stripe_payment_intent = models.CharField(max_length=255, blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    @property
+    def is_paid(self) -> bool:
+        return self.paid_at is not None
+
+    class Meta:
+        ordering = ("-updated_at",)
+        verbose_name_plural = "Gadly product passes"
+        constraints = [
+            models.UniqueConstraint(
+                fields=("email", "product_slug"),
+                name="unique_gadly_product_pass_email_slug",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.email} · {self.product_slug}"
+
+    def save(self, *args, **kwargs):
+        if not self.access_token:
+            import secrets
+
+            self.access_token = secrets.token_urlsafe(32)
+        super().save(*args, **kwargs)
+
+
 class AuthThrottle(models.Model):
     """Sliding-window counters for password-reset / verification-email spam control."""
 

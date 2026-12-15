@@ -1,0 +1,61 @@
+{
+  "name": "Gadly",
+  "short_name": "Percorso",
+  "description": "Rompi i cicli automatici. Un percorso chiuso di 21 giorni.",
+  "id": "/risveglio/",
+  "start_url": "/risveglio/?source=pwa",
+  "scope": "/risveglio/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4ebe0",
+  "theme_color": "#6a1042",
+  "lang": "it",
+  "dir": "ltr",
+  "categories": ["lifestyle", "education"],
+  "shortcuts": [
+    {
+      "name": "7 porte",
+      "short_name": "Porte",
+      "url": "/risveglio/accesso/1/?source=pwa",
+      "icons": [
+        {
+          "src": "/static/tools/images/drose-product-logo-v30.png",
+          "sizes": "512x512",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Il mio percorso",
+      "short_name": "Percorso",
+      "url": "/risveglio/percorso/?source=pwa",
+      "icons": [
+        {
+          "src": "/static/tools/images/drose-product-logo-v30.png",
+          "sizes": "512x512",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "src": "/static/tools/images/drose-product-logo-v30.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/tools/images/drose-product-logo-v30.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/static/tools/images/drose-product-favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
