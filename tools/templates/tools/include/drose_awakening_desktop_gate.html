@@ -1,0 +1,29 @@
+{% load i18n %}
+{# Fuori da .da-wrap via JS: copre telefono/tablet finché il layout mobile non è pronto. #}
+<div
+  id="da-desktop-gate"
+  class="da-desktop-gate"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="da-desktop-gate-title"
+  hidden
+>
+  <div class="da-desktop-gate__card">
+    <p class="da-desktop-gate__brand">Gadly</p>
+    <p class="da-desktop-gate__tag" lang="en">Get Digital, Daily</p>
+    <h1 id="da-desktop-gate-title">{% trans "Desktop only for now" %}</h1>
+    <p class="da-desktop-gate__text">
+      {% trans "Gadly is available on desktop while we finish the phone layout. Please open gadly.it on a computer." %}
+    </p>
+  </div>
+</div>
+<script>
+(function () {
+  var gate = document.getElementById("da-desktop-gate");
+  if (!gate) return;
+  if (gate.parentElement !== document.body) {
+    document.body.appendChild(gate);
+  }
+  gate.removeAttribute("hidden");
+})();
+</script>
