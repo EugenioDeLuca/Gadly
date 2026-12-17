@@ -1019,7 +1019,7 @@ msgstr "Produttività"
 #: .\tools\gadly_catalog.py:41
 #: .\tools\templates\tools\drose_awakening_landing.html:24
 msgid "Busy all day. Still behind."
-msgstr "Occupato tutto il giorno. Sempre indietro."
+msgstr "Sempre occupato. Sempre indietro."
 
 #: .\tools\gadly_catalog.py:42
 #: .\tools\templates\tools\drose_awakening_landing.html:25
@@ -3790,8 +3790,7 @@ msgstr ""
 
 #: .\tools\templates\tools\drose_awakening_landing.html:28
 msgid "One clear kit: pick what matters, protect focus, close the day."
-msgstr ""
-"Un kit chiaro: scegli cosa conta, proteggi il focus, chiudi la giornata."
+msgstr "Un kit chiaro: priorità, focus, giornata chiusa."
 
 #: .\tools\templates\tools\drose_awakening_landing.html:32
 msgid "Close the day"

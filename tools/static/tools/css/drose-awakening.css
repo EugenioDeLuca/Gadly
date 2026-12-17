@@ -2142,7 +2142,7 @@ body.drose-awake.da-doc-page--privacy.da-doc-page--legal .da-doc p.da-privacy-fo
   /* resta il battito rosso come sulle altre pagine privacy */
 }
 
-/* Tablet / phone: 1 colonna centrata, swipe ok ma senza barra scroll visibile */
+/* Tablet / phone: 1 colonna, swipe ok ma senza barra scroll visibile */
 @media (max-width: 1100px) {
   body.drose-awake.da-doc-page--privacy.da-doc-page--legal .da-doc {
     overflow-y: auto !important;
@@ -2184,8 +2184,8 @@ body.drose-awake.da-doc-page--privacy.da-doc-page--legal .da-doc p.da-privacy-fo
   }
 
   body.drose-awake.da-doc-page--privacy.da-doc-page--legal .da-doc section {
-    text-align: center !important;
-    justify-items: center !important;
+    text-align: left !important;
+    justify-items: stretch !important;
     gap: 0.2rem !important;
     padding-bottom: 0.6rem !important;
     width: 100%;
@@ -2200,22 +2200,42 @@ body.drose-awake.da-doc-page--privacy.da-doc-page--legal .da-doc p.da-privacy-fo
   }
 
   body.drose-awake.da-doc-page--privacy.da-doc-page--legal .da-doc h2 {
-    text-align: center !important;
+    text-align: left !important;
     font-size: clamp(1.1rem, 2.7vw, 1.25rem) !important;
-    justify-self: center;
+    justify-self: stretch;
   }
 
   body.drose-awake.da-doc-page--privacy.da-doc-page--legal .da-doc section p {
-    text-align: center !important;
+    text-align: left !important;
+    text-wrap: pretty;
     font-size: clamp(0.98rem, 2.2vw, 1.08rem) !important;
     line-height: 1.4 !important;
     justify-self: stretch;
-    max-width: 36rem;
+    max-width: none;
+    width: 100%;
   }
 
   /* Termini: su tablet entra in una schermata → blocco centrato (se non entra, parte dall’alto) */
   body.drose-awake.da-doc-page--privacy.da-doc-page--legal.da-doc-page--terms .da-doc {
     justify-content: safe center !important;
+  }
+}
+
+/* Phone: usa tutta la larghezza utile (niente colonna stretta + padding doppio) */
+@media (max-width: 900px) {
+  body.drose-awake.da-doc-page--privacy.da-doc-page--legal .da-doc {
+    padding: 0.35rem 0.15rem calc(0.75rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  body.drose-awake.da-doc-page--privacy.da-doc-page--legal .da-doc-inner {
+    max-width: 100% !important;
+    padding-inline: 0 !important;
+  }
+
+  body.drose-awake.da-doc-page--privacy.da-doc-page--legal .da-doc section p,
+  body.drose-awake.da-doc-page--privacy.da-doc-page--legal .da-doc p.da-privacy-foot {
+    max-width: none !important;
+    width: 100% !important;
   }
 }
 
@@ -10718,6 +10738,18 @@ body.drose-awake .da-bg-watermark {
   opacity: 0.14;
 }
 
+/* Phone: fisso al centro del viewport (evita offset del panel / barra iOS) */
+@media (max-width: 900px) {
+  body.drose-awake .da-bg-watermark {
+    position: fixed;
+    left: 50vw;
+    top: 50dvh;
+    width: min(22rem, 78vw);
+    height: min(22rem, 78vw);
+    transform: translate(-50%, -50%);
+  }
+}
+
 body.drose-awake .da-bg-watermark__img {
   display: block;
   width: 100%;
@@ -11008,16 +11040,30 @@ body.da-fit--home .da-offer-price-link:focus-visible strong {
     font-size: clamp(1.26rem, 4.6vw, 1.42rem);
   }
 
-  /* Due frasi problema: niente min-height ereditato che le allarga */
+  /* Due frasi problema: larghezza piena, niente min-height che le allarga */
   body.da-fit--home .da-home-problem {
     gap: 0.05rem;
     line-height: 1.12;
-    min-height: 0;
+    min-height: 0 !important;
+    max-width: 100% !important;
+    width: 100%;
     align-content: start;
+    font-size: clamp(1.2rem, 4.4vw, 1.34rem);
+    text-wrap: pretty;
   }
 
-  body.da-fit--home .da-offer-desc--follow {
-    font-size: clamp(1.18rem, 4.3vw, 1.32rem);
+  body.da-fit--home .da-home-problem > span {
+    max-width: 100%;
+  }
+
+  body.da-fit--home .da-offer-desc--follow,
+  body.da-fit--home .da-offer-desc--follow.da-home-value {
+    font-size: clamp(1.1rem, 4vw, 1.24rem);
+    max-width: 100% !important;
+    width: 100%;
+    min-height: 0 !important;
+    margin-top: 0.55rem;
+    text-wrap: pretty;
   }
 
   /* CTA prodotto: una sola riga su phone/tablet */
