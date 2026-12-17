@@ -7667,21 +7667,22 @@ body.da-preview-page--kit .da-bg-watermark {
     flex: 1 1 auto;
     min-height: 0;
     justify-content: center;
-    align-items: center;
-    /* Spazio sotto la card: altrimenti raggio/bordo inferiori finiscono fuori viewport */
-    padding: 0.4rem 0.45rem calc(0.55rem + env(safe-area-inset-bottom, 0px));
+    align-items: stretch;
+    /* Orizzontale 0: stessa larghezza del nav (logo ↔ puntini menù). Solo spazio sotto. */
+    padding: 0.35rem 0 calc(0.55rem + env(safe-area-inset-bottom, 0px));
     gap: 0;
     overflow: hidden;
     box-sizing: border-box;
   }
 
   body.da-preview-page--kit .da-kit-screen__stage {
-    width: min(26.5rem, 100%);
+    width: 100%;
+    max-width: none;
     flex: 1 1 auto;
     min-height: 0;
     max-height: 100%;
     height: auto;
-    align-items: center;
+    align-items: stretch;
     justify-content: center;
     overflow: visible;
     background: transparent;
