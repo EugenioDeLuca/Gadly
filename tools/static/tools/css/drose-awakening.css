@@ -1321,6 +1321,20 @@ body.da-doc-page--contact .da-brand-tagline {
   display: none !important;
 }
 
+/* Nessun consenso ancora: banner visibile al primo paint (niente lampo dopo lo script) */
+html:not(.da-cookie-pref-done) .da-cookie-banner[hidden] {
+  display: flex !important;
+}
+
+/* Contenuto stabile: evita FOIT/lampo tipografico all’ingresso pagina */
+html:not(.da-fonts-ready) body.drose-awake .da-wrap {
+  opacity: 0;
+}
+
+html.da-fonts-ready body.drose-awake .da-wrap {
+  opacity: 1;
+}
+
 .da-cookie-banner__body {
   display: flex;
   flex-direction: column;
@@ -1918,8 +1932,8 @@ body.da-doc-page--privacy:not(.da-doc-page--products-browser) .da-doc p.da-priva
   }
 }
 
-/* Privacy “pagina contatti” + Contatti email: stesso battito del link home */
-body.da-doc-page--privacy:not(.da-doc-page--products-browser) .da-doc p.da-privacy-foot a.da-privacy-foot__link {
+/* Privacy “pagina contatti” + Contatti email: stesso battito del link home (solo a fonts ready) */
+html.da-fonts-ready body.da-doc-page--privacy:not(.da-doc-page--products-browser) .da-doc p.da-privacy-foot a.da-privacy-foot__link {
   animation: da-home-cta-heartbeat 1.7s ease-in-out infinite;
 }
 

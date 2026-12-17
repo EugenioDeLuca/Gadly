@@ -41,9 +41,8 @@
   if (!banner || !accept || !refuse || !minimize || !ear) return;
 
   /* Fuori da .da-panel/.da-wrap (overflow:hidden) altrimenti il cerchietto viene ritagliato.
-     Resta hidden durante lo spostamento → un solo reveal (niente doppio paint). */
+     Non forzare hidden durante lo spostamento: evita lampo se già visibile al primo paint. */
   if (banner.parentElement !== document.body) {
-    banner.setAttribute("hidden", "");
     document.body.appendChild(banner);
   }
 

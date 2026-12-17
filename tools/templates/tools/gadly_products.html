@@ -9,7 +9,7 @@
   {% include "tools/include/gadly_seo.html" with seo_title="Gadly" seo_description="Gadly products: paid digital tools for everyday life, one clear focus at a time." seo_og_type="website" %}
 
   {% include "tools/include/drose_fonts_boot.html" %}
-  <link rel="stylesheet" href="{% static 'tools/css/drose-awakening.css' %}?v=1234">
+  <link rel="stylesheet" href="{% static 'tools/css/drose-awakening.css' %}?v=1235">
 </head>
 <body class="drose-awake da-doc-page da-doc-page--privacy da-doc-page--products-browser"{% if browser_kind == 'bundles' %} data-da-browser="bundles"{% endif %}{% if initial_slug %} data-da-product-start="{{ initial_slug }}"{% endif %}{% if initial_product.category_key %} data-da-wm-cat="{{ initial_product.category_key }}"{% elif products.0.category_key %} data-da-wm-cat="{{ products.0.category_key }}"{% endif %} data-da-product-url-pattern="{% url product_url_name slug='__SLUG__' %}">
   <div class="da-wrap da-wrap--short">
