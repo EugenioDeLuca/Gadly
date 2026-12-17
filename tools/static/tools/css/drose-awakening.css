@@ -5065,7 +5065,8 @@ body.da-doc-page--products-browser[data-da-browser="bundles"] .da-product-brochu
     padding: 0 0.65rem;
     border: 1px solid #c5d0da;
     border-radius: 0.4rem;
-    font-size: 0.94rem;
+    /* ≥16px: evita lo zoom iOS sul focus (che poi non torna indietro) */
+    font-size: 16px;
     text-align: center;
     appearance: none;
     -webkit-appearance: none;
