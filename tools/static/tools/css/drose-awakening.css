@@ -2728,6 +2728,20 @@ body.da-doc-page--products-browser .da-product-brochure__kit-note {
   text-align: center;
 }
 
+/* Due frasi kit-note: a capo fisso dopo il punto (niente “ready.” da solo) */
+body.da-doc-page--products-browser .da-product-brochure__kit-note.da-privacy-split {
+  display: grid;
+  gap: 0.08rem;
+  justify-items: center;
+  text-align: center;
+}
+
+body.da-doc-page--products-browser .da-product-brochure__kit-note.da-privacy-split > span {
+  display: block;
+  max-width: 100%;
+  text-wrap: balance;
+}
+
 body.da-checkout-page .da-checkout-kit-prose {
   margin: 0.35rem auto 0;
   max-width: 28rem;
@@ -4271,6 +4285,15 @@ body.da-checkout-page .da-product-pdf-mock {
     box-shadow: none;
     color: color-mix(in srgb, var(--da-buy-pulse-lit, #0284c7) 38%, #4a6a82);
     -webkit-text-fill-color: color-mix(in srgb, var(--da-buy-pulse-lit, #0284c7) 38%, #4a6a82);
+  }
+
+  body.da-doc-page--products-browser .da-product-brochure__kit-note.da-privacy-split {
+    justify-items: start;
+    text-align: left;
+  }
+
+  body.da-doc-page--products-browser .da-product-brochure__kit-note.da-privacy-split > span {
+    text-align: left;
   }
 
   /* A capo permesso: nowrap tagliava Full Daily e i blurb lunghi */

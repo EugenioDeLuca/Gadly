@@ -990,6 +990,12 @@ msgid "Priorities get lost in the noise."
 msgstr "Priorities get lost in the noise."
 
 #: .\tools\gadly_catalog.py:43
+msgid "One clear method."
+msgstr "One clear method."
+
+msgid "A day you can finally close."
+msgstr "A day you can finally close."
+
 msgid "One clear method. A day you can finally close."
 msgstr "One clear method. A day you can finally close."
 
@@ -3878,6 +3884,12 @@ msgstr "What it is"
 #: .\tools\templates\tools\gadly_products.html:68
 msgid "Interactive digital kit. You use it when it is ready."
 msgstr "Interactive digital kit. You use it when it is ready."
+
+msgid "Interactive digital kit."
+msgstr "Interactive digital kit."
+
+msgid "You use it when it is ready."
+msgstr "You use it when it is ready."
 
 #: .\tools\templates\tools\gadly_product_checkout.html:76
 #: .\tools\templates\tools\gadly_products.html:107

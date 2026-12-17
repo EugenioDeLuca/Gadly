@@ -40,7 +40,8 @@ PRODUCTS: list[dict] = [
         "blurb": (
             gettext_lazy("Busy all day. Still behind."),
             gettext_lazy("Priorities get lost in the noise."),
-            gettext_lazy("One clear method. A day you can finally close."),
+            gettext_lazy("One clear method."),
+            gettext_lazy("A day you can finally close."),
         ),
         # Soft-launch: promessa / lista interesse (niente checkout finché il kit non è pronto)
         "status": "soon",

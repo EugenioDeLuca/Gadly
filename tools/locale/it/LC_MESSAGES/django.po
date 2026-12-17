@@ -1027,6 +1027,14 @@ msgid "Priorities get lost in the noise."
 msgstr "Le priorità spariscono nel rumore."
 
 #: .\tools\gadly_catalog.py:43
+msgid "One clear method."
+msgstr "Un metodo chiaro."
+
+#: .\tools\gadly_catalog.py:44
+msgid "A day you can finally close."
+msgstr "Una giornata che si chiude."
+
+#: .\tools\gadly_catalog.py:43
 msgid "One clear method. A day you can finally close."
 msgstr "Un metodo chiaro. Una giornata che si chiude."
 
@@ -4179,6 +4187,12 @@ msgstr "Cos’è"
 #: .\tools\templates\tools\gadly_products.html:68
 msgid "Interactive digital kit. You use it when it is ready."
 msgstr "Kit digitale interattivo. Lo usi quando è pronto."
+
+msgid "Interactive digital kit."
+msgstr "Kit digitale interattivo."
+
+msgid "You use it when it is ready."
+msgstr "Lo usi quando è pronto."
 
 #: .\tools\templates\tools\gadly_product_checkout.html:76
 #: .\tools\templates\tools\gadly_products.html:107

@@ -51,7 +51,10 @@
               {% if product.deliverables and not product.is_bundle %}
               <div class="da-product-brochure__box">
                 <p class="da-product-brochure__box-label">{% trans "What it is" %}</p>
-                <p class="da-product-brochure__kit-note">{% trans "Interactive digital kit. You use it when it is ready." %}</p>
+                <p class="da-product-brochure__kit-note da-privacy-split">
+                  <span>{% trans "Interactive digital kit." %}</span>
+                  <span>{% trans "You use it when it is ready." %}</span>
+                </p>
                 {% if product.brochure_prose %}
                 <p class="da-product-brochure__prose da-checkout-kit-prose">{{ product.brochure_prose }}</p>
                 {% endif %}
