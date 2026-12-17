@@ -2184,8 +2184,8 @@ body.drose-awake.da-doc-page--privacy.da-doc-page--legal .da-doc p.da-privacy-fo
   }
 
   body.drose-awake.da-doc-page--privacy.da-doc-page--legal .da-doc section {
-    text-align: left !important;
-    justify-items: stretch !important;
+    text-align: center !important;
+    justify-items: center !important;
     gap: 0.2rem !important;
     padding-bottom: 0.6rem !important;
     width: 100%;
@@ -2200,13 +2200,13 @@ body.drose-awake.da-doc-page--privacy.da-doc-page--legal .da-doc p.da-privacy-fo
   }
 
   body.drose-awake.da-doc-page--privacy.da-doc-page--legal .da-doc h2 {
-    text-align: left !important;
+    text-align: center !important;
     font-size: clamp(1.1rem, 2.7vw, 1.25rem) !important;
-    justify-self: stretch;
+    justify-self: center;
   }
 
   body.drose-awake.da-doc-page--privacy.da-doc-page--legal .da-doc section p {
-    text-align: left !important;
+    text-align: center !important;
     text-wrap: pretty;
     font-size: clamp(0.98rem, 2.2vw, 1.08rem) !important;
     line-height: 1.4 !important;
