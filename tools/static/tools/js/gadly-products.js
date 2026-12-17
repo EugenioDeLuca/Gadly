@@ -539,6 +539,54 @@
   } catch (e) {}
 })();
 
+/* Mobile: dopo blur email riporta la pagina in alto (iOS lascia lo scroll della tastiera). */
+(function () {
+  var inputs = Array.prototype.slice.call(
+    document.querySelectorAll('.da-product-preorder-form input[type="email"]')
+  );
+  if (!inputs.length) return;
+
+  function isMobileProducts() {
+    try {
+      return window.matchMedia("(max-width: 900px)").matches;
+    } catch (e) {
+      return true;
+    }
+  }
+
+  function resetPageScroll() {
+    if (!isMobileProducts()) return;
+    try {
+      window.scrollTo(0, 0);
+    } catch (e) {}
+    if (document.documentElement) document.documentElement.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
+    var nodes = document.querySelectorAll(
+      ".da-wrap, .da-panel, .da-product-browser, .da-product-rail, .da-product-slide, .da-product-slide__copy, .da-product-slide__inner"
+    );
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].scrollTop) nodes[i].scrollTop = 0;
+    }
+  }
+
+  inputs.forEach(function (input) {
+    input.addEventListener("blur", function () {
+      resetPageScroll();
+      setTimeout(resetPageScroll, 50);
+      setTimeout(resetPageScroll, 280);
+    });
+  });
+
+  if (window.visualViewport) {
+    var lastH = window.visualViewport.height;
+    window.visualViewport.addEventListener("resize", function () {
+      var h = window.visualViewport.height;
+      if (h > lastH + 50) resetPageScroll();
+      lastH = h;
+    });
+  }
+})();
+
 /* Preordine: errore/notice nell’email scompare al digita / focus (o dopo 4s). */
 (function () {
   var wraps = Array.prototype.slice.call(
@@ -587,6 +635,8 @@
   var decks = Array.prototype.slice.call(document.querySelectorAll("[data-da-mock-deck]"));
   if (!decks.length) return;
   var STORAGE_KEY = "da-gadly-mock-view";
+  /* Pagina preview: al rientro sempre slide 0 (niente memoria tra visite) */
+  var isKitPreview = document.body.classList.contains("da-preview-page--kit");
 
   decks.forEach(function (deck, deckIndex) {
     var views = Array.prototype.slice.call(deck.querySelectorAll("[data-da-mock-view]"));
@@ -599,6 +649,7 @@
     var index = 0;
 
     function readStored() {
+      if (isKitPreview) return 0;
       try {
         var raw = sessionStorage.getItem(storeKey);
         if (raw == null) return 0;
@@ -611,6 +662,12 @@
     }
 
     function writeStored(n) {
+      if (isKitPreview) {
+        try {
+          sessionStorage.removeItem(storeKey);
+        } catch (e) {}
+        return;
+      }
       try {
         sessionStorage.setItem(storeKey, String(n));
       } catch (e) {}
@@ -683,10 +740,31 @@
       show(stored);
     }
 
-    syncFromStore();
-    /* bfcache: riallinea senza forzare uno switch se già ok */
+    if (isKitPreview) {
+      show(0);
+    } else {
+      syncFromStore();
+    }
+    /* bfcache: preview → sempre slide 0; prodotto → ripristina store */
     window.addEventListener("pageshow", function (ev) {
+      if (isKitPreview) {
+        show(0);
+        return;
+      }
       if (ev.persisted) syncFromStore();
     });
   });
+
+  /* Torna indietro dalla preview: azzera memoria slide */
+  if (isKitPreview) {
+    document.querySelectorAll(".da-product-pdf-mock__back a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        try {
+          Object.keys(sessionStorage).forEach(function (k) {
+            if (k.indexOf(STORAGE_KEY) === 0) sessionStorage.removeItem(k);
+          });
+        } catch (e) {}
+      });
+    });
+  }
 })();

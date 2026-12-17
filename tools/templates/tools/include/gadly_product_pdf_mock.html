@@ -184,13 +184,19 @@
           if (decks[d] === deck) { deckIndex = d; break; }
         }
         var n = 0;
-        try {
-          var raw = sessionStorage.getItem("da-gadly-mock-view:" + deckIndex);
-          if (raw != null) {
-            var parsed = parseInt(raw, 10);
-            if (!isNaN(parsed) && parsed >= 0 && parsed < views.length) n = parsed;
-          }
-        } catch (e) {}
+        /* Preview kit: sempre dalla prima slide (niente ripristino al rientro) */
+        var isKitPreview = document.body && document.body.classList.contains("da-preview-page--kit");
+        if (isKitPreview) {
+          try { sessionStorage.removeItem("da-gadly-mock-view:" + deckIndex); } catch (e) {}
+        } else {
+          try {
+            var raw = sessionStorage.getItem("da-gadly-mock-view:" + deckIndex);
+            if (raw != null) {
+              var parsed = parseInt(raw, 10);
+              if (!isNaN(parsed) && parsed >= 0 && parsed < views.length) n = parsed;
+            }
+          } catch (e) {}
+        }
         var caption = deck.querySelector("[data-da-mock-caption]");
         var dots = deck.querySelectorAll("[data-da-mock-dot]");
         for (var i = 0; i < views.length; i++) {
