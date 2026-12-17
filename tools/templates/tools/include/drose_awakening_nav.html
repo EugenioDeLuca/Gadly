@@ -21,8 +21,12 @@
       </summary>
       <nav class="da-menu-panel" aria-label="{% trans 'Navigation' %}">
         <a href="{% url 'home' %}"{% if url_name == 'home' or url_name == 'drose_awakening' %} class="is-current" aria-current="page"{% endif %}><span>{% trans "Home" %}</span></a>
-        <a href="{% url 'gadly_products_en' %}"{% if url_name == 'gadly_products' or url_name == 'gadly_products_en' or url_name == 'gadly_product' or url_name == 'gadly_product_en' or url_name == 'gadly_product_checkout' or url_name == 'gadly_product_checkout_en' or url_name == 'gadly_product_thanks' or url_name == 'gadly_product_thanks_en' or url_name == 'gadly_product_preview' or url_name == 'gadly_product_preview_en' %}{% if product_slug != 'bundle-daily-3' and product_slug != 'bundle-daily-5' %} class="is-current" aria-current="page"{% endif %}{% endif %}><span>{% trans "Tools" %}</span></a>
-        <a href="{% url 'gadly_bundles_en' %}"{% if url_name == 'gadly_bundles' or url_name == 'gadly_bundles_en' or product_slug == 'bundle-daily-3' or product_slug == 'bundle-daily-5' %} class="is-current" aria-current="page"{% endif %}><span>{% trans "Bundles" %}</span></a>
+        <a href="{% url 'gadly_product_en' slug='giornata-sotto-controllo' %}"{% if url_name == 'gadly_products' or url_name == 'gadly_products_en' or url_name == 'gadly_product' or url_name == 'gadly_product_en' or url_name == 'gadly_product_checkout' or url_name == 'gadly_product_checkout_en' or url_name == 'gadly_product_thanks' or url_name == 'gadly_product_thanks_en' or url_name == 'gadly_product_preview' or url_name == 'gadly_product_preview_en' or url_name == 'gadly_bundles' or url_name == 'gadly_bundles_en' %} class="is-current" aria-current="page"{% endif %}><span>{% trans "Tools" %}</span></a>
+        <div class="da-menu-legal" role="group" aria-label="{% trans 'Legal' %}">
+          <a href="{% url 'drose_awakening_privacy' %}"{% if url_name == 'drose_awakening_privacy' %} class="is-current" aria-current="page"{% endif %}><span>{% trans "Privacy" %}</span></a>
+          <a href="{% url 'drose_awakening_terms' %}"{% if url_name == 'drose_awakening_terms' %} class="is-current" aria-current="page"{% endif %}><span>{% trans "Terms" %}</span></a>
+          <a href="{% url 'drose_awakening_contact' %}"{% if url_name == 'drose_awakening_contact' %} class="is-current" aria-current="page"{% endif %}><span>{% trans "Contact" %}</span></a>
+        </div>
         <form action="{% url 'set_language' %}" method="post" class="da-lang-form" aria-label="Language">
           {% csrf_token %}
           <input type="hidden" name="next" value="{{ request.get_full_path }}">

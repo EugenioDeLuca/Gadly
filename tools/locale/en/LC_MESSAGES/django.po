@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Tools Site\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 07:29+0100\n"
+"POT-Creation-Date: 2026-12-17 10:08+0100\n"
 "PO-Revision-Date: 2025-03-11 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -17,11 +17,11 @@ msgstr ""
 msgid "Too many login attempts. Please try again in 15 minutes."
 msgstr ""
 
-#: .\config\settings.py:261
+#: .\config\settings.py:274
 msgid "English"
 msgstr ""
 
-#: .\config\settings.py:262
+#: .\config\settings.py:275
 msgid "Italian"
 msgstr ""
 
@@ -418,7 +418,7 @@ msgid ""
 "today? Follow the feeling."
 msgstr ""
 
-#: .\tools\drose_awakening.py:283 .\tools\drose_awakening.py:1130
+#: .\tools\drose_awakening.py:283 .\tools\drose_awakening.py:1137
 msgid "Your access period ended. Choose a plan to continue."
 msgstr ""
 
@@ -426,8 +426,8 @@ msgstr ""
 msgid "You are logged out."
 msgstr ""
 
-#: .\tools\drose_awakening.py:287 .\tools\drose_awakening.py:900
-#: .\tools\gadly_payments.py:297
+#: .\tools\drose_awakening.py:287 .\tools\drose_awakening.py:907
+#: .\tools\gadly_catalog.py:901
 msgid "Payment cancelled. You can try again when ready."
 msgstr ""
 
@@ -575,7 +575,7 @@ msgstr ""
 msgid "Practice"
 msgstr ""
 
-#: .\tools\drose_awakening.py:631 .\tools\gadly_catalog.py:543
+#: .\tools\drose_awakening.py:631 .\tools\gadly_catalog.py:566
 msgid "Write here"
 msgstr ""
 
@@ -625,40 +625,40 @@ msgstr ""
 msgid "Print it. Fill one door at a time. Do not rush to the next page."
 msgstr ""
 
-#: .\tools\drose_awakening.py:922
+#: .\tools\drose_awakening.py:929
 msgid "Enter an email to start the path"
 msgstr ""
 
-#: .\tools\drose_awakening.py:957
+#: .\tools\drose_awakening.py:964
 msgid ""
 "Your free period already ended or was used. Choose a paid plan to continue."
 msgstr ""
 
-#: .\tools\drose_awakening.py:975
+#: .\tools\drose_awakening.py:982
 msgid ""
 "Card payments are not configured yet. Set Stripe keys on the server, or "
 "start free."
 msgstr ""
 
-#: .\tools\drose_awakening.py:1001
+#: .\tools\drose_awakening.py:1008
 msgid "Could not start card payment. Try again in a moment."
 msgstr ""
 
-#: .\tools\drose_awakening.py:1118
+#: .\tools\drose_awakening.py:1125
 #, fuzzy
 #| msgid "Drose Drone Services"
 msgid "Enter your email"
 msgstr "Drose Drone Services"
 
-#: .\tools\drose_awakening.py:1128
+#: .\tools\drose_awakening.py:1135
 msgid "Could not send the login email. Try again in a moment."
 msgstr ""
 
-#: .\tools\drose_awakening.py:1134
+#: .\tools\drose_awakening.py:1141
 msgid "Payment is required for that plan. Complete checkout to open the path."
 msgstr ""
 
-#: .\tools\drose_awakening.py:1136
+#: .\tools\drose_awakening.py:1143
 msgid "No path with this email yet. Start free to open it."
 msgstr ""
 
@@ -679,7 +679,8 @@ msgstr "File Analyzer"
 
 #: .\tools\drose_quotes.py:103 .\tools\drose_quotes.py:212 .\tools\forms.py:51
 #: .\tools\templates\tools\account_profile.html:131
-#: .\tools\templates\tools\gadly_product_checkout.html:42
+#: .\tools\templates\tools\gadly_product_checkout.html:67
+#: .\tools\templates\tools\gadly_products.html:98
 msgid "Email"
 msgstr ""
 
@@ -963,431 +964,407 @@ msgstr ""
 msgid "request a new verification email"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:24
+#: .\tools\gadly_catalog.py:32
 #, fuzzy
 #| msgid "Top tools"
 msgid "4 tools"
 msgstr "Top tools"
 
-#: .\tools\gadly_catalog.py:29 .\tools\gadly_catalog.py:257
-#: .\tools\gadly_catalog.py:301 .\tools\ordine_del_giorno.py:68
-msgid "Order in the Day"
-msgstr ""
+#: .\tools\gadly_catalog.py:37 .\tools\gadly_catalog.py:266
+#: .\tools\gadly_catalog.py:310 .\tools\ordine_del_giorno.py:70
+msgid "Day Under Control"
+msgstr "Day Under Control"
 
-#: .\tools\gadly_catalog.py:30
+#: .\tools\gadly_catalog.py:38
 msgid "Productivity"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:33
-msgid "You start many things and finish only a few."
-msgstr ""
+#: .\tools\gadly_catalog.py:41
+#: .\tools\templates\tools\drose_awakening_landing.html:24
+msgid "Busy all day. Still behind."
+msgstr "Busy all day. Still behind."
 
-#: .\tools\gadly_catalog.py:34
-msgid "The day fills up, yet nothing important really lands."
-msgstr ""
+#: .\tools\gadly_catalog.py:42
+#: .\tools\templates\tools\drose_awakening_landing.html:25
+msgid "Priorities get lost in the noise."
+msgstr "Priorities get lost in the noise."
 
-#: .\tools\gadly_catalog.py:35
-msgid "This gives you clear priorities and a day you can close."
-msgstr ""
+#: .\tools\gadly_catalog.py:43
+msgid "One clear method. A day you can finally close."
+msgstr "One clear method. A day you can finally close."
 
-#: .\tools\gadly_catalog.py:43 .\tools\gadly_catalog.py:90
-#: .\tools\gadly_catalog.py:137 .\tools\gadly_catalog.py:184
-#: .\tools\gadly_catalog.py:229 .\tools\gadly_catalog.py:271
-#: .\tools\gadly_catalog.py:323 .\tools\gadly_catalog.py:808
+#: .\tools\gadly_catalog.py:48
+msgid "Interactive kit"
+msgstr "Interactive kit"
+
+#: .\tools\gadly_catalog.py:52 .\tools\gadly_catalog.py:99
+#: .\tools\gadly_catalog.py:146 .\tools\gadly_catalog.py:193
+#: .\tools\gadly_catalog.py:238 .\tools\gadly_catalog.py:280
+#: .\tools\gadly_catalog.py:332
 msgid "What is it?"
-msgstr ""
+msgstr "What is it?"
 
-#: .\tools\gadly_catalog.py:45
+#: .\tools\gadly_catalog.py:54
 msgid ""
-"When the day feels full and empty at once, four tools put priorities, focus, "
-"and closure back in place. You see what matters, protect the deep work, and "
-"end the day with a clean handoff to tomorrow."
+"An interactive kit: priorities, focus timer, daily rhythm, week view — pick "
+"what matters, protect focus, close the day clean."
 msgstr ""
+"An interactive kit: priorities, focus timer, daily rhythm, week view — pick "
+"what matters, protect focus, close the day clean."
 
-#: .\tools\gadly_catalog.py:52 .\tools\gadly_catalog.py:261
-#: .\tools\gadly_catalog.py:305 .\tools\gadly_product_kits.py:31
+#: .\tools\gadly_catalog.py:61 .\tools\gadly_catalog.py:270
+#: .\tools\gadly_catalog.py:314 .\tools\gadly_product_kits.py:31
 msgid "Money Under Control"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:53
+#: .\tools\gadly_catalog.py:62
 msgid "Money"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:56
+#: .\tools\gadly_catalog.py:65
 msgid "You never quite see where the money goes."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:57
+#: .\tools\gadly_catalog.py:66
 msgid "Without a clear picture, saving stays a vague hope."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:58
+#: .\tools\gadly_catalog.py:67
 msgid "This makes spending clear and saving start without jargon."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:65
+#: .\tools\gadly_catalog.py:74
 msgid "The map"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:66
+#: .\tools\gadly_catalog.py:75
 msgid "See income and spending in one clear view."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:69 .\tools\gadly_catalog.py:116
-#: .\tools\gadly_catalog.py:163
+#: .\tools\gadly_catalog.py:78 .\tools\gadly_catalog.py:125
+#: .\tools\gadly_catalog.py:172
 msgid "The sheet"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:70
+#: .\tools\gadly_catalog.py:79
 msgid "Ready template to track where money goes."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:73
+#: .\tools\gadly_catalog.py:82
 msgid "The rule"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:74
+#: .\tools\gadly_catalog.py:83
 msgid "One simple save habit without jargon."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:77
+#: .\tools\gadly_catalog.py:86
 msgid "The month"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:79
+#: .\tools\gadly_catalog.py:88
 msgid ""
 "A monthly check so you keep the thread. Five money blocks and what to do "
 "next."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:83 .\tools\gadly_catalog.py:130
-#: .\tools\gadly_catalog.py:177 .\tools\gadly_catalog.py:222
-#: .\tools\ordine_del_giorno.py:37
+#: .\tools\gadly_catalog.py:92 .\tools\gadly_catalog.py:139
+#: .\tools\gadly_catalog.py:186 .\tools\gadly_catalog.py:231
+#: .\tools\ordine_del_giorno.py:39
 msgid "The snags"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:84
+#: .\tools\gadly_catalog.py:93
 msgid "Five money blocks and what to do next."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:92
+#: .\tools\gadly_catalog.py:101
 msgid ""
 "When money feels foggy, four tools show the flow, the save rule, and a "
 "monthly check you can keep. You map income and spending, start a simple save "
 "habit, and close each month knowing what to do next."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:99 .\tools\gadly_catalog.py:265
-#: .\tools\gadly_catalog.py:309 .\tools\gadly_product_kits.py:88
+#: .\tools\gadly_catalog.py:108 .\tools\gadly_catalog.py:274
+#: .\tools\gadly_catalog.py:318 .\tools\gadly_product_kits.py:88
 msgid "Sport Without Excuses"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:100
+#: .\tools\gadly_catalog.py:109
 msgid "Wellbeing"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:103
+#: .\tools\gadly_catalog.py:112
 msgid "You mean to train, then the week eats the plan."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:104
+#: .\tools\gadly_catalog.py:113
 msgid "Busy days win, and the rhythm never quite starts."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:105
+#: .\tools\gadly_catalog.py:114
 msgid "This builds a training rhythm you can keep on real weeks."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:112 .\tools\gadly_catalog.py:218
+#: .\tools\gadly_catalog.py:121 .\tools\gadly_catalog.py:227
 msgid "The plan"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:113
+#: .\tools\gadly_catalog.py:122
 msgid "A clear weekly training structure."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:117
+#: .\tools\gadly_catalog.py:126
 msgid "Ready log to track your sessions."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:120
+#: .\tools\gadly_catalog.py:129
 msgid "The warm-up"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:121 .\tools\gadly_product_kits.py:122
+#: .\tools\gadly_catalog.py:130 .\tools\gadly_product_kits.py:122
 msgid "A short start so you actually begin."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:124 .\tools\gadly_catalog.py:171
-#: .\tools\ordine_del_giorno.py:33
+#: .\tools\gadly_catalog.py:133 .\tools\gadly_catalog.py:180
+#: .\tools\ordine_del_giorno.py:35
 msgid "The week"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:126
+#: .\tools\gadly_catalog.py:135
 msgid ""
 "Seven days with room for real life. Five training blocks and what to do next."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:131
+#: .\tools\gadly_catalog.py:140
 msgid "Five training blocks and what to do next."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:139
+#: .\tools\gadly_catalog.py:148
 msgid ""
 "When excuses win the week, four tools give you a plan, a log, a short start, "
 "and a rhythm that fits real life. You know what to do, you actually begin, "
 "and busy days stop wiping the whole week out."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:146 .\tools\gadly_catalog.py:313
+#: .\tools\gadly_catalog.py:155 .\tools\gadly_catalog.py:322
 #: .\tools\gadly_product_kits.py:143
 msgid "Habits That Stick"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:147
+#: .\tools\gadly_catalog.py:156
 msgid "Habits"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:150
+#: .\tools\gadly_catalog.py:159
 msgid "Habits restart, then fade within days."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:151
+#: .\tools\gadly_catalog.py:160
 msgid "Busy weeks win, and the streak never quite sticks."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:152
+#: .\tools\gadly_catalog.py:161
 msgid "This builds small repeats that hold a whole week."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:159
+#: .\tools\gadly_catalog.py:168
 msgid "The cue"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:160
+#: .\tools\gadly_catalog.py:169
 msgid "One clear trigger so the habit starts."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:164
+#: .\tools\gadly_catalog.py:173
 msgid "Ready log for the tiny daily repeat."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:167
+#: .\tools\gadly_catalog.py:176
 msgid "The streak"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:168
+#: .\tools\gadly_catalog.py:177
 msgid "A simple way to see progress without guilt."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:173
+#: .\tools\gadly_catalog.py:182
 msgid "Seven days built for real life. Five habit blocks and what to do next."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:178
+#: .\tools\gadly_catalog.py:187
 msgid "Five habit blocks and what to do next."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:186
+#: .\tools\gadly_catalog.py:195
 msgid ""
 "When habits keep slipping, four tools lock a cue, a log, a streak, and a "
 "week you can actually finish. You start with a clear trigger, keep the tiny "
 "repeat visible, and close the week without restarting from zero."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:193 .\tools\gadly_catalog.py:317
+#: .\tools\gadly_catalog.py:202 .\tools\gadly_catalog.py:326
 #: .\tools\gadly_product_kits.py:198
 msgid "Exam Without Panic"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:194
+#: .\tools\gadly_catalog.py:203
 msgid "Study"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:197
+#: .\tools\gadly_catalog.py:206
 msgid "You study hard, then panic eats the plan."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:198
+#: .\tools\gadly_catalog.py:207
 msgid "Effort scatters, and the last days become a spiral."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:199
+#: .\tools\gadly_catalog.py:208
 msgid "This gives you a seven-day path you can follow."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:206 .\tools\ordine_del_giorno.py:21
+#: .\tools\gadly_catalog.py:215 .\tools\ordine_del_giorno.py:23
 msgid "The method"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:207
+#: .\tools\gadly_catalog.py:216
 msgid "How to study in focused blocks."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:210
+#: .\tools\gadly_catalog.py:219
 msgid "Memory"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:211 .\tools\gadly_product_kits.py:233
+#: .\tools\gadly_catalog.py:220 .\tools\gadly_product_kits.py:233
 msgid "Techniques that stick without panic."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:214
+#: .\tools\gadly_catalog.py:223
 msgid "Templates"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:215
+#: .\tools\gadly_catalog.py:224
 msgid "Ready sheets for the seven days."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:219
+#: .\tools\gadly_catalog.py:228
 msgid "A day-by-day path to the exam."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:223
+#: .\tools\gadly_catalog.py:232
 msgid "Five study blocks and what to do next."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:231
+#: .\tools\gadly_catalog.py:240
 msgid ""
 "When exam panic scatters your study, four tools give method, memory, ready "
 "sheets, and a day-by-day path. You work in focused blocks, keep what you "
 "learn, and walk into the exam with a plan instead of a spiral."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:238
+#: .\tools\gadly_catalog.py:247
 msgid "Daily Core · 3"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:239 .\tools\gadly_catalog.py:281
+#: .\tools\gadly_catalog.py:248 .\tools\gadly_catalog.py:290
 msgid "Bundle"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:248
+#: .\tools\gadly_catalog.py:257
 msgid "Day, money, and training keep falling apart alone."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:249
+#: .\tools\gadly_catalog.py:258
 msgid "Fixing one piece fails when the other two drag it down."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:250
+#: .\tools\gadly_catalog.py:259
 msgid "This pack locks the three core systems together."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:254
+#: .\tools\gadly_catalog.py:263
 msgid "3 tools"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:258 .\tools\gadly_catalog.py:302
+#: .\tools\gadly_catalog.py:267 .\tools\gadly_catalog.py:311
 msgid "Priorities and a day you can close."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:262 .\tools\gadly_catalog.py:306
+#: .\tools\gadly_catalog.py:271 .\tools\gadly_catalog.py:315
 msgid "See the flow and start saving."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:266 .\tools\gadly_catalog.py:310
+#: .\tools\gadly_catalog.py:275 .\tools\gadly_catalog.py:319
 msgid "A training rhythm for busy weeks."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:273
+#: .\tools\gadly_catalog.py:282
 msgid ""
 "Three tools, one thread: order the day, the money, and the body without "
 "buying them one by one. You get the three core systems that hold a normal "
 "week: priorities, cash flow, and training, working as one pack."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:280
+#: .\tools\gadly_catalog.py:289
 msgid "Full Daily · 5"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:292
+#: .\tools\gadly_catalog.py:301
 msgid "Every area of the week has its own mess."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:293
+#: .\tools\gadly_catalog.py:302
 msgid "Day, money, body, habits, and study pull in five directions."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:294
+#: .\tools\gadly_catalog.py:303
 msgid "This pack covers the full daily line in one go."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:298
+#: .\tools\gadly_catalog.py:307
 msgid "5 tools"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:314
+#: .\tools\gadly_catalog.py:323
 msgid "Small repeats that survive the week."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:318
+#: .\tools\gadly_catalog.py:327
 msgid "A seven-day path without the spiral."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:325
+#: .\tools\gadly_catalog.py:334
 msgid ""
 "All five tools in one pack: day, money, training, habits, and study in one "
 "daily system. One purchase covers the full line so every area of the week "
 "shares the same clear method."
 msgstr ""
 
-#: .\tools\gadly_catalog.py:461
+#: .\tools\gadly_catalog.py:470
 #, python-format
 msgid "Save %(pct)s%%"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:541 .\tools\gadly_product_kits.py:343
-#: .\tools\ordine_del_giorno.py:69
+#: .\tools\gadly_catalog.py:564 .\tools\gadly_product_kits.py:343
+#: .\tools\ordine_del_giorno.py:71
 msgid "This file contains:"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:639 .\tools\gadly_catalog.py:725
-#: .\tools\gadly_catalog.py:793 .\tools\gadly_catalog.py:869
-#: .\tools\gadly_catalog.py:901 .\tools\gadly_payments.py:288
-#: .\tools\gadly_payments.py:393 .\tools\gadly_payments.py:427
-#: .\tools\gadly_payments.py:449
+#: .\tools\gadly_catalog.py:662 .\tools\gadly_catalog.py:750
+#: .\tools\gadly_catalog.py:820 .\tools\gadly_catalog.py:854
+#: .\tools\gadly_catalog.py:889 .\tools\gadly_payments.py:371
+#: .\tools\gadly_payments.py:383 .\tools\gadly_payments.py:417
+#: .\tools\gadly_payments.py:439
 msgid "Unknown product"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:672
-#: .\tools\templates\tools\gadly_product_checkout.html:66
-#: .\tools\templates\tools\gadly_product_preview.html:22
-#: .\tools\templates\tools\gadly_products.html:94
+#: .\tools\gadly_catalog.py:697
 msgid "Preview"
 msgstr ""
 
-#: .\tools\gadly_catalog.py:674
+#: .\tools\gadly_catalog.py:699
 msgid "This is a free preview. Buy the product to unlock the full PDF."
-msgstr ""
-
-#: .\tools\gadly_catalog.py:815
-msgid "One pack. Here is the pack."
-msgstr ""
-
-#: .\tools\gadly_catalog.py:817
-msgid "Four clear tools. Here is the pack."
-msgstr ""
-
-#: .\tools\gadly_catalog.py:821
-#: .\tools\templates\tools\gadly_product_detail.html:64
-#: .\tools\templates\tools\gadly_products.html:51
-msgid "What you receive"
-msgstr ""
-
-#: .\tools\gadly_catalog.py:830
-#, fuzzy
-#| msgid "Ready to take off?"
-msgid "Ready to preorder?"
-msgstr "Ready to take off?"
-
-#: .\tools\gadly_catalog.py:832
-msgid "Leave your email with Preorder."
-msgstr ""
-
-#: .\tools\gadly_catalog.py:833
-msgid "We will tell you when it is for sale."
 msgstr ""
 
 #: .\tools\gadly_mail.py:29
@@ -1441,11 +1418,11 @@ msgstr ""
 msgid "Keep this email — the links are personal."
 msgstr ""
 
-#: .\tools\gadly_payments.py:302
+#: .\tools\gadly_payments.py:309
 msgid "Enter email"
 msgstr ""
 
-#: .\tools\gadly_payments.py:329
+#: .\tools\gadly_payments.py:334
 msgid "We emailed your personal download link."
 msgstr ""
 
@@ -1453,37 +1430,37 @@ msgstr ""
 msgid "Payment could not start. Try again in a moment."
 msgstr ""
 
-#: .\tools\gadly_product_kits.py:17 .\tools\ordine_del_giorno.py:52
+#: .\tools\gadly_product_kits.py:17 .\tools\ordine_del_giorno.py:54
 msgctxt "ordine weekday"
 msgid "Monday"
 msgstr ""
 
-#: .\tools\gadly_product_kits.py:18 .\tools\ordine_del_giorno.py:53
+#: .\tools\gadly_product_kits.py:18 .\tools\ordine_del_giorno.py:55
 msgctxt "ordine weekday"
 msgid "Tuesday"
 msgstr ""
 
-#: .\tools\gadly_product_kits.py:19 .\tools\ordine_del_giorno.py:54
+#: .\tools\gadly_product_kits.py:19 .\tools\ordine_del_giorno.py:56
 msgctxt "ordine weekday"
 msgid "Wednesday"
 msgstr ""
 
-#: .\tools\gadly_product_kits.py:20 .\tools\ordine_del_giorno.py:55
+#: .\tools\gadly_product_kits.py:20 .\tools\ordine_del_giorno.py:57
 msgctxt "ordine weekday"
 msgid "Thursday"
 msgstr ""
 
-#: .\tools\gadly_product_kits.py:21 .\tools\ordine_del_giorno.py:56
+#: .\tools\gadly_product_kits.py:21 .\tools\ordine_del_giorno.py:58
 msgctxt "ordine weekday"
 msgid "Friday"
 msgstr ""
 
-#: .\tools\gadly_product_kits.py:22 .\tools\ordine_del_giorno.py:57
+#: .\tools\gadly_product_kits.py:22 .\tools\ordine_del_giorno.py:59
 msgctxt "ordine weekday"
 msgid "Saturday"
 msgstr ""
 
-#: .\tools\gadly_product_kits.py:23 .\tools\ordine_del_giorno.py:58
+#: .\tools\gadly_product_kits.py:23 .\tools\ordine_del_giorno.py:60
 msgctxt "ordine weekday"
 msgid "Sunday"
 msgstr ""
@@ -1504,8 +1481,8 @@ msgstr ""
 
 #: .\tools\gadly_product_kits.py:38 .\tools\gadly_product_kits.py:95
 #: .\tools\gadly_product_kits.py:150 .\tools\gadly_product_kits.py:205
-#: .\tools\ordine_del_giorno.py:201
-#: .\tools\templates\tools\gadly_products.html:71
+#: .\tools\ordine_del_giorno.py:203
+#: .\tools\templates\tools\gadly_products.html:76
 msgid "In short"
 msgstr ""
 
@@ -1521,7 +1498,7 @@ msgstr ""
 
 #: .\tools\gadly_product_kits.py:48 .\tools\gadly_product_kits.py:103
 #: .\tools\gadly_product_kits.py:158 .\tools\gadly_product_kits.py:213
-#: .\tools\ordine_del_giorno.py:218
+#: .\tools\ordine_del_giorno.py:220
 msgid "Do this"
 msgstr ""
 
@@ -1633,7 +1610,7 @@ msgstr ""
 
 #: .\tools\gadly_product_kits.py:77 .\tools\gadly_product_kits.py:132
 #: .\tools\gadly_product_kits.py:187 .\tools\gadly_product_kits.py:251
-#: .\tools\ordine_del_giorno.py:282
+#: .\tools\ordine_del_giorno.py:284
 msgid "5. The snags"
 msgstr ""
 
@@ -1731,7 +1708,7 @@ msgid "Log sessions. Keep the bar low enough to start."
 msgstr ""
 
 #: .\tools\gadly_product_kits.py:116 .\tools\gadly_product_kits.py:130
-#: .\tools\gadly_product_kits.py:185 .\tools\ordine_del_giorno.py:273
+#: .\tools\gadly_product_kits.py:185 .\tools\ordine_del_giorno.py:275
 msgid "Week of"
 msgstr ""
 
@@ -1778,7 +1755,7 @@ msgid "Mark done. That is the win."
 msgstr ""
 
 #: .\tools\gadly_product_kits.py:128 .\tools\gadly_product_kits.py:183
-#: .\tools\ordine_del_giorno.py:266
+#: .\tools\ordine_del_giorno.py:268
 msgid "4. The week"
 msgstr ""
 
@@ -1798,7 +1775,7 @@ msgstr ""
 msgid "Do the shortest session. Ten minutes still counts."
 msgstr ""
 
-#: .\tools\gadly_product_kits.py:136 .\tools\ordine_del_giorno.py:295
+#: .\tools\gadly_product_kits.py:136 .\tools\ordine_del_giorno.py:297
 msgid "No energy"
 msgstr ""
 
@@ -1986,7 +1963,7 @@ msgid ""
 "Duplicate the day sheet when you need another block."
 msgstr ""
 
-#: .\tools\gadly_product_kits.py:204 .\tools\ordine_del_giorno.py:200
+#: .\tools\gadly_product_kits.py:204 .\tools\ordine_del_giorno.py:202
 msgid "1. The method"
 msgstr ""
 
@@ -2727,191 +2704,191 @@ msgstr ""
 msgid "Video"
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:22
+#: .\tools\ordine_del_giorno.py:24
 msgid "How to pick 1-3 priorities and leave the rest out."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:25
+#: .\tools\ordine_del_giorno.py:27
 msgid "The daily sheet"
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:26
+#: .\tools\ordine_del_giorno.py:28
 msgid "Ready template: priorities, focus, day closed."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:29
+#: .\tools\ordine_del_giorno.py:31
 msgid "The rhythm"
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:30
+#: .\tools\ordine_del_giorno.py:32
 msgid "Morning, during the day, evening. Three short checks."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:34
+#: .\tools\ordine_del_giorno.py:36
 msgid "One simple line per day for seven days."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:38
+#: .\tools\ordine_del_giorno.py:40
 msgid "Five common blocks and what to do next."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:153
+#: .\tools\ordine_del_giorno.py:155
 msgid "Date"
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:155
+#: .\tools\ordine_del_giorno.py:157
 msgid "Today's three priorities"
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:157
+#: .\tools\ordine_del_giorno.py:159
 msgid "Tick the one that must move first."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:165
+#: .\tools\ordine_del_giorno.py:167
 msgid "Main focus block (when / where)"
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:169
+#: .\tools\ordine_del_giorno.py:171
 msgid "Closed today"
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:173
+#: .\tools\ordine_del_giorno.py:175
 msgid "Carry to tomorrow (optional)"
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:183
+#: .\tools\ordine_del_giorno.py:185
 msgid "One practical PDF to put order in your day."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:186
+#: .\tools\ordine_del_giorno.py:188
 msgid ""
 "How to use: open on phone, tablet, or computer. Write on screen or print the "
 "sheets. Duplicate the daily pages when you need a fresh day."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:204
+#: .\tools\ordine_del_giorno.py:206
 msgid ""
 "Each morning, write at most three priorities. Not a wish list: three things "
 "that would make the day feel done if you finish them."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:212
+#: .\tools\ordine_del_giorno.py:214
 msgid ""
 "Everything else is optional. If a new task arrives, it waits or it replaces "
 "one of the three - it does not sit on top."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:220
+#: .\tools\ordine_del_giorno.py:222
 msgid "1. Name at most three priorities for today."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:221
+#: .\tools\ordine_del_giorno.py:223
 msgid "2. Circle (or tick) the one that must move first."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:222
+#: .\tools\ordine_del_giorno.py:224
 msgid "3. Protect one focus block for that first priority."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:223
+#: .\tools\ordine_del_giorno.py:225
 msgid "4. In the evening, mark what closed and move the rest."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:231
+#: .\tools\ordine_del_giorno.py:233
 msgid ""
 "Rule: if you cannot name the next physical action, it is not a priority yet. "
 "Break it until you can."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:240
+#: .\tools\ordine_del_giorno.py:242
 msgid "2. The daily sheet"
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:241
+#: .\tools\ordine_del_giorno.py:243
 msgid "Fill one page per day. Keep it visible while you work."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:246
+#: .\tools\ordine_del_giorno.py:248
 msgid "3. The rhythm"
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:248
+#: .\tools\ordine_del_giorno.py:250
 msgid "Three short checks. No long ritual — just return to the sheet."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:253
+#: .\tools\ordine_del_giorno.py:255
 msgid "Morning - 2 minutes"
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:254
+#: .\tools\ordine_del_giorno.py:256
 msgid "Choose the three priorities. Circle the one that must move first."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:255
+#: .\tools\ordine_del_giorno.py:257
 msgid "During the day - 1 minute"
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:256
+#: .\tools\ordine_del_giorno.py:258
 msgid "Ask: am I on a priority, or on noise? Return to the circled one."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:257
+#: .\tools\ordine_del_giorno.py:259
 msgid "Evening - 2 minutes"
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:259
+#: .\tools\ordine_del_giorno.py:261
 msgid "Mark what closed. Move what remains. Do not rebuild a giant list."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:268
+#: .\tools\ordine_del_giorno.py:270
 msgid "One line per day. Not a full planner: only the main outcome you want."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:284
+#: .\tools\ordine_del_giorno.py:286
 msgid "When the day slips, pick the matching snag and do the next move."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:291
+#: .\tools\ordine_del_giorno.py:293
 msgid "Too many things"
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:292
+#: .\tools\ordine_del_giorno.py:294
 msgid "Cut to three. Park the rest on a waiting list, not on today."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:296
+#: .\tools\ordine_del_giorno.py:298
 msgid "Keep only the smallest priority. Finishing one beat is still order."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:299
+#: .\tools\ordine_del_giorno.py:301
 msgid "Surprise interrupt"
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:300
+#: .\tools\ordine_del_giorno.py:302
 msgid "Ask: does this replace a priority? If yes, swap. If no, it waits."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:303
+#: .\tools\ordine_del_giorno.py:305
 msgid "Endless scrolling / busywork"
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:304
+#: .\tools\ordine_del_giorno.py:306
 msgid "Return to the circled priority for twenty minutes. Then reassess."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:307
+#: .\tools\ordine_del_giorno.py:309
 msgid "Nothing got done"
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:308
+#: .\tools\ordine_del_giorno.py:310
 msgid "Write why in one line. Tomorrow, make priority 1 embarrassingly small."
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:319
+#: .\tools\ordine_del_giorno.py:321
 msgid "Extra daily sheet"
 msgstr ""
 
-#: .\tools\ordine_del_giorno.py:321
+#: .\tools\ordine_del_giorno.py:323
 #, python-format
 msgid "Blank copy %(n)s — print or duplicate when you need another day."
 msgstr ""
@@ -3485,6 +3462,7 @@ msgstr ""
 #: .\tools\templates\tools\drose_awakening_privacy.html:23
 #: .\tools\templates\tools\include\drose_awakening_cookies.html:15
 #: .\tools\templates\tools\include\drose_awakening_footer.html:4
+#: .\tools\templates\tools\include\drose_awakening_nav.html:26
 msgid "Privacy"
 msgstr ""
 
@@ -3492,10 +3470,11 @@ msgstr ""
 #: .\tools\templates\tools\drose_awakening_contact.html:7
 #: .\tools\templates\tools\drose_awakening_contact.html:18
 #: .\tools\templates\tools\drose_awakening_contact.html:22
-#: .\tools\templates\tools\drose_awakening_privacy.html:73
+#: .\tools\templates\tools\drose_awakening_privacy.html:76
 #: .\tools\templates\tools\drose_awakening_terms.html:57
 #: .\tools\templates\tools\drose_awakening_terms.html:63
 #: .\tools\templates\tools\include\drose_awakening_footer.html:6
+#: .\tools\templates\tools\include\drose_awakening_nav.html:28
 msgid "Contact"
 msgstr ""
 
@@ -3554,28 +3533,16 @@ msgid "Monday to Friday."
 msgstr "Monday to Friday."
 
 #: .\tools\templates\tools\drose_awakening_landing.html:8
-msgid "Gadly: paid digital tools. The first one is on the way."
-msgstr ""
+msgid "Busy all day. Still behind. One clear kit to close the day."
+msgstr "Busy all day. Still behind. One clear kit to close the day."
 
-#: .\tools\templates\tools\drose_awakening_landing.html:20
-#: .\tools\templates\tools\include\drose_awakening_nav.html:23
-msgid "Home"
-msgstr ""
+#: .\tools\templates\tools\drose_awakening_landing.html:28
+msgid "One clear kit: pick what matters, protect focus, close the day."
+msgstr "One clear kit: pick what matters, protect focus, close the day."
 
-#: .\tools\templates\tools\drose_awakening_landing.html:24
-msgid "Paid digital tools, one at a time."
-msgstr ""
-
-#: .\tools\templates\tools\drose_awakening_landing.html:27
-msgid ""
-"Gadly: a practical digital tool for one concrete problem. The first one is "
-"on the way."
-msgstr ""
-
-#: .\tools\templates\tools\drose_awakening_landing.html:31
-#: .\tools\templates\tools\include\drose_awakening_gear.html:126
-msgid "See tools"
-msgstr ""
+#: .\tools\templates\tools\drose_awakening_landing.html:32
+msgid "Close the day"
+msgstr "Close the day"
 
 #: .\tools\templates\tools\drose_awakening_privacy.html:8
 #, fuzzy
@@ -3586,6 +3553,7 @@ msgstr "Drose Drone Services"
 #: .\tools\templates\tools\drose_awakening_privacy.html:22
 #: .\tools\templates\tools\drose_awakening_terms.html:22
 #: .\tools\templates\tools\include\drose_awakening_footer.html:3
+#: .\tools\templates\tools\include\drose_awakening_nav.html:25
 msgid "Legal"
 msgstr ""
 
@@ -3604,32 +3572,32 @@ msgid ""
 "run the site and sell digital PDF kits. Contact:"
 msgstr ""
 
-#: .\tools\templates\tools\drose_awakening_privacy.html:37
+#: .\tools\templates\tools\drose_awakening_privacy.html:40
 msgid "Scope"
 msgstr ""
 
-#: .\tools\templates\tools\drose_awakening_privacy.html:38
+#: .\tools\templates\tools\drose_awakening_privacy.html:41
 msgid ""
 "This policy covers Gadly public pages, interest lists, checkout, and PDF "
 "download access."
 msgstr ""
 
-#: .\tools\templates\tools\drose_awakening_privacy.html:42
+#: .\tools\templates\tools\drose_awakening_privacy.html:45
 msgid "Data we collect"
 msgstr ""
 
-#: .\tools\templates\tools\drose_awakening_privacy.html:43
+#: .\tools\templates\tools\drose_awakening_privacy.html:46
 msgid ""
 "Your email when you preorder or buy; payment status and a personal access "
 "token after purchase; technical logs needed to run the service; messages you "
 "send from Contact."
 msgstr ""
 
-#: .\tools\templates\tools\drose_awakening_privacy.html:47
+#: .\tools\templates\tools\drose_awakening_privacy.html:50
 msgid "Why we process it"
 msgstr ""
 
-#: .\tools\templates\tools\drose_awakening_privacy.html:48
+#: .\tools\templates\tools\drose_awakening_privacy.html:51
 msgid ""
 "To confirm interest, take payment, deliver your PDF link, answer support, "
 "and keep the service secure. Legal bases: contract for purchases; consent or "
@@ -3637,42 +3605,42 @@ msgid ""
 "when they apply."
 msgstr ""
 
-#: .\tools\templates\tools\drose_awakening_privacy.html:52
+#: .\tools\templates\tools\drose_awakening_privacy.html:55
 msgid "Payments (Stripe)"
 msgstr ""
 
-#: .\tools\templates\tools\drose_awakening_privacy.html:53
+#: .\tools\templates\tools\drose_awakening_privacy.html:56
 msgid ""
 "Card data is processed by Stripe. Gadly keeps payment references and the "
 "email needed to unlock your download — not your full card number."
 msgstr ""
 
-#: .\tools\templates\tools\drose_awakening_privacy.html:57
+#: .\tools\templates\tools\drose_awakening_privacy.html:60
 msgid "Retention"
 msgstr ""
 
-#: .\tools\templates\tools\drose_awakening_privacy.html:58
+#: .\tools\templates\tools\drose_awakening_privacy.html:61
 msgid ""
 "Interest emails are kept until you ask deletion or the list is closed. Paid-"
 "access records are kept as long as needed for delivery, support, and "
 "accounting."
 msgstr ""
 
-#: .\tools\templates\tools\drose_awakening_privacy.html:62
+#: .\tools\templates\tools\drose_awakening_privacy.html:65
 msgid "Cookies and session"
 msgstr ""
 
-#: .\tools\templates\tools\drose_awakening_privacy.html:63
+#: .\tools\templates\tools\drose_awakening_privacy.html:66
 msgid ""
 "A session cookie may be used for language and download access after payment. "
 "Cookie-banner preferences may be stored locally. No advertising cookies here."
 msgstr ""
 
-#: .\tools\templates\tools\drose_awakening_privacy.html:67
+#: .\tools\templates\tools\drose_awakening_privacy.html:70
 msgid "Your rights"
 msgstr ""
 
-#: .\tools\templates\tools\drose_awakening_privacy.html:68
+#: .\tools\templates\tools\drose_awakening_privacy.html:71
 msgid ""
 "You can ask for access, correction, or deletion of your data where the law "
 "allows. Use Contact to write to us."
@@ -3682,6 +3650,7 @@ msgstr ""
 #: .\tools\templates\tools\drose_awakening_terms.html:19
 #: .\tools\templates\tools\drose_awakening_terms.html:23
 #: .\tools\templates\tools\include\drose_awakening_footer.html:5
+#: .\tools\templates\tools\include\drose_awakening_nav.html:27
 msgid "Terms"
 msgstr ""
 
@@ -3893,42 +3862,46 @@ msgstr ""
 #: .\tools\templates\tools\gadly_product_checkout.html:7
 #, python-format
 msgid "I want %(name)s"
-msgstr ""
+msgstr "I want %(name)s"
 
 #: .\tools\templates\tools\gadly_product_checkout.html:8
 #, python-format
 msgid "Leave your email if you want %(name)s (%(price)s)."
 msgstr ""
 
-#: .\tools\templates\tools\gadly_product_checkout.html:31
-msgid "Enter your email to continue to secure payment."
-msgstr ""
+#: .\tools\templates\tools\gadly_product_checkout.html:53
+#: .\tools\templates\tools\gadly_products.html:67
+msgid "What it is"
+msgstr "What it is"
 
-#: .\tools\templates\tools\gadly_product_checkout.html:33
-msgid "Leave your email. We will tell you when payment is ready."
-msgstr ""
+#: .\tools\templates\tools\gadly_product_checkout.html:54
+#: .\tools\templates\tools\gadly_products.html:68
+msgid "Interactive digital kit. You use it when it is ready."
+msgstr "Interactive digital kit. You use it when it is ready."
 
-#: .\tools\templates\tools\gadly_product_checkout.html:35
-msgid "Leave your email. We will tell you when you can buy it."
-msgstr ""
-
-#: .\tools\templates\tools\gadly_product_checkout.html:51
+#: .\tools\templates\tools\gadly_product_checkout.html:76
+#: .\tools\templates\tools\gadly_products.html:107
 msgid "you@email.com"
 msgstr ""
 
-#: .\tools\templates\tools\gadly_product_checkout.html:57
-msgid "Buy"
-msgstr ""
+#: .\tools\templates\tools\gadly_product_checkout.html:84
+msgid "Buy the kit"
+msgstr "Buy the kit"
 
-#: .\tools\templates\tools\gadly_product_checkout.html:57
-msgid "Preorder"
-msgstr ""
+#: .\tools\templates\tools\gadly_product_checkout.html:84
+msgid "Preorder the kit"
+msgstr "Preorder the kit"
 
-#: .\tools\templates\tools\gadly_product_checkout.html:62
-#: .\tools\templates\tools\gadly_product_interest.html:38
-#: .\tools\templates\tools\gadly_product_preview.html:81
-#: .\tools\templates\tools\gadly_product_thanks.html:41
+#: .\tools\templates\tools\gadly_product_checkout.html:90
+#: .\tools\templates\tools\gadly_product_interest.html:37
+#: .\tools\templates\tools\gadly_product_thanks.html:40
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:239
 msgid "Back to tool"
+msgstr ""
+
+#: .\tools\templates\tools\gadly_product_detail.html:64
+#: .\tools\templates\tools\gadly_products.html:58
+msgid "What you receive"
 msgstr ""
 
 #: .\tools\templates\tools\gadly_product_detail.html:65
@@ -3936,21 +3909,22 @@ msgid "One PDF file. Inside you get:"
 msgstr ""
 
 #: .\tools\templates\tools\gadly_product_detail.html:78
-#: .\tools\templates\tools\gadly_product_thanks.html:38
-#: .\tools\templates\tools\gadly_products.html:86
+#: .\tools\templates\tools\gadly_product_thanks.html:37
 msgid "Download the PDF"
 msgstr ""
 
 #: .\tools\templates\tools\gadly_product_detail.html:82
-#: .\tools\templates\tools\gadly_products.html:110
+#: .\tools\templates\tools\gadly_products.html:141
 msgid "Browse products"
 msgstr ""
 
 #: .\tools\templates\tools\gadly_product_detail.html:83
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:221
 msgid "Previous"
 msgstr ""
 
 #: .\tools\templates\tools\gadly_product_detail.html:85
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:231
 msgid "Next"
 msgstr ""
 
@@ -3965,11 +3939,11 @@ msgid ""
 "We saved your interest in %(name)s. We will email you when it is for sale."
 msgstr ""
 
-#: .\tools\templates\tools\gadly_product_interest.html:33
+#: .\tools\templates\tools\gadly_product_interest.html:32
 msgid "Interest saved"
 msgstr ""
 
-#: .\tools\templates\tools\gadly_product_interest.html:34
+#: .\tools\templates\tools\gadly_product_interest.html:33
 msgid ""
 "Got it. We also sent a confirmation email. We will write again when this "
 "product is for sale."
@@ -3985,37 +3959,6 @@ msgstr ""
 msgid "Short preview of %(name)s."
 msgstr ""
 
-#: .\tools\templates\tools\gadly_product_preview.html:34
-#: .\tools\templates\tools\gadly_product_preview.html:94
-msgid "Slide position"
-msgstr ""
-
-#: .\tools\templates\tools\gadly_product_preview.html:35
-#: .\tools\templates\tools\gadly_product_preview.html:36
-#: .\tools\templates\tools\gadly_product_preview.html:37
-#: .\tools\templates\tools\gadly_product_preview.html:100
-#, python-format
-msgid "Slide %(n)s"
-msgstr ""
-
-#: .\tools\templates\tools\gadly_product_preview.html:77
-#: .\tools\templates\tools\gadly_products.html:88
-#, python-format
-msgid "Preorder - %(price)s"
-msgstr ""
-
-#: .\tools\templates\tools\gadly_product_preview.html:88
-msgid "Browse preview"
-msgstr ""
-
-#: .\tools\templates\tools\gadly_product_preview.html:89
-msgid "Previous slide"
-msgstr ""
-
-#: .\tools\templates\tools\gadly_product_preview.html:105
-msgid "Next slide"
-msgstr ""
-
 #: .\tools\templates\tools\gadly_product_thanks.html:7
 #, python-format
 msgid "%(name)s ready"
@@ -4026,17 +3969,16 @@ msgstr ""
 msgid "Your access to %(name)s is ready. Download the PDF."
 msgstr ""
 
-#: .\tools\templates\tools\gadly_product_thanks.html:33
+#: .\tools\templates\tools\gadly_product_thanks.html:32
 msgid "Ready"
 msgstr ""
 
-#: .\tools\templates\tools\gadly_product_thanks.html:34
+#: .\tools\templates\tools\gadly_product_thanks.html:33
 msgid "Payment received. Your PDF is ready to download."
 msgstr ""
 
 #: .\tools\templates\tools\gadly_products.html:7
 #: .\tools\templates\tools\gadly_products.html:20
-#: .\tools\templates\tools\include\drose_awakening_nav.html:25
 msgid "Bundles"
 msgstr "Bundles"
 
@@ -4046,24 +3988,37 @@ msgid ""
 "time."
 msgstr ""
 
-#: .\tools\templates\tools\gadly_products.html:88
+#: .\tools\templates\tools\gadly_products.html:91
+msgid "Open the kit"
+msgstr "Open the kit"
+
+#: .\tools\templates\tools\gadly_products.html:115
 #, python-format
-msgid "Buy - %(price)s"
+msgid "Buy kit - %(price)s"
+msgstr "Buy kit - %(price)s"
+
+#: .\tools\templates\tools\gadly_products.html:115
+#, python-format
+msgid "Preorder kit - %(price)s"
+msgstr "Preorder kit - %(price)s"
+
+#: .\tools\templates\tools\gadly_products.html:121
+msgid "See the kit"
 msgstr ""
 
-#: .\tools\templates\tools\gadly_products.html:104
+#: .\tools\templates\tools\gadly_products.html:134
 msgid "New tools will appear here."
 msgstr ""
 
-#: .\tools\templates\tools\gadly_products.html:111
+#: .\tools\templates\tools\gadly_products.html:142
 msgid "Previous product"
 msgstr ""
 
-#: .\tools\templates\tools\gadly_products.html:116
+#: .\tools\templates\tools\gadly_products.html:147
 msgid "Tool position"
 msgstr ""
 
-#: .\tools\templates\tools\gadly_products.html:127
+#: .\tools\templates\tools\gadly_products.html:158
 msgid "Next product"
 msgstr ""
 
@@ -4106,12 +4061,165 @@ msgstr ""
 msgid "A product just unlocked for you."
 msgstr ""
 
+#: .\tools\templates\tools\include\drose_awakening_gear.html:126
+msgid "See tools"
+msgstr ""
+
 #: .\tools\templates\tools\include\drose_awakening_nav.html:15
 msgid "Open menu"
 msgstr ""
 
 #: .\tools\templates\tools\include\drose_awakening_nav.html:22
 msgid "Navigation"
+msgstr ""
+
+#: .\tools\templates\tools\include\drose_awakening_nav.html:23
+msgid "Home"
+msgstr "Home"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:15
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:20
+msgid "Morning · pick 3 things"
+msgstr "Morning · pick 3 things"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:23
+msgid "Kickoff"
+msgstr "Kickoff"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:27
+msgid "Wednesday"
+msgstr "Wednesday"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:28
+msgid "Day open"
+msgstr "Day open"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:44
+msgid "Focus today"
+msgstr "Focus today"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:54
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:108
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:153
+msgid "10am brief"
+msgstr "10am brief"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:54
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:112
+msgid "now"
+msgstr "now"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:58
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:112
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:157
+msgid "Focus 45 min"
+msgstr "Focus 45 min"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:58
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:116
+msgid "later"
+msgstr "later"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:62
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:116
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:161
+msgid "Three key replies"
+msgstr "Three key replies"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:62
+msgid "eve"
+msgstr "eve"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:65
+msgid "Off-list → stays out until tomorrow"
+msgstr "Off-list → stays out until tomorrow"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:73
+msgid "Day · one protected block"
+msgstr "Day · one protected block"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:76
+msgid "Underway"
+msgstr "Underway"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:80
+msgid "Protected block"
+msgstr "Protected block"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:81
+msgid "left 20:42"
+msgstr "left 20:42"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:95
+msgid "Protected focus"
+msgstr "Protected focus"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:101
+msgid "Silent"
+msgstr "Silent"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:102
+msgid "No mail"
+msgstr "No mail"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:103
+msgid "Chat later"
+msgstr "Chat later"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:108
+msgid "done"
+msgstr "done"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:123
+msgid "Evening · close and restart"
+msgstr "Evening · close and restart"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:126
+msgid "Arrival"
+msgstr "Arrival"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:130
+msgid "Evening"
+msgstr "Evening"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:131
+msgid "Ready to close"
+msgstr "Ready to close"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:146
+msgid "min focus"
+msgstr "min focus"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:147
+msgid "priorities"
+msgstr "priorities"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:148
+msgid "pending"
+msgstr "pending"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:164
+msgid "Tomorrow: only what earns a place"
+msgstr "Tomorrow: only what earns a place"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:165
+msgid "Close day"
+msgstr "Close day"
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:226
+msgid "Day progress"
+msgstr ""
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:227
+msgid "Start"
+msgstr ""
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:228
+msgid "In progress"
+msgstr ""
+
+#: .\tools\templates\tools\include\gadly_product_pdf_mock.html:229
+msgid "Done"
 msgstr ""
 
 #: .\tools\templates\tools\includes\career_kit_flow_nav.html:2
@@ -4665,15 +4773,36 @@ msgstr ""
 msgid "An error occurred while optimizing the CV."
 msgstr ""
 
-#~ msgid "Covers Gadly on this site."
-#~ msgstr "Covers Gadly on this site."
+#, python-format
+#~ msgid "%(name)s by Gadly: clear priorities and a day you can close."
+#~ msgstr "%(name)s by Gadly: clear priorities and a day you can close."
 
-#~ msgid "The public pages and contact."
-#~ msgstr "The public pages and contact."
+#, python-format
+#~ msgid "See %(name)s"
+#~ msgstr "See %(name)s"
+
+#~ msgid ""
+#~ "You start a lot. You finish little. Fix the day — not your whole life."
+#~ msgstr ""
+#~ "You start a lot. You finish little. Fix the day — not your whole life."
+
+#~ msgid "You are buying one interactive kit."
+#~ msgstr "You are buying one interactive kit."
+
+#~ msgid "You are preordering one interactive kit."
+#~ msgstr "You are preordering one interactive kit."
+
+#~ msgid "Leave your email. We will tell you when the PDF is ready to buy."
+#~ msgstr "Leave your email. We will tell you when the PDF is ready to buy."
 
 #, fuzzy
 #~| msgid "are required."
 #~ msgid "This field cannot be null."
+#~ msgstr "are required."
+
+#, fuzzy
+#~| msgid "are required."
+#~ msgid "This field cannot be blank."
 #~ msgstr "are required."
 
 #, fuzzy
@@ -4737,970 +4866,3 @@ msgstr ""
 #~ msgctxt "alt. month"
 #~ msgid "May"
 #~ msgstr "Max"
-
-#, fuzzy
-#~| msgid "QR Generator"
-#~ msgid "Generate"
-#~ msgstr "QR Generator"
-
-#~ msgid "Drose"
-#~ msgstr "Drose"
-
-#, fuzzy
-#~| msgid "QR Generator"
-#~ msgid "Bio Generator"
-#~ msgstr "QR Generator"
-
-#, fuzzy
-#~| msgid "Calculator"
-#~ msgid "Finance Calculators"
-#~ msgstr "Calculator"
-
-#, fuzzy
-#~| msgid "Calculator"
-#~ msgid "Calculate"
-#~ msgstr "Calculator"
-
-#, fuzzy
-#~| msgid "Calculator"
-#~ msgid "VAT calculator"
-#~ msgstr "Calculator"
-
-#, fuzzy
-#~| msgid "Word Counter"
-#~ msgid "Country"
-#~ msgstr "Word Counter"
-
-#, fuzzy
-#~| msgid "Calculator"
-#~ msgid "Calculate net"
-#~ msgstr "Calculator"
-
-#, fuzzy
-#~| msgid "Calculator"
-#~ msgid "Interest calculator"
-#~ msgstr "Calculator"
-
-#~ msgid "Source currency"
-#~ msgstr "Source currency"
-
-#, fuzzy
-#~| msgid "QR Generator"
-#~ msgid "Caption Generator"
-#~ msgstr "QR Generator"
-
-#~ msgid "Practice the interview"
-#~ msgstr "Practice the interview"
-
-#, fuzzy
-#~| msgid "QR Generator"
-#~ msgid "CV Generator"
-#~ msgstr "QR Generator"
-
-#, fuzzy
-#~| msgid "File Analyzer"
-#~ msgid "Analyze"
-#~ msgstr "File Analyzer"
-
-#~ msgid "Data Visualizer"
-#~ msgstr "Data Visualizer"
-
-#~ msgid "Data Visualizer help"
-#~ msgstr "Data Visualizer help"
-
-#, fuzzy
-#~| msgid "Copy image"
-#~ msgid "Copy data"
-#~ msgstr "Copy image"
-
-#~ msgid "Reset"
-#~ msgstr "Reset"
-
-#, fuzzy
-#~| msgid "QR Generator"
-#~ msgid "Auto-generate chart"
-#~ msgstr "QR Generator"
-
-#~ msgid "Label"
-#~ msgstr "Label"
-
-#~ msgid "Value"
-#~ msgstr "Value"
-
-#~ msgid "Series"
-#~ msgstr "Series"
-
-#~ msgid "Item"
-#~ msgstr "Item"
-
-#~ msgid "Average"
-#~ msgstr "Average"
-
-#~ msgid "Min"
-#~ msgstr "Min"
-
-#~ msgid "Max"
-#~ msgstr "Max"
-
-#, fuzzy, python-format
-#~| msgid "… and %(count)s more rows"
-#~ msgid "… and %%(count)s more rows"
-#~ msgstr "… and %(count)s more rows"
-
-#, fuzzy
-#~| msgid "Job title"
-#~ msgid "Chart title"
-#~ msgstr "Job title"
-
-#, fuzzy
-#~| msgid "QR Generator"
-#~ msgid "Generate Chart"
-#~ msgstr "QR Generator"
-
-#~ msgid "Download SVG"
-#~ msgstr "Download SVG"
-
-#, fuzzy
-#~| msgid "Download SVG"
-#~ msgid "Download PDF"
-#~ msgstr "Download SVG"
-
-#~ msgid "Copy link"
-#~ msgstr "Copy link"
-
-#, fuzzy
-#~| msgid ""
-#~| "Drose Drone Services: professional aerial photography, inspections, "
-#~| "mapping, and event coverage. Request a quote through Gadly."
-#~ msgid ""
-#~ "Drose Drone Services: professional aerial imaging in preparation. Share "
-#~ "your project or register interest through Gadly."
-#~ msgstr ""
-#~ "Drose Drone Services: professional aerial photography, inspections, "
-#~ "mapping, and event coverage. Request a quote through Gadly."
-
-#, fuzzy
-#~| msgid ""
-#~| "Professional aerial imaging and drone operations for businesses, "
-#~| "professionals, and events. Precise flights, clear deliverables, and "
-#~| "support you can count on."
-#~ msgid ""
-#~ "Professional aerial photography, inspections, mapping, and event coverage "
-#~ "for businesses, professionals, and private clients."
-#~ msgstr ""
-#~ "Professional aerial photography, inspections, mapping, and event coverage "
-#~ "for businesses, professionals, and private clients."
-
-#~ msgid ""
-#~ "Technical flights are not available yet. The areas below show the "
-#~ "services we are organizing first, so we can prioritize real requests and "
-#~ "launch with the right setup."
-#~ msgstr ""
-#~ "Technical flights are not available yet. The areas below show the "
-#~ "services we are organizing first, so we can prioritize real requests from "
-#~ "clients and launch with the right operational setup for every mission."
-
-#, fuzzy
-#~| msgid ""
-#~| "High-resolution photos and video from unique aerial perspectives for "
-#~| "marketing, real estate, hospitality, and visual storytelling - delivered "
-#~| "ready to publish on web, social, and print."
-#~ msgid ""
-#~ "High-resolution aerial photo and video for marketing, real estate, "
-#~ "hospitality, and visual storytelling - planned deliverables for when "
-#~ "operations go live."
-#~ msgstr ""
-#~ "High-resolution aerial photo and video for marketing, real estate, "
-#~ "hospitality, and visual storytelling - planned deliverables for when "
-#~ "operations go live."
-
-#~ msgid "Inspections"
-#~ msgstr "Inspections"
-
-#~ msgid ""
-#~ "Roof, facade, structure, and site visuals from the air for insurers, "
-#~ "contractors, and internal teams - planned as a safer alternative to "
-#~ "ladders and on-site disruption."
-#~ msgstr ""
-#~ "Roof, facade, structure, and site visuals from the air for insurers, "
-#~ "contractors, and internal teams - planned as a safer alternative to "
-#~ "ladders and on-site disruption."
-
-#~ msgid ""
-#~ "Overview maps, orthophotos, and aerial surveys for planning, progress "
-#~ "tracking, and documentation - planned for clients, stakeholders, and "
-#~ "field teams on every project."
-#~ msgstr ""
-#~ "Overview maps, orthophotos, and aerial surveys for planning, progress "
-#~ "tracking, and documentation - planned for clients, stakeholders, and "
-#~ "field teams on every project."
-
-#~ msgid "Service not yet available"
-#~ msgstr "Service not yet available"
-
-#~ msgid ""
-#~ "Drone coverage for concerts, sports, ceremonies, and outdoor celebrations "
-#~ "- planned highlight clips and wide establishing shots for social and "
-#~ "recap videos."
-#~ msgstr ""
-#~ "Drone coverage for concerts, sports, ceremonies, and outdoor celebrations "
-#~ "- planned highlight clips and wide establishing shots for social and "
-#~ "recap videos."
-
-#~ msgid "Why Drose"
-#~ msgstr "Why Drose"
-
-#~ msgid "Certified operator and compliant flight planning"
-#~ msgstr "Certified operator and compliant flight planning"
-
-#~ msgid "Flexible packages for companies, freelancers, and private clients"
-#~ msgstr "Flexible packages for companies, freelancers, and private clients"
-
-#~ msgid "Direct local contact and support from Drose"
-#~ msgstr "Direct local contact and support from Drose"
-
-#~ msgid "Request a quote"
-#~ msgstr "Request a quote"
-
-#~ msgid "Explore free tools on Gadly"
-#~ msgstr "Explore free tools on Gadly"
-
-#, fuzzy
-#~| msgid "Why Drose"
-#~ msgid "About - Drose"
-#~ msgstr "Why Drose"
-
-#~ msgid ""
-#~ "About Drose Drone Services: professional aerial imaging, inspections, "
-#~ "mapping, and event coverage."
-#~ msgstr ""
-#~ "About Drose Drone Services: professional aerial imaging, inspections, "
-#~ "mapping, and event coverage."
-
-#, fuzzy
-#~| msgid "Why Drose"
-#~ msgid "About Drose"
-#~ msgstr "Why Drose"
-
-#, fuzzy
-#~| msgid "Contact us"
-#~ msgid "Contact - Drose"
-#~ msgstr "Contact us"
-
-#, fuzzy
-#~| msgid "Drose Drone Services"
-#~ msgid "Drose email previews"
-#~ msgstr "Drose Drone Services"
-
-#, fuzzy
-#~| msgid "Password Gen"
-#~ msgid "Password reset"
-#~ msgstr "Password Gen"
-
-#, fuzzy
-#~| msgid "Back to \"Word Counter\""
-#~ msgid "Back to Drose home"
-#~ msgstr "Back to \"Word Counter\""
-
-#, fuzzy
-#~| msgid "Why Drose"
-#~ msgid "FAQ - Drose"
-#~ msgstr "Why Drose"
-
-#, fuzzy
-#~| msgid "Request a quote"
-#~ msgid "Services and quotes"
-#~ msgstr "Request a quote"
-
-#, fuzzy
-#~| msgid "Request a quote"
-#~ msgid "How do I request a quote?"
-#~ msgstr "Request a quote"
-
-#, fuzzy
-#~| msgid "Request a quote"
-#~ msgid "How do I request a quote or ask a question?"
-#~ msgstr "Request a quote"
-
-#, fuzzy
-#~| msgid "Drose Drone Services"
-#~ msgid "Privacy Policy - Drose"
-#~ msgstr "Drose Drone Services"
-
-#, fuzzy
-#~| msgid "Security & Misc"
-#~ msgid "Security"
-#~ msgstr "Security & Misc"
-
-#, fuzzy
-#~| msgid "Request a quote"
-#~ msgid "Request a quote - Drose"
-#~ msgstr "Request a quote"
-
-#~ msgid "Quote request"
-#~ msgstr "Quote request"
-
-#~ msgid "Project brief"
-#~ msgstr "Project brief"
-
-#, fuzzy
-#~| msgid ""
-#~| "Fill in as much detail as possible. More context helps us send a clearer "
-#~| "and faster quote."
-#~ msgid ""
-#~ "Fill in as much detail as possible. More context helps us send a clearer "
-#~ "and faster&nbsp;quote."
-#~ msgstr ""
-#~ "Fill in as much detail as possible. More context helps us send a clearer "
-#~ "and faster quote."
-
-#~ msgid "Fields marked with"
-#~ msgstr "Fields marked with"
-
-#~ msgid "are required."
-#~ msgstr "are required."
-
-#, fuzzy
-#~| msgid "Why Drose"
-#~ msgid "Drose quote"
-#~ msgstr "Why Drose"
-
-#, fuzzy
-#~| msgid "Request a quote"
-#~ msgid "Request details"
-#~ msgstr "Request a quote"
-
-#, fuzzy
-#~| msgid "Drose Drone Services"
-#~ msgid "Send quote email to client"
-#~ msgstr "Drose Drone Services"
-
-#, fuzzy
-#~| msgid "Back to \"Word Counter\""
-#~ msgid "Back to quote list"
-#~ msgstr "Back to \"Word Counter\""
-
-#~ msgid "Not yet viewed"
-#~ msgstr "Not yet viewed"
-
-#, fuzzy
-#~| msgid "Removed tools"
-#~ msgid "Removed quotes"
-#~ msgstr "Removed tools"
-
-#, fuzzy
-#~| msgid ""
-#~| "Tools you removed from the homepage appear here. Restore them "
-#~| "individually or all at once."
-#~ msgid "Quotes you removed appear here. Restore them to work on them again."
-#~ msgstr ""
-#~ "Tools you removed from the homepage appear here. Restore them "
-#~ "individually or all at once."
-
-#, fuzzy
-#~| msgid "Removed tools"
-#~ msgid "Removed"
-#~ msgstr "Removed tools"
-
-#~ msgid "Restore"
-#~ msgstr "Restore"
-
-#, fuzzy
-#~| msgid "Back to \"Word Counter\""
-#~ msgid "Back to Quotes"
-#~ msgstr "Back to \"Word Counter\""
-
-#, fuzzy
-#~| msgid ""
-#~| "Tools you removed from the homepage appear here. Restore them "
-#~| "individually or all at once."
-#~ msgid ""
-#~ "Quotes you removed from the Quotes list appear here. Restore them "
-#~ "individually to work on them again."
-#~ msgstr ""
-#~ "Tools you removed from the homepage appear here. Restore them "
-#~ "individually or all at once."
-
-#, fuzzy
-#~| msgid "No removed tools. Everything is visible on the homepage."
-#~ msgid "No removed quotes. Everything is in the main Quotes list."
-#~ msgstr "No removed tools. Everything is visible on the homepage."
-
-#, fuzzy
-#~| msgid "Drose Drone Services"
-#~ msgid "Our work - Drose"
-#~ msgstr "Drose Drone Services"
-
-#, fuzzy
-#~| msgid ""
-#~| "Drose Drone Services: professional aerial photography, inspections, "
-#~| "mapping, and event coverage. Request a quote through Gadly."
-#~ msgid ""
-#~ "Aerial photos and videos from Drose Drone Services: marketing, real "
-#~ "estate, inspections, mapping, and events."
-#~ msgstr ""
-#~ "Drose Drone Services: professional aerial photography, inspections, "
-#~ "mapping, and event coverage. Request a quote through Gadly."
-
-#, fuzzy
-#~| msgid ""
-#~| "High-resolution photos and video from unique aerial perspectives for "
-#~| "marketing, real estate, hospitality, and visual storytelling - delivered "
-#~| "ready to publish on web, social, and print."
-#~ msgid ""
-#~ "High-resolution stills for marketing, real estate, inspections, and site "
-#~ "documentation."
-#~ msgstr ""
-#~ "High-resolution photos and video from unique aerial perspectives for "
-#~ "marketing, real estate, hospitality, and visual storytelling - delivered "
-#~ "ready to publish on web, social, and print."
-
-#, fuzzy
-#~| msgid ""
-#~| "Drose Drone Services: professional aerial photography, inspections, "
-#~| "mapping, and event coverage. Request a quote through Gadly."
-#~ msgid ""
-#~ "Explore our portfolio of aerial photos and videos from Drose drone "
-#~ "missions. We deliver high-resolution stills and cinematic footage for "
-#~ "marketing, real estate, site inspections, mapping, and live events."
-#~ msgstr ""
-#~ "Drose Drone Services: professional aerial photography, inspections, "
-#~ "mapping, and event coverage. Request a quote through Gadly."
-
-#, python-format
-#~ msgid "Photo slot %(num)s"
-#~ msgstr "Photo slot %(num)s"
-
-#, python-format
-#~ msgid "Video slot %(num)s"
-#~ msgstr "Video slot %(num)s"
-
-#, fuzzy
-#~| msgid "Text Tools"
-#~ msgid "Next photo"
-#~ msgstr "Text Tools"
-
-#, fuzzy
-#~| msgid "Drose Drone Services"
-#~ msgid "Manage portfolio - Drose"
-#~ msgstr "Drose Drone Services"
-
-#, fuzzy, python-format
-#~| msgid "Photo slot %(num)s"
-#~ msgid "Photo %(num)s"
-#~ msgstr "Photo slot %(num)s"
-
-#, fuzzy, python-format
-#~| msgid "Video slot %(num)s"
-#~ msgid "Video %(num)s"
-#~ msgstr "Video slot %(num)s"
-
-#, fuzzy
-#~| msgid "QR Generator"
-#~ msgid "General"
-#~ msgstr "QR Generator"
-
-#, fuzzy
-#~| msgid "File Analyzer"
-#~ msgid "File Analyzer Tool"
-#~ msgstr "File Analyzer"
-
-#~ msgid "File Analyzer"
-#~ msgstr "File Analyzer"
-
-#~ msgid "All selected"
-#~ msgstr "All selected"
-
-#~ msgid "None selected"
-#~ msgstr "None selected"
-
-#, fuzzy
-#~| msgid "File Tools"
-#~ msgid "File & Image Tools"
-#~ msgstr "File Tools"
-
-#~ msgid "PDF Merge"
-#~ msgstr "PDF Merge"
-
-#~ msgid "Image Editor"
-#~ msgstr "Image Editor"
-
-#~ msgid "Handy entry points if you are not sure where to start."
-#~ msgstr "Handy entry points if you are not sure where to start."
-
-#, fuzzy
-#~| msgid "File Tools"
-#~ msgid "Finance Tools"
-#~ msgstr "File Tools"
-
-#, fuzzy
-#~| msgid "Top text tools"
-#~ msgid "Top finance tools"
-#~ msgstr "Top text tools"
-
-#, fuzzy
-#~| msgid "QR Generator"
-#~ msgid "Hash Generator"
-#~ msgstr "QR Generator"
-
-#, fuzzy
-#~| msgid "QR Generator"
-#~ msgid "Hashtag Generator"
-#~ msgstr "QR Generator"
-
-#, fuzzy
-#~| msgid "Back to \"Word Counter\""
-#~ msgid "Back to \"Cron Explainer\""
-#~ msgstr "Back to \"Word Counter\""
-
-#, fuzzy
-#~| msgid "Data Visualizer"
-#~ msgid "Data Visualizer guide"
-#~ msgstr "Data Visualizer"
-
-#~ msgid "Back to \"Data Visualizer\""
-#~ msgstr "Back to \"Data Visualizer\""
-
-#, fuzzy
-#~| msgid "Password Gen"
-#~ msgid "Password Generator help"
-#~ msgstr "Password Gen"
-
-#, fuzzy
-#~| msgid "Text Tools"
-#~ msgid "Text tools tips"
-#~ msgstr "Text Tools"
-
-#~ msgid "Back to \"Word Counter\""
-#~ msgstr "Back to \"Word Counter\""
-
-#~ msgid "Removed tools - Gadly"
-#~ msgstr "Removed tools - Gadly"
-
-#~ msgid "Restore tools you removed from the Gadly homepage."
-#~ msgstr "Restore tools you removed from the Gadly homepage."
-
-#~ msgid "Removed tools"
-#~ msgstr "Removed tools"
-
-#~ msgid ""
-#~ "Tools you removed from the homepage appear here. Restore them "
-#~ "individually or all at once."
-#~ msgstr ""
-#~ "Tools you removed from the homepage appear here. Restore them "
-#~ "individually or all at once."
-
-#~ msgid ""
-#~ "You can hide tools anytime by dragging them to the trash on the homepage."
-#~ msgstr ""
-#~ "You can hide tools anytime by dragging them to the trash on the homepage."
-
-#~ msgid "No removed tools. Everything is visible on the homepage."
-#~ msgstr "No removed tools. Everything is visible on the homepage."
-
-#~ msgid "Restore all"
-#~ msgstr "Restore all"
-
-#~ msgid "Gadly - Free Online Tools"
-#~ msgstr "Gadly - Free Online Tools"
-
-#~ msgid "Free tools for everyday tasks"
-#~ msgstr "Free tools for everyday tasks"
-
-#~ msgid ""
-#~ "Welcome to Gadly - free online tools for text, files, social media, web "
-#~ "and more."
-#~ msgstr ""
-#~ "Welcome to Gadly - free online tools for text, files, social media, web "
-#~ "and more."
-
-#~ msgid ""
-#~ "Use search to quickly find the tool you need and, if you are logged in, "
-#~ "save favorites in Quick access."
-#~ msgstr ""
-#~ "Use search to quickly find the tool you need and, if you are logged in, "
-#~ "save favorites in Quick access."
-
-#~ msgid "Drose - Drone Services"
-#~ msgstr "Drose - Drone Services"
-
-#~ msgid "Drone photos and video for marketing, inspections, and events."
-#~ msgstr "Drone photos and video for marketing, inspections, and events."
-
-#~ msgid "Text Tools"
-#~ msgstr "Text Tools"
-
-#~ msgid "Word Counter"
-#~ msgstr "Word Counter"
-
-#~ msgid "Translator"
-#~ msgstr "Translator"
-
-#, fuzzy
-#~| msgid "QR Generator"
-#~ msgid "Username Generator"
-#~ msgstr "QR Generator"
-
-#, fuzzy
-#~| msgid "QR Generator"
-#~ msgid "UUID Generator"
-#~ msgstr "QR Generator"
-
-#~ msgid "File Tools"
-#~ msgstr "File Tools"
-
-#~ msgid "Image & Data Tools"
-#~ msgstr "Image & Data Tools"
-
-#, fuzzy
-#~| msgid "QR Generator"
-#~ msgid "Robots.txt Generator"
-#~ msgstr "QR Generator"
-
-#~ msgid "Security & Misc"
-#~ msgstr "Security & Misc"
-
-#~ msgid "Password Gen"
-#~ msgstr "Password Gen"
-
-#~ msgid "QR Generator"
-#~ msgstr "QR Generator"
-
-#~ msgid "Customize your homepage"
-#~ msgstr "Customize your homepage"
-
-#~ msgid ""
-#~ "Press and hold a tool or category name, then drag it to the trash to hide "
-#~ "it. Tap the trash to open removed tools and restore them."
-#~ msgstr ""
-#~ "Press and hold a tool or category name, then drag it to the trash to hide "
-#~ "it. Tap the trash to open removed tools and restore them."
-
-#~ msgid "Got it"
-#~ msgstr "Got it"
-
-#, fuzzy
-#~| msgid "Translator"
-#~ msgid "Transform"
-#~ msgstr "Translator"
-
-#, fuzzy
-#~| msgid "Text Tools"
-#~ msgid "Text color"
-#~ msgstr "Text Tools"
-
-#~ msgid "Trash — open removed tools"
-#~ msgstr "Trash — open removed tools"
-
-#~ msgid "Open removed tools"
-#~ msgstr "Open removed tools"
-
-#, fuzzy
-#~| msgid "Text Tools"
-#~ msgid "Toggle Text Tools"
-#~ msgstr "Text Tools"
-
-#, fuzzy
-#~| msgid "Top tools"
-#~ msgid "Top 15 Tools"
-#~ msgstr "Top tools"
-
-#, fuzzy
-#~| msgid "Top text tools"
-#~ msgid "Toggle most used tools"
-#~ msgstr "Top text tools"
-
-#, fuzzy
-#~| msgid "QR Generator"
-#~ msgid "Lorem Ipsum Generator"
-#~ msgstr "QR Generator"
-
-#, fuzzy
-#~| msgid "Password Gen"
-#~ msgid "Password Generator"
-#~ msgstr "Password Gen"
-
-#, fuzzy
-#~| msgid "Password Gen"
-#~ msgid "Password length"
-#~ msgstr "Password Gen"
-
-#, fuzzy
-#~| msgid "PDF Merge"
-#~ msgid "PDF Merger Tool"
-#~ msgstr "PDF Merge"
-
-#, fuzzy
-#~| msgid ""
-#~| "Create a QR code from text or a link. Adjust colors, size, and error "
-#~| "correction, then download the image."
-#~ msgid ""
-#~ "Create QR codes from plain text, website links, Wi-Fi, or vCard contacts. "
-#~ "Colors, margin, PNG/SVG export, and copy image."
-#~ msgstr ""
-#~ "Create QR codes from plain text, website links, Wi-Fi, or vCard contacts. "
-#~ "Colors, margin, PNG/SVG export, and copy image."
-
-#~ msgid ""
-#~ "Choose a tab for plain text, a website link, Wi-Fi, or a vCard. Adjust "
-#~ "colors, size, margin, and error correction, then download or copy the "
-#~ "image."
-#~ msgstr ""
-#~ "Choose a tab for plain text, a website link, Wi-Fi, or a vCard. Adjust "
-#~ "colors, size, margin, and error correction, then download or copy the "
-#~ "image."
-
-#~ msgid ""
-#~ "Type or paste text, or load a .txt or .pdf file, then customize colors "
-#~ "and download your QR code."
-#~ msgstr ""
-#~ "Type or paste text, or load a .txt or .pdf file, then customize colors "
-#~ "and download your QR code."
-
-#~ msgid ""
-#~ "Enter a public website link. https:// is added automatically if you omit "
-#~ "it."
-#~ msgstr ""
-#~ "Enter a public website link. https:// is added automatically if you omit "
-#~ "it."
-
-#~ msgid ""
-#~ "Enter the network name and password so others can connect by scanning the "
-#~ "QR code."
-#~ msgstr ""
-#~ "Enter the network name and password so others can connect by scanning the "
-#~ "QR code."
-
-#~ msgid "Fill in contact details to create a scannable digital business card."
-#~ msgstr ""
-#~ "Fill in contact details to create a scannable digital business card."
-
-#~ msgid "QR code type"
-#~ msgstr "QR code type"
-
-#~ msgid "What type of QR code do you want?"
-#~ msgstr "What type of QR code do you want?"
-
-#~ msgid ""
-#~ "Choose what your QR code should contain, then customize colors and "
-#~ "download it."
-#~ msgstr ""
-#~ "Choose what your QR code should contain, then customize colors and "
-#~ "download it."
-
-#~ msgid "Plain text or file"
-#~ msgstr "Plain text or file"
-
-#~ msgid "Website link"
-#~ msgstr "Website link"
-
-#~ msgid "Wi-Fi"
-#~ msgstr "Wi-Fi"
-
-#~ msgid "Network login"
-#~ msgstr "Network login"
-
-#~ msgid "vCard"
-#~ msgstr "vCard"
-
-#~ msgid "Contact card"
-#~ msgstr "Contact card"
-
-#~ msgid "Change type"
-#~ msgstr "Change type"
-
-#~ msgid "Content type"
-#~ msgstr "Content type"
-
-#~ msgid "Enter text"
-#~ msgstr "Enter text"
-
-#~ msgid "Type or paste your text..."
-#~ msgstr "Type or paste your text..."
-
-#~ msgid "PDF loaded:"
-#~ msgstr "PDF loaded:"
-
-#~ msgid "Remove loaded file"
-#~ msgstr "Remove loaded file"
-
-#~ msgid "Website URL"
-#~ msgstr "Website URL"
-
-#~ msgid ""
-#~ "Use a public web link (https:// is added if missing). A file path on your "
-#~ "PC cannot be used in a QR code."
-#~ msgstr ""
-#~ "Use a public web link (https:// is added if missing). A file path on your "
-#~ "PC cannot be used in a QR code."
-
-#~ msgid "Network name (SSID)"
-#~ msgstr "Network name (SSID)"
-
-#~ msgid "No security"
-#~ msgstr "No security"
-
-#~ msgid "Hidden network"
-#~ msgstr "Hidden network"
-
-#~ msgid "First name"
-#~ msgstr "First name"
-
-#~ msgid "Job title"
-#~ msgstr "Job title"
-
-#~ msgid "Quiet zone"
-#~ msgstr "Quiet zone"
-
-#~ msgid "4 modules (default)"
-#~ msgstr "4 modules (default)"
-
-#~ msgid "2 modules"
-#~ msgstr "2 modules"
-
-#~ msgid "8 modules"
-#~ msgstr "8 modules"
-
-#~ msgid "Presets QR:"
-#~ msgstr "Presets QR:"
-
-#~ msgid "Copy image"
-#~ msgstr "Copy image"
-
-#, fuzzy
-#~| msgid "Security & Misc"
-#~ msgid "Security & Misc Tools"
-#~ msgstr "Security & Misc"
-
-#, fuzzy
-#~| msgid "Top text tools"
-#~ msgid "Top security tools"
-#~ msgstr "Top text tools"
-
-#, fuzzy
-#~| msgid "File Tools"
-#~ msgid "Social Media Tools"
-#~ msgstr "File Tools"
-
-#~ msgid "Top text tools"
-#~ msgstr "Top text tools"
-
-#, fuzzy
-#~| msgid "Top text tools"
-#~ msgid "Top career tools"
-#~ msgstr "Top text tools"
-
-#, fuzzy
-#~| msgid "Translator"
-#~ msgid "Translator Tool"
-#~ msgstr "Translator"
-
-#, fuzzy
-#~| msgid "Translator"
-#~ msgid "Translate"
-#~ msgstr "Translator"
-
-#, fuzzy
-#~| msgid "Top tools"
-#~ msgid "Top web tools"
-#~ msgstr "Top tools"
-
-#, fuzzy
-#~| msgid "Word Counter"
-#~ msgid "Word & Character Counter"
-#~ msgstr "Word Counter"
-
-#, fuzzy
-#~| msgid "Counts & generators"
-#~ msgid "Count Words"
-#~ msgstr "Counts & generators"
-
-#, fuzzy
-#~| msgid "Counts & generators"
-#~ msgid "Count Characters"
-#~ msgstr "Counts & generators"
-
-#~ msgid "Last updated"
-#~ msgstr "Last updated"
-
-#, fuzzy
-#~ msgid "Inspection report"
-#~ msgstr "Inspections"
-
-#, fuzzy
-#~ msgid "Open quote email preview"
-#~ msgstr "Drose Drone Services"
-
-#~ msgid "Drone Services"
-#~ msgstr "Drone Services"
-
-#~ msgid "Back to Gadly"
-#~ msgstr "Back to Gadly"
-
-#, fuzzy
-#~ msgid "Contact page"
-#~ msgstr "Contact card"
-
-#, fuzzy
-#~ msgid "Your contacts"
-#~ msgstr "Contact us"
-
-#, fuzzy
-#~ msgid ""
-#~ "Tell us about your project and we will get in touch as we prepare to "
-#~ "offer flights."
-#~ msgstr ""
-#~ "Tell us about your project and we will get back to you with a tailored "
-#~ "proposal."
-
-#~ msgid ""
-#~ "Drose Drone Services: professional aerial photography, inspections, "
-#~ "mapping, and event coverage. Request a quote through Gadly."
-#~ msgstr ""
-#~ "Drose Drone Services: professional aerial photography, inspections, "
-#~ "mapping, and event coverage. Request a quote through Gadly."
-
-#~ msgid "Certified operators and compliant flight planning"
-#~ msgstr "Certified operators and compliant flight planning"
-
-#~ msgid "Fast turnaround with clear photo and video deliverables"
-#~ msgstr "Fast turnaround with clear photo and video deliverables"
-
-#, fuzzy
-#~ msgid "About - Drose Drone Services"
-#~ msgstr "Drose Drone Services"
-
-#, fuzzy
-#~ msgid "FAQ - Drose Drone Services"
-#~ msgstr "Drose Drone Services"
-
-#, fuzzy
-#~ msgid "Flexible packages for one-off missions and recurring site work"
-#~ msgstr "Flexible packages for companies, freelancers, and private clients"
-
-#~ msgid ""
-#~ "Free online tools — calculators, text utilities, career kit, and more."
-#~ msgstr ""
-#~ "Free online tools — calculators, text utilities, career kit, and more."
-
-#~ msgid "On iPhone or iPad: tap Share, then Add to Home Screen."
-#~ msgstr "On iPhone or iPad: tap Share, then Add to Home Screen."
-
-#~ msgid ""
-#~ "Click the install icon in the address bar, or open the browser menu and "
-#~ "choose Install app."
-#~ msgstr ""
-#~ "Click the install icon in the address bar, or open the browser menu and "
-#~ "choose Install app."
-
-#~ msgid "Install Gadly for quick access from your desktop or home screen."
-#~ msgstr "Install Gadly for quick access from your desktop or home screen."
-
-#~ msgid "Install app"
-#~ msgstr "Install app"
-
-#~ msgid "Dismiss"
-#~ msgstr "Dismiss"
-
-#~ msgid "Search quotes…"
-#~ msgstr "Search quotes…"

@@ -7,10 +7,14 @@ from . import ordine_del_giorno
 
 
 def _to_products(request):
+    if gadly_catalog.is_soft_launch():
+        return redirect("gadly_product_en", slug=gadly_catalog.SOFT_LAUNCH_SLUG)
     return redirect("gadly_products_en")
 
 
 def _to_bundles(request):
+    if gadly_catalog.is_soft_launch():
+        return redirect("gadly_product_en", slug=gadly_catalog.SOFT_LAUNCH_SLUG)
     return redirect("gadly_bundles_en")
 
 
@@ -21,8 +25,8 @@ def _to_product(request, slug):
         slug = "sport-senza-scuse"
     elif key == "famiglia-senza-schermo":
         slug = "abitudini-che-restano"
-    elif key == "ordine-del-giorno":
-        slug = "ordine-nel-giorno"
+    elif key in ("ordine-del-giorno", "ordine-nel-giorno"):
+        slug = gadly_catalog.SOFT_LAUNCH_SLUG
     return redirect("gadly_product_en", slug=slug)
 
 
@@ -69,14 +73,24 @@ urlpatterns = [
         name="gadly_stripe_webhook_en",
     ),
     path(
-        "products/order-in-the-day/pdf/",
+        "products/giornata-sotto-controllo/pdf/",
         ordine_del_giorno.pdf_response,
         name="ordine_del_giorno_pdf_en",
     ),
     path(
-        "products/order-of-the-day/pdf/",
+        "products/order-in-the-day/pdf/",
         ordine_del_giorno.pdf_response,
         name="ordine_del_giorno_pdf_en_legacy",
+    ),
+    path(
+        "products/order-of-the-day/pdf/",
+        ordine_del_giorno.pdf_response,
+        name="ordine_del_giorno_pdf_en_legacy2",
+    ),
+    path(
+        "products/ordine-nel-giorno/pdf/",
+        ordine_del_giorno.pdf_response,
+        name="ordine_del_giorno_pdf_en_legacy3",
     ),
     path(
         "products/<slug:slug>/pdf/",

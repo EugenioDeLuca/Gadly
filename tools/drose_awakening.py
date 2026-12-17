@@ -815,7 +815,14 @@ def redirect_home(request, *args, **kwargs):
 
 
 def landing(request):
-    return render(request, "tools/drose_awakening_landing.html", _ctx(request))
+    from . import gadly_catalog
+
+    product = gadly_catalog.get_product(gadly_catalog.SOFT_LAUNCH_SLUG)
+    return render(
+        request,
+        "tools/drose_awakening_landing.html",
+        _ctx(request, product=product),
+    )
 
 
 def privacy(request):

@@ -15,6 +15,7 @@ from django.utils.translation import gettext as _
 
 SCOPE_PASSWORD_RESET = "password_reset"
 SCOPE_RESEND_VERIFY = "resend_verify"
+SCOPE_GADLY_INTEREST = "gadly_interest"
 
 
 def axes_username_callable(request, credentials):
@@ -57,6 +58,10 @@ def _limit_for(scope: str, kind: str) -> int:
         if kind == "email":
             return int(getattr(settings, "AUTH_THROTTLE_PASSWORD_RESET_EMAIL_LIMIT", 5))
         return int(getattr(settings, "AUTH_THROTTLE_PASSWORD_RESET_IP_LIMIT", 10))
+    if scope == SCOPE_GADLY_INTEREST:
+        if kind == "email":
+            return int(getattr(settings, "AUTH_THROTTLE_GADLY_INTEREST_EMAIL_LIMIT", 2))
+        return int(getattr(settings, "AUTH_THROTTLE_GADLY_INTEREST_IP_LIMIT", 5))
     if kind == "email":
         return int(getattr(settings, "AUTH_THROTTLE_RESEND_VERIFY_EMAIL_LIMIT", 5))
     return int(getattr(settings, "AUTH_THROTTLE_RESEND_VERIFY_IP_LIMIT", 10))
@@ -65,6 +70,8 @@ def _limit_for(scope: str, kind: str) -> int:
 def _window_seconds(scope: str) -> int:
     if scope == SCOPE_PASSWORD_RESET:
         return int(getattr(settings, "AUTH_THROTTLE_PASSWORD_RESET_WINDOW_SECONDS", 3600))
+    if scope == SCOPE_GADLY_INTEREST:
+        return int(getattr(settings, "AUTH_THROTTLE_GADLY_INTEREST_WINDOW_SECONDS", 900))
     return int(getattr(settings, "AUTH_THROTTLE_RESEND_VERIFY_WINDOW_SECONDS", 3600))
 
 
@@ -122,7 +129,7 @@ def check_and_increment_throttle(
 
 def allow_email_flow(request: HttpRequest, *, scope: str, email: str) -> tuple[bool, str]:
     """
-    Enforce per-email and per-IP limits for password reset / resend verification.
+    Enforce per-email and per-IP limits for password reset / resend / interest mail.
     Returns (allowed, error_message). Message is empty when allowed.
     """
     window = _window_seconds(scope)

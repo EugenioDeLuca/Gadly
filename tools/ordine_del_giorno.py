@@ -1,4 +1,4 @@
-"""Ordine nel giorno — digital product content and PDF kit."""
+"""Giornata sotto controllo — digital product content and PDF kit."""
 
 from __future__ import annotations
 
@@ -11,7 +11,9 @@ from . import drose_awakening
 
 
 PRICE_EUR = 15
-SLUG = "ordine-nel-giorno"
+SLUG = "giornata-sotto-controllo"
+# Soft-launch rename: keep old URLs working
+SLUG_ALIASES = ("ordine-nel-giorno", "ordine-del-giorno")
 
 
 def deliverables() -> list[dict]:
@@ -65,7 +67,7 @@ def build_pdf() -> bytes:
 
     brand = _pdf_text("Gadly")
     tagline = _pdf_text("Get Digital, Daily")
-    product = _pdf_text(_("Order in the Day"))
+    product = _pdf_text(_("Day Under Control"))
     contains = _pdf_text(_("This file contains:"))
     items = deliverables()
     accent = (20, 55, 82)
@@ -335,7 +337,7 @@ def pdf_response(request):
         return blocked
     raw = build_pdf()
     lang = (get_language() or "it")[:2]
-    filename = f"ordine-nel-giorno-{lang}.pdf"
+    filename = f"giornata-sotto-controllo-{lang}.pdf"
     response = HttpResponse(raw, content_type="application/pdf")
     response["Content-Disposition"] = f'attachment; filename="{filename}"'
     response["Content-Length"] = str(len(raw))

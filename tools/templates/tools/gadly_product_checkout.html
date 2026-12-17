@@ -9,63 +9,90 @@
   {% include "tools/include/gadly_seo.html" with seo_title="Gadly" seo_description="Gadly checkout" seo_robots="noindex, nofollow" %}
 
   {% include "tools/include/drose_fonts_boot.html" %}
-  <link rel="stylesheet" href="{% static 'tools/css/drose-awakening.css' %}?v=1059">
+  <link rel="stylesheet" href="{% static 'tools/css/drose-awakening.css' %}?v=1206">
 </head>
-<body class="drose-awake da-doc-page da-doc-page--privacy da-checkout-page"{% if product.category_key %} data-da-wm-cat="{{ product.category_key }}"{% endif %}>
+<body class="drose-awake da-doc-page da-doc-page--privacy da-checkout-page da-checkout-page--continuity"{% if product.category_key %} data-da-wm-cat="{{ product.category_key }}"{% endif %}>
   <div class="da-wrap da-wrap--short">
     <div class="da-panel da-panel--doc">
       {% include "tools/include/drose_awakening_nav.html" %}
 
       <div class="da-checkout-main">
-      <div class="da-checkout-hero">
-        {% if product.category %}
-        <p class="da-checkout-cat{% if product.category_key %} da-checkout-cat--{{ product.category_key }}{% endif %}">{{ product.category }}</p>
-        {% endif %}
-        <h1>{{ product.name }}</h1>
-        {% if product.price_label %}
-        <p class="da-lead da-checkout-price">
-          <strong class="da-checkout-price__amount">{{ product.price_label }}</strong>{% if product.format_label %}<span class="da-checkout-price__fmt"> · {{ product.format_label }}</span>{% endif %}
-        </p>
-        {% endif %}
-        {% if product_can_pay %}
-        <p class="da-sub">{% trans "Enter your email to continue to secure payment." %}</p>
-        {% elif product_sellable %}
-        <p class="da-sub">{% trans "Leave your email. We will tell you when payment is ready." %}</p>
-        {% else %}
-        <p class="da-sub">{% trans "Leave your email. We will tell you when you can buy it." %}</p>
-        {% endif %}
-      </div>
+        {# Stessa ossatura della pagina prodotto: mock + copy #}
+        <div class="da-product-slide__inner da-checkout-layout">
+          <div class="da-product-slide__stage da-checkout-stage" aria-hidden="true">
+            {% include "tools/include/gadly_product_pdf_mock.html" with product=product %}
+          </div>
 
-      <form class="da-form" method="post" action="{% url product_checkout_url_name slug=product.slug %}" novalidate>
-        {% csrf_token %}
-        <label for="gadly-buy-email">
-          {% trans "Email" %}
-          <span class="da-checkout-email-wrap{% if email_error or notice %} has-error{% endif %}">
-            <input
-              id="gadly-buy-email"
-              type="email"
-              name="email"
-              autocomplete="email"
-              value="{{ email|default:'' }}"
-              class="{% if email_error or notice_kind == 'warn' %}is-invalid{% endif %}"
-              placeholder="{% trans 'you@email.com' %}"
-            >
-            <span class="da-checkout-email-error{% if email_error or notice %} is-visible{% if notice_kind == 'ok' and not email_error %} is-ok{% endif %}{% endif %}"{% if email_error or notice %} role="alert"{% else %} aria-hidden="true"{% endif %}>{% if email_error %}{{ email_error }}{% elif notice %}{{ notice }}{% endif %}</span>
-          </span>
-        </label>
-        <button type="submit" class="da-btn da-btn--consigliato">
-          {% if product_can_pay %}{% trans "Buy" %}{% else %}{% trans "Preorder" %}{% endif %}
-        </button>
-      </form>
+          <div class="da-product-slide__copy da-checkout-body">
+            {# Stesso blocco del prodotto: l’action ha altezza fissa così cat→Cos’è non salta #}
+            <div class="da-product-brochure__pin">
+              {% if product.category %}
+              <p class="da-product-brochure__cat{% if product.category_key %} da-product-brochure__cat--{{ product.category_key }}{% endif %}"><span class="da-product-brochure__cat-label">{{ product.category }}</span></p>
+              {% endif %}
+              <h1 class="da-product-brochure__title">{{ product.name }}</h1>
 
-      <p class="da-checkout-back">
-        <a href="{% url product_url_name slug=product.slug %}">{% trans "Back to tool" %}</a>
-      </p>
-      {% if product.has_pdf %}
-      <p class="da-checkout-back da-checkout-back--preview">
-        <a href="{% url product_preview_url_name slug=product.slug %}">{% trans "Preview" %}</a>
-      </p>
-      {% endif %}
+              {% if product.price_label %}
+              <div class="da-product-brochure__offer">
+                <p class="da-product-brochure__price">{{ product.price_label }}</p>
+                {% if product.format_label %}
+                <p class="da-product-brochure__format">{{ product.format_label }}</p>
+                {% endif %}
+              </div>
+              {% endif %}
+
+              {% if product.blurb_lines %}
+              <p class="da-product-brochure__desc da-privacy-split">
+                {% for line in product.blurb_lines %}<span>{{ line }}</span>{% endfor %}
+              </p>
+              {% elif product.blurb %}
+              <p class="da-product-brochure__desc">{{ product.blurb }}</p>
+              {% endif %}
+
+              {% if product.deliverables and not product.is_bundle %}
+              <div class="da-product-brochure__box">
+                <p class="da-product-brochure__box-label">{% trans "What it is" %}</p>
+                <p class="da-product-brochure__kit-note">{% trans "Interactive digital kit. You use it when it is ready." %}</p>
+                {% if product.brochure_prose %}
+                <p class="da-product-brochure__prose da-checkout-kit-prose">{{ product.brochure_prose }}</p>
+                {% endif %}
+              </div>
+              {% elif product.brochure_prose %}
+              <p class="da-product-brochure__prose da-checkout-kit-prose">{{ product.brochure_prose }}</p>
+              {% endif %}
+
+              <div class="da-product-brochure__action da-product-brochure__action--checkout">
+                <form class="da-form da-checkout-form da-product-brochure__cta-stack" method="post" action="{% url product_checkout_url_name slug=product.slug %}" novalidate>
+                  {% csrf_token %}
+                  <label class="da-checkout-email-label" for="gadly-buy-email">
+                    {% trans "Email" %}
+                    <span class="da-checkout-email-wrap{% if email_error or notice %} has-error{% endif %}">
+                      <input
+                        id="gadly-buy-email"
+                        type="email"
+                        name="email"
+                        autocomplete="email"
+                        value="{{ email|default:'' }}"
+                        class="{% if email_error or notice_kind == 'warn' %}is-invalid{% endif %}"
+                        placeholder="{% trans 'you@email.com' %}"
+                      >
+                      <span class="da-checkout-email-error{% if email_error or notice %} is-visible{% if notice_kind == 'ok' and not email_error %} is-ok{% endif %}{% endif %}"{% if email_error or notice %} role="alert"{% else %} aria-hidden="true"{% endif %}>{% if email_error %}{{ email_error }}{% elif notice %}{{ notice }}{% endif %}</span>
+                    </span>
+                  </label>
+                  <div class="da-product-brochure__cta-wrap">
+                    <p class="da-product-brochure__cta">
+                      <button type="submit" class="da-privacy-foot__link da-checkout-submit">
+                        {% if product_can_pay %}{% trans "Buy the kit" %}{% else %}{% trans "Preorder the kit" %}{% endif %}
+                      </button>
+                    </p>
+                  </div>
+                </form>
+                <p class="da-checkout-back">
+                  <a href="{% url product_url_name slug=product.slug %}">{% trans "Back to tool" %}</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       {% include "tools/include/drose_awakening_footer.html" %}

@@ -30,7 +30,7 @@ class GadlyProductSitemap(Sitemap):
     priority = 0.8
 
     def items(self):
-        return [p["slug"] for p in gadly_catalog._products()]
+        return [p["slug"] for p in gadly_catalog._browser_products()]
 
     def location(self, item):
         return reverse("gadly_product_en", kwargs={"slug": item})

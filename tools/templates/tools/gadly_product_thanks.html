@@ -9,7 +9,7 @@
   {% include "tools/include/gadly_seo.html" with seo_title="Gadly" seo_description="Download ready" seo_robots="noindex, nofollow" %}
 
   {% include "tools/include/drose_fonts_boot.html" %}
-  <link rel="stylesheet" href="{% static 'tools/css/drose-awakening.css' %}?v=1059">
+  <link rel="stylesheet" href="{% static 'tools/css/drose-awakening.css' %}?v=1229">
 </head>
 <body class="drose-awake da-doc-page da-doc-page--privacy da-checkout-page da-checkout-page--confirm"{% if product.category_key %} data-da-wm-cat="{{ product.category_key }}"{% endif %}>
   <div class="da-wrap da-wrap--short">
@@ -24,9 +24,8 @@
           <h1>{{ product.name }}</h1>
 
           <div class="da-confirm-seal" aria-hidden="true">
-            <span class="da-confirm-seal__ring"></span>
             <svg class="da-confirm-seal__check" viewBox="0 0 48 48" width="48" height="48" focusable="false">
-              <path d="M14 24.5 L21 31.5 L34 16.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path class="da-confirm-seal__mark" d="M14 24.5 L21 31.5 L34 16.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
 

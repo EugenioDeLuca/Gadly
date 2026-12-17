@@ -5,10 +5,10 @@
   <meta charset="UTF-8">
   {% include "tools/include/drose_awakening_app_head.html" %}
   <title>Gadly - Get Digital, Daily</title>
-  <meta name="description" content="{% trans 'Gadly: paid digital tools. The first one is on the way.' %}">
+  <meta name="description" content="{% trans 'Busy all day. Still behind. One clear kit to close the day.' %}">
 
   {% include "tools/include/drose_fonts_boot.html" %}
-  <link rel="stylesheet" href="{% static 'tools/css/drose-awakening.css' %}?v=1059">
+  <link rel="stylesheet" href="{% static 'tools/css/drose-awakening.css' %}?v=1225">
 </head>
 <body class="drose-awake da-fit da-fit--home">
   <div class="da-wrap da-wrap--short">
@@ -17,18 +17,19 @@
 
       <section class="da-hero da-offer-hero da-home-hero">
         <div class="da-offer-copy">
-          <p class="da-doc-cat da-doc-cat--home">{% trans "Home" %}</p>
           <h1 class="da-offer-word" aria-label="Gadly">Gadly</h1>
-          <p class="da-offer-line" lang="en">Get Digital, Daily</p>
-          <p class="da-offer-desc">
-            {% trans "Paid digital tools, one at a time." %}
+          <p class="da-offer-line da-home-tag" lang="en">Get Digital, Daily</p>
+          {# Il problema è il messaggio principale (non il tagline) #}
+          <p class="da-offer-desc da-home-problem" role="doc-subtitle">
+            <span>{% trans "Busy all day. Still behind." %}</span>
+            <span>{% trans "Priorities get lost in the noise." %}</span>
           </p>
-          <p class="da-offer-desc da-offer-desc--follow">
-            {% trans "Gadly: a practical digital tool for one concrete problem. The first one is on the way." %}
+          <p class="da-offer-desc da-offer-desc--follow da-home-value">
+            {% trans "One clear kit: pick what matters, protect focus, close the day." %}
           </p>
         </div>
         <p class="da-offer-price">
-          <a class="da-offer-price-link" href="{% url 'gadly_products_en' %}"><strong>{% trans "See tools" %}</strong></a>
+          <a class="da-offer-price-link" href="{% url 'gadly_product_en' slug=product.slug %}"><strong>{% trans "Close the day" %}</strong></a>
         </p>
       </section>
       {% include "tools/include/drose_awakening_footer.html" %}

@@ -40,22 +40,39 @@
   var ear = document.getElementById("da-cookie-ear");
   if (!banner || !accept || !refuse || !minimize || !ear) return;
 
-  /* Fuori da .da-panel/.da-wrap (overflow:hidden) altrimenti il cerchietto viene ritagliato */
+  /* Fuori da .da-panel/.da-wrap (overflow:hidden) altrimenti il cerchietto viene ritagliato.
+     Resta hidden durante lo spostamento → un solo reveal (niente doppio paint). */
   if (banner.parentElement !== document.body) {
+    banner.setAttribute("hidden", "");
     document.body.appendChild(banner);
   }
 
+  function withInstantSwap(fn) {
+    banner.classList.add("da-cookie-no-anim");
+    fn();
+    /* Un solo paint: togli il blocco animazioni al frame dopo */
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        banner.classList.remove("da-cookie-no-anim");
+      });
+    });
+  }
+
   function showExpanded() {
-    banner.removeAttribute("hidden");
-    banner.classList.remove("is-hidden");
-    banner.classList.remove("is-minimized");
+    withInstantSwap(function () {
+      banner.removeAttribute("hidden");
+      banner.classList.remove("is-hidden");
+      banner.classList.remove("is-minimized");
+    });
     try { sessionStorage.removeItem(minKey); } catch (e) {}
   }
 
   function showMinimized() {
-    banner.removeAttribute("hidden");
-    banner.classList.remove("is-hidden");
-    banner.classList.add("is-minimized");
+    withInstantSwap(function () {
+      banner.removeAttribute("hidden");
+      banner.classList.remove("is-hidden");
+      banner.classList.add("is-minimized");
+    });
     try { sessionStorage.setItem(minKey, "1"); } catch (e) {}
   }
 

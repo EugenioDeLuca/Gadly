@@ -17,6 +17,7 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 from . import drose_awakening
 from . import gadly_catalog
 from . import gadly_mail
+from .auth_throttle import SCOPE_GADLY_INTEREST, allow_email_flow
 from .models import GadlyProductPass
 
 logger = logging.getLogger(__name__)
@@ -106,10 +107,10 @@ def has_access(request, slug: str) -> bool:
 
 
 def require_access_or_checkout(request, slug: str):
-    """Return None if allowed, otherwise a redirect response to checkout."""
+    """Return None if allowed, otherwise a redirect to the product page (preorder)."""
     if has_access(request, slug):
         return None
-    return redirect(_checkout_url_name(request), slug=slug)
+    return redirect(_product_url_name(request), slug=slug)
 
 
 def _apply_paid(
@@ -228,7 +229,7 @@ def _create_checkout_session(request, *, email: str, product: dict) -> str:
         reverse(_pay_success_url_name(request), kwargs={"slug": slug})
     )
     cancel = request.build_absolute_uri(
-        reverse(_checkout_url_name(request), kwargs={"slug": slug}) + "?cancelled=1"
+        reverse(_product_url_name(request), kwargs={"slug": slug}) + "?cancelled=1"
     )
     if "?" in success:
         success = f"{success}&session_id={{CHECKOUT_SESSION_ID}}"
@@ -280,110 +281,116 @@ def _checkout_ctx(request, product, **extra):
     )
 
 
-@require_http_methods(["GET", "POST"])
-def checkout(request, slug):
-    """Live + Stripe → Checkout; otherwise interest signup + email."""
-    product = gadly_catalog.get_product(slug)
-    if not product or not product.get("price_eur"):
-        raise Http404(_("Unknown product"))
+def _render_product_preorder(
+    request,
+    product,
+    *,
+    email="",
+    email_error="",
+    notice="",
+    notice_kind="",
+):
+    """Interest/preorder form lives on the product page — no duplicate /buy/ UI."""
+    return gadly_catalog._render_product_browser(
+        request,
+        initial_slug=product["slug"],
+        bundles=False,
+        email=email,
+        email_error=email_error,
+        notice=notice,
+        notice_kind=notice_kind or drose_awakening._notice_kind(notice),
+    )
 
-    if has_access(request, slug):
-        return redirect(_thanks_url_name(request), slug=slug)
 
-    notice = ""
-    email_value = (request.GET.get("email") or "").strip()
-    email_error = ""
-    if request.GET.get("cancelled") == "1":
-        notice = _("Payment cancelled. You can try again when ready.")
-
-    if request.method == "POST":
-        email_value, email, email_error = drose_awakening._parse_email_input(
-            request.POST.get("email") or "",
-            empty_error=_("Enter email"),
+def process_preorder_post(request, product):
+    """Handle email preorder/interest (or Stripe) from the product page form."""
+    slug = product["slug"]
+    email_value, email, email_error = drose_awakening._parse_email_input(
+        request.POST.get("email") or "",
+        empty_error=_("Enter email"),
+    )
+    if email_error:
+        return _render_product_preorder(
+            request,
+            product,
+            email=email_value,
+            email_error=email_error,
         )
-        if email_error:
-            return render(
-                request,
-                "tools/gadly_product_checkout.html",
-                _checkout_ctx(
-                    request,
-                    product,
-                    email=email_value,
-                    email_error=email_error,
-                    notice=notice,
-                    notice_kind=drose_awakening._notice_kind(notice),
-                ),
-            )
 
-        paid = GadlyProductPass.objects.filter(
-            email=email, product_slug=slug, paid_at__isnull=False
-        ).first()
-        if paid:
-            # Do not unlock from email alone: resend personal link.
-            gadly_mail.send_access_email(
+    paid = GadlyProductPass.objects.filter(
+        email=email, product_slug=slug, paid_at__isnull=False
+    ).first()
+    if paid:
+        # Do not unlock from email alone: resend personal link (throttled).
+        mail_ok, mail_throttle_msg = allow_email_flow(
+            request, scope=SCOPE_GADLY_INTEREST, email=email
+        )
+        if not mail_ok:
+            return _render_product_preorder(
                 request,
-                email=email,
-                product=product,
-                access_token=paid.access_token,
+                product,
+                email=email_value,
+                notice=mail_throttle_msg,
+                notice_kind="warn",
             )
-            notice = _("We emailed your personal download link.")
-            return render(
-                request,
-                "tools/gadly_product_checkout.html",
-                _checkout_ctx(
-                    request,
-                    product,
-                    email=email_value,
-                    notice=notice,
-                    notice_kind="ok",
-                ),
-            )
+        gadly_mail.send_access_email(
+            request,
+            email=email,
+            product=product,
+            access_token=paid.access_token,
+        )
+        return _render_product_preorder(
+            request,
+            product,
+            email=email_value,
+            notice=_("We emailed your personal download link."),
+            notice_kind="ok",
+        )
 
-        if _is_sellable(product) and _stripe_ready():
-            GadlyProductPass.objects.get_or_create(
-                email=email,
-                product_slug=slug,
-                defaults={},
-            )
-            try:
-                url = _create_checkout_session(request, email=email, product=product)
-            except Exception:
-                logger.exception("Gadly Stripe checkout create failed")
-                email_error = _("Payment could not start. Try again in a moment.")
-                return render(
-                    request,
-                    "tools/gadly_product_checkout.html",
-                    _checkout_ctx(
-                        request,
-                        product,
-                        email=email_value,
-                        email_error=email_error,
-                        notice=notice,
-                        notice_kind=drose_awakening._notice_kind(notice),
-                    ),
-                )
-            return redirect(url)
-
-        # Interest (soon, or live without Stripe keys yet).
+    if _is_sellable(product) and _stripe_ready():
         GadlyProductPass.objects.get_or_create(
             email=email,
             product_slug=slug,
             defaults={},
         )
-        gadly_mail.send_interest_email(request, email=email, product=product)
-        return redirect(_interest_url_name(request), slug=slug)
+        try:
+            url = _create_checkout_session(request, email=email, product=product)
+        except Exception:
+            logger.exception("Gadly Stripe checkout create failed")
+            return _render_product_preorder(
+                request,
+                product,
+                email=email_value,
+                email_error=_("Payment could not start. Try again in a moment."),
+            )
+        return redirect(url)
 
-    return render(
-        request,
-        "tools/gadly_product_checkout.html",
-        _checkout_ctx(
-            request,
-            product,
-            email=email_value,
-            notice=notice,
-            notice_kind=drose_awakening._notice_kind(notice),
-        ),
+    # Interest (soon, or live without Stripe keys yet).
+    GadlyProductPass.objects.get_or_create(
+        email=email,
+        product_slug=slug,
+        defaults={},
     )
+    # Always confirm in UI; skip email when throttled (anti-spam).
+    mail_ok, _mail_throttle_msg = allow_email_flow(
+        request, scope=SCOPE_GADLY_INTEREST, email=email
+    )
+    if mail_ok:
+        gadly_mail.send_interest_email(request, email=email, product=product)
+    return redirect(_interest_url_name(request), slug=slug)
+
+
+@require_http_methods(["GET", "POST"])
+def checkout(request, slug):
+    """Legacy /buy/ URL — always redirect to the product page (single canonical UI)."""
+    product = gadly_catalog.get_product(slug)
+    if not product or not product.get("price_eur"):
+        raise Http404(_("Unknown product"))
+    if not gadly_catalog._is_public_product(product):
+        return redirect("gadly_product_en", slug=gadly_catalog.SOFT_LAUNCH_SLUG)
+    if has_access(request, slug):
+        return redirect(_thanks_url_name(request), slug=slug)
+    return redirect("gadly_product_en", slug=product["slug"])
 
 
 @require_GET
@@ -394,18 +401,18 @@ def pay_success(request, slug):
 
     session_id = (request.GET.get("session_id") or "").strip()
     if not session_id or not _stripe_ready():
-        return redirect(_checkout_url_name(request), slug=slug)
+        return redirect(_product_url_name(request), slug=slug)
 
     try:
         client = _stripe_client()
         session = client.checkout.Session.retrieve(session_id)
     except Exception:
         logger.exception("Gadly Stripe session retrieve failed: %s", session_id)
-        return redirect(_checkout_url_name(request), slug=slug)
+        return redirect(_product_url_name(request), slug=slug)
 
     product_pass = fulfill_checkout_session(session, request=request)
     if product_pass is None or product_pass.product_slug != slug:
-        return redirect(_checkout_url_name(request), slug=slug)
+        return redirect(_product_url_name(request), slug=slug)
 
     _set_product_session(request, product_pass)
     if product.get("is_bundle"):
@@ -426,7 +433,7 @@ def thanks(request, slug):
     if not product:
         raise Http404(_("Unknown product"))
     if not has_access(request, slug):
-        return redirect(_checkout_url_name(request), slug=slug)
+        return redirect(_product_url_name(request), slug=slug)
     q = (request.GET.get("t") or request.GET.get("token") or "").strip()
     if q:
         row = GadlyProductPass.objects.filter(

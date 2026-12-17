@@ -206,6 +206,12 @@
     clearSectionMins();
 
     var phone = isPhoneProducts();
+    /* Soft-launch: form in pagina → niente equalize/centro (composizione in flusso) */
+    var softLaunch = !!document.querySelector(".da-product-preorder-form");
+    if (softLaunch && phone) {
+      document.body.classList.add("da-copy-equalized");
+      return;
+    }
     var sels = phone ? SECTION_SELS_PHONE : SECTION_SELS;
 
     var maxH = {};
@@ -531,4 +537,156 @@
       scheduleEqualize(false);
     });
   } catch (e) {}
+})();
+
+/* Preordine: errore/notice nell’email scompare al digita / focus (o dopo 4s). */
+(function () {
+  var wraps = Array.prototype.slice.call(
+    document.querySelectorAll(".da-product-preorder-form .da-checkout-email-wrap.has-error")
+  );
+  if (!wraps.length) return;
+
+  wraps.forEach(function (wrap) {
+    var form = wrap.closest(".da-product-preorder-form");
+    var err = wrap.querySelector(".da-checkout-email-error.is-visible");
+    var input = wrap.querySelector('input[type="email"]');
+    if (!err) return;
+
+    var hideTimer = null;
+    function hideError() {
+      if (!err.classList.contains("is-visible")) return;
+      err.classList.remove("is-visible", "is-ok");
+      err.removeAttribute("role");
+      err.setAttribute("aria-hidden", "true");
+      err.textContent = "";
+      wrap.classList.remove("has-error");
+      if (input) input.classList.remove("is-invalid");
+      clearTimeout(hideTimer);
+    }
+
+    hideTimer = setTimeout(hideError, 4000);
+    if (input) {
+      input.addEventListener("input", hideError, { once: true });
+      input.addEventListener("focus", hideError, { once: true });
+    }
+    if (form) {
+      form.addEventListener(
+        "submit",
+        function () {
+          /* lascia l’errore fino al nuovo response server */
+          clearTimeout(hideTimer);
+        },
+        { once: true }
+      );
+    }
+  });
+})();
+
+/* Mock kit: 3 sguardi (focus / priorità / chiusura) — soft-launch ha 1 solo prodotto. */
+(function () {
+  var decks = Array.prototype.slice.call(document.querySelectorAll("[data-da-mock-deck]"));
+  if (!decks.length) return;
+  var STORAGE_KEY = "da-gadly-mock-view";
+
+  decks.forEach(function (deck, deckIndex) {
+    var views = Array.prototype.slice.call(deck.querySelectorAll("[data-da-mock-view]"));
+    var dots = Array.prototype.slice.call(deck.querySelectorAll("[data-da-mock-dot]"));
+    var prev = deck.querySelector("[data-da-mock-prev]");
+    var next = deck.querySelector("[data-da-mock-next]");
+    var caption = deck.querySelector("[data-da-mock-caption]");
+    if (views.length < 2) return;
+    var storeKey = STORAGE_KEY + ":" + deckIndex;
+    var index = 0;
+
+    function readStored() {
+      try {
+        var raw = sessionStorage.getItem(storeKey);
+        if (raw == null) return 0;
+        var n = parseInt(raw, 10);
+        if (isNaN(n) || n < 0 || n >= views.length) return 0;
+        return n;
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function writeStored(n) {
+      try {
+        sessionStorage.setItem(storeKey, String(n));
+      } catch (e) {}
+    }
+
+    function show(i) {
+      if (i < 0) i = views.length - 1;
+      if (i >= views.length) i = 0;
+      index = i;
+      views.forEach(function (view, n) {
+        var on = n === index;
+        view.classList.toggle("is-active", on);
+        if (on) {
+          view.removeAttribute("hidden");
+          view.setAttribute("aria-hidden", "false");
+        } else {
+          view.setAttribute("hidden", "");
+          view.setAttribute("aria-hidden", "true");
+        }
+      });
+      dots.forEach(function (dot, n) {
+        var on = n === index;
+        dot.classList.toggle("is-on", on);
+        dot.setAttribute("aria-current", on ? "true" : "false");
+      });
+      if (caption) {
+        var text = views[index].getAttribute("data-da-mock-caption-text") || "";
+        if (text) caption.textContent = text;
+      }
+      writeStored(index);
+    }
+
+    if (prev) {
+      prev.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        show(index - 1);
+      });
+    }
+    if (next) {
+      next.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        show(index + 1);
+      });
+    }
+    dots.forEach(function (dot) {
+      dot.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var n = parseInt(dot.getAttribute("data-da-mock-dot") || "0", 10);
+        if (!isNaN(n)) show(n);
+      });
+    });
+
+    /* pointer-events on stage is none — enable on deck controls */
+    deck.style.pointerEvents = "auto";
+
+    function syncFromStore() {
+      var stored = readStored();
+      /* Evita ripaint inutile se lo script inline ha già la slide giusta */
+      if (deck.getAttribute("data-da-mock-ready") === "1") {
+        var active = deck.querySelector("[data-da-mock-view].is-active");
+        var cur = active ? parseInt(active.getAttribute("data-da-mock-view") || "0", 10) : -1;
+        if (cur === stored) {
+          index = stored;
+          return;
+        }
+      }
+      show(stored);
+    }
+
+    syncFromStore();
+    /* bfcache: riallinea senza forzare uno switch se già ok */
+    window.addEventListener("pageshow", function (ev) {
+      if (ev.persisted) syncFromStore();
+    });
+  });
 })();

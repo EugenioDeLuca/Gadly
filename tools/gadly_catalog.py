@@ -10,7 +10,7 @@ Add a product here when ready. Status:
 """
 
 from django.http import Http404, HttpResponse
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.utils.translation import get_language
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
@@ -19,6 +19,14 @@ from . import drose_awakening
 from . import ordine_del_giorno
 
 
+# Soft-launch: un solo prodotto pubblico. Gli altri restano in catalogo per dopo.
+SOFT_LAUNCH_SLUG = ordine_del_giorno.SLUG
+
+
+def is_soft_launch() -> bool:
+    """Public catalog is soft-launch: only Giornata sotto controllo is sold / listed."""
+    return True
+
 # Soft-launch catalog: one thread — daily life in order (same shape, bundle-ready).
 # Each single = 4 brochure tools. Blurb = problem → solution. No “1 PDF” framing.
 _FORMAT_FOUR = gettext_lazy("4 tools")
@@ -26,24 +34,24 @@ _FORMAT_FOUR = gettext_lazy("4 tools")
 PRODUCTS: list[dict] = [
     {
         "slug": ordine_del_giorno.SLUG,
-        "name": gettext_lazy("Order in the Day"),
+        "name": gettext_lazy("Day Under Control"),
         "category": gettext_lazy("Productivity"),
         "category_key": "productivity",
         "blurb": (
-            gettext_lazy("You start many things and finish only a few."),
-            gettext_lazy("The day fills up, yet nothing important really lands."),
-            gettext_lazy("This gives you clear priorities and a day you can close."),
+            gettext_lazy("Busy all day. Still behind."),
+            gettext_lazy("Priorities get lost in the noise."),
+            gettext_lazy("One clear method. A day you can finally close."),
         ),
         # Soft-launch: promessa / lista interesse (niente checkout finché il kit non è pronto)
         "status": "soon",
         "price_eur": ordine_del_giorno.PRICE_EUR,
-        "format_label": _FORMAT_FOUR,
+        "format_label": gettext_lazy("Interactive kit"),
         "deliverables_from": "ordine_del_giorno",
         "sections": [
             {
                 "title": gettext_lazy("What is it?"),
                 "body": gettext_lazy(
-                    "When the day feels full and empty at once, four tools put priorities, focus, and closure back in place. You see what matters, protect the deep work, and end the day with a clean handoff to tomorrow."
+                    "An interactive kit: priorities, focus timer, daily rhythm, week view — pick what matters, protect focus, close the day clean."
                 ),
             },
         ],
@@ -255,7 +263,7 @@ PRODUCTS: list[dict] = [
         "format_label": gettext_lazy("3 tools"),
         "deliverables": [
             {
-                "title": gettext_lazy("Order in the Day"),
+                "title": gettext_lazy("Day Under Control"),
                 "detail": gettext_lazy("Priorities and a day you can close."),
             },
             {
@@ -299,7 +307,7 @@ PRODUCTS: list[dict] = [
         "format_label": gettext_lazy("5 tools"),
         "deliverables": [
             {
-                "title": gettext_lazy("Order in the Day"),
+                "title": gettext_lazy("Day Under Control"),
                 "detail": gettext_lazy("Priorities and a day you can close."),
             },
             {
@@ -473,7 +481,7 @@ def _products():
                 "deliverables": deliverables,
                 "brochure_prose": _brochure_prose(deliverables, sections),
                 "price_eur": price,
-                "price_label": f"{price} €" if price else "",
+                "price_label": f"{price}\u00a0€" if price else "",
                 "save_percent": save_pct,
                 "save_label": save_label,
                 "format_label": str(raw["format_label"]) if raw.get("format_label") else "",
@@ -484,16 +492,30 @@ def _products():
     return items
 
 
+def _is_public_product(product) -> bool:
+    """Soft-launch: solo Giornata sotto controllo è pubblico (niente bundle / altri kit)."""
+    if not product or product.get("is_bundle"):
+        return False
+    return product.get("slug") == SOFT_LAUNCH_SLUG
+
+
 def _browser_products(*, bundles: bool = False):
     """Product carousel list: singles OR bundles — never mixed."""
-    return [item for item in _products() if bool(item.get("is_bundle")) is bundles]
+    if bundles:
+        return []
+    return [item for item in _products() if _is_public_product(item)]
+
+
+def _redirect_to_soft_launch():
+    return redirect("gadly_product_en", slug=SOFT_LAUNCH_SLUG)
 
 
 # Soft-launch renames (old brochure slugs → current)
 _SLUG_ALIASES = {
     "menopausa-in-equilibrio": "sport-senza-scuse",
     "famiglia-senza-schermo": "abitudini-che-restano",
-    "ordine-del-giorno": "ordine-nel-giorno",
+    "ordine-del-giorno": SOFT_LAUNCH_SLUG,
+    "ordine-nel-giorno": SOFT_LAUNCH_SLUG,
 }
 
 
@@ -638,6 +660,8 @@ def product_pdf(request, slug):
     product = get_product(slug)
     if not product or not product.get("has_pdf"):
         raise Http404(_("Unknown product"))
+    if not _is_public_product(product):
+        return _redirect_to_soft_launch()
     blocked = gadly_payments.require_access_or_checkout(request, slug)
     if blocked is not None:
         return blocked
@@ -724,6 +748,8 @@ def product_preview_file(request, slug):
     product = get_product(slug)
     if not product or not product.get("has_pdf"):
         raise Http404(_("Unknown product"))
+    if not _is_public_product(product):
+        return _redirect_to_soft_launch()
     raw = _build_preview_pdf(product)
     lang = (get_language() or "it")[:2]
     filename = f"{slug}-preview-{lang}.pdf"
@@ -788,63 +814,20 @@ def _preview_short_intro(intro_body: str, fallback: str) -> str:
 
 
 def product_preview(request, slug):
-    """In-site presentation: short slides + interest CTA."""
+    """Schermata kit interattiva (separata dalla brochure prodotto)."""
     product = get_product(slug)
-    if not product or not product.get("has_pdf"):
+    if product is None:
         raise Http404(_("Unknown product"))
-    sections = product.get("sections") or []
-    intro = sections[0] if sections else None
-    preview_blurb_lines = _preview_short_blurb_lines(product)
-    blurb = " ".join(preview_blurb_lines)
-    intro_body = _preview_short_intro(
-        (intro.get("body") if intro else "") or "",
-        blurb,
-    )
-    pack_cards = _preview_pack_cards(product)
-    is_bundle = bool(product.get("is_bundle"))
-    # 1) cos’è · 2) cosa ricevi (4 tools / pezzi bundle) · 3) CTA
-    slides = [
-        {
-            "kicker": "",
-            "title": (intro.get("title") if intro else "") or str(_("What is it?")),
-            "body": intro_body,
-            "visual": "spark" if is_bundle else "checklist",
-        }
-    ]
-    if pack_cards:
-        if is_bundle:
-            pack_body = str(_("One pack. Here is the pack."))
-        else:
-            pack_body = str(_("Four clear tools. Here is the pack."))
-        slides.append(
-            {
-                "kicker": "",
-                "title": str(_("What you receive")),
-                "body": pack_body,
-                "kind": "pack",
-                "cards": pack_cards,
-            }
-        )
-    slides.append(
-        {
-            "kicker": "",
-            "title": str(_("Ready to preorder?")),
-            "body_lines": (
-                str(_("Leave your email with Preorder.")),
-                str(_("We will tell you when it is for sale.")),
-            ),
-            "visual": "mail",
-        }
-    )
+    if not _is_public_product(product):
+        return _redirect_to_soft_launch()
     return render(
         request,
         "tools/gadly_product_preview.html",
         drose_awakening._ctx(
             request,
             product=product,
-            preview_blurb_lines=preview_blurb_lines,
-            preview_slides=slides,
             product_url_name=_product_url_name(request),
+            product_preview_url_name=_product_preview_url_name(request),
             product_checkout_url_name=_product_checkout_url_name(request),
         ),
     )
@@ -855,6 +838,7 @@ def _render_product_browser(
     *,
     initial_slug: str | None = None,
     bundles: bool = False,
+    **extra,
 ):
     """Horizontal product browser: one dedicated slide per tool + bottom arrows."""
     from . import gadly_payments
@@ -884,24 +868,42 @@ def _render_product_browser(
             product_pdf_url_name=_product_pdf_url_name(request),
             product_preview_url_name=_product_preview_url_name(request),
             product_checkout_url_name=_product_checkout_url_name(request),
+            **extra,
         ),
     )
 
 
 def products_index(request):
-    return _render_product_browser(request, bundles=False)
+    return _redirect_to_soft_launch()
 
 
 def bundles_index(request):
-    return _render_product_browser(request, bundles=True)
+    return _redirect_to_soft_launch()
 
 
 def product_detail(request, slug):
+    from . import gadly_payments
+
     product = get_product(slug)
     if product is None:
         raise Http404(_("Unknown product"))
+    if not _is_public_product(product):
+        return _redirect_to_soft_launch()
+    # Canonical slug (es. ordine-nel-giorno → giornata-sotto-controllo)
+    if (slug or "").strip().lower() != product["slug"]:
+        return redirect("gadly_product_en", slug=product["slug"])
+
+    if request.method == "POST":
+        return gadly_payments.process_preorder_post(request, product)
+
+    notice = ""
+    if request.GET.get("cancelled") == "1":
+        notice = _("Payment cancelled. You can try again when ready.")
+
     return _render_product_browser(
         request,
-        initial_slug=slug,
-        bundles=bool(product.get("is_bundle")),
+        initial_slug=SOFT_LAUNCH_SLUG,
+        bundles=False,
+        notice=notice,
+        notice_kind=drose_awakening._notice_kind(notice) if notice else "",
     )

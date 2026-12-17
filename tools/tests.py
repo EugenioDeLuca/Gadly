@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
@@ -12,13 +14,18 @@ class DroseAwakeningTests(TestCase):
         self.assertContains(response, "Get Digital, Daily")
         self.assertNotContains(response, "Guided Action, Daily.")
         self.assertNotContains(response, "Azione guidata, ogni giorno.")
-        self.assertContains(response, "Strumenti")
-        self.assertContains(response, reverse("gadly_products_en"))
         self.assertContains(response, "Gadly - Get Digital, Daily")
         self.assertNotContains(response, "Gadly — Get Digital, Daily")
         self.assertNotContains(response, "da-menu-locked")
-        self.assertContains(response, "Vedi gli strumenti")
-        self.assertContains(response, "Strumenti digitali a pagamento")
+        self.assertContains(response, "Strumenti")
+        self.assertContains(response, "Giornata sotto controllo")
+        self.assertContains(response, "Voglio Giornata sotto controllo")
+        self.assertContains(response, "Inizi tanto")
+        self.assertContains(
+            response,
+            reverse("gadly_product_en", kwargs={"slug": "giornata-sotto-controllo"}),
+        )
+        self.assertNotContains(response, "Pacchetti")
         self.assertNotContains(response, "porta")
         self.assertNotContains(response, "Il percorso")
         self.assertNotContains(response, "Accedi")
@@ -30,9 +37,15 @@ class DroseAwakeningTests(TestCase):
         self.assertContains(response, "Get Digital, Daily")
         self.assertContains(response, "Gadly - Get Digital, Daily")
         self.assertContains(response, "Tools")
-        self.assertContains(response, "See tools")
-        self.assertContains(response, reverse("gadly_products_en"))
-        self.assertContains(response, "Paid digital tools")
+        self.assertContains(response, "Day Under Control")
+        self.assertContains(response, "I want Day Under Control")
+        self.assertContains(response, "You start a lot")
+        self.assertContains(
+            response,
+            reverse("gadly_product_en", kwargs={"slug": "giornata-sotto-controllo"}),
+        )
+        self.assertNotContains(response, "See tools")
+        self.assertNotContains(response, "Bundles")
         self.assertNotContains(response, "da-gear-full")
         self.assertNotContains(response, "data-da-star-hunt")
         self.assertNotContains(response, "door")
@@ -57,155 +70,161 @@ class DroseAwakeningTests(TestCase):
         self.assertNotContains(contact, "eu.deluca@proton.me")
 
     def test_products_hub_lists_dedicated_pages(self):
+        # Soft-launch: /products/ e /products/bundles/ → solo Giornata sotto controllo
         alias = self.client.get(reverse("gadly_products"), HTTP_ACCEPT_LANGUAGE="it")
         self.assertEqual(alias.status_code, 302)
-        self.assertIn("/products/", alias["Location"])
-        response = self.client.get(reverse("gadly_products_en"), HTTP_ACCEPT_LANGUAGE="it")
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Ordine nel giorno")
-        self.assertContains(response, "Soldi sotto controllo")
-        self.assertContains(response, "Sport senza scuse")
-        self.assertContains(response, "Abitudini che restano")
-        self.assertContains(response, "Esame senza panico")
-        self.assertNotContains(response, "Daily Core")
-        self.assertNotContains(response, "Full Daily")
-        self.assertContains(response, "15 €")
+        self.assertIn("/products/giornata-sotto-controllo/", alias["Location"])
+        hub = self.client.get(reverse("gadly_products_en"), HTTP_ACCEPT_LANGUAGE="it")
+        self.assertEqual(hub.status_code, 302)
+        self.assertIn("/products/giornata-sotto-controllo/", hub["Location"])
         bundles = self.client.get(reverse("gadly_bundles_en"), HTTP_ACCEPT_LANGUAGE="it")
-        self.assertEqual(bundles.status_code, 200)
-        self.assertContains(bundles, "Daily Core")
-        self.assertContains(bundles, "Full Daily")
-        self.assertContains(bundles, 'data-da-browser="bundles"')
-        self.assertNotContains(bundles, 'data-da-product-slug="ordine-nel-giorno"')
-        self.assertContains(response, "Pacchetti")
-        self.assertContains(response, 'data-da-product-prev')
-        self.assertContains(response, 'data-da-product-next')
-        self.assertContains(response, "data-da-product-dot")
-        self.assertContains(response, "da-product-brochure__cat")
-        self.assertContains(response, "Produttività")
-        self.assertContains(response, "gadly-products.js")
-        self.assertContains(response, "/products/")
-        self.assertNotContains(response, 'href="/prodotti/')
-        self.assertNotContains(response, "In arrivo")
-        self.assertNotContains(response, "Il primo prodotto è in arrivo")
+        self.assertEqual(bundles.status_code, 302)
+        self.assertIn("/products/giornata-sotto-controllo/", bundles["Location"])
         page = self.client.get(
-            reverse("gadly_product_en", kwargs={"slug": "ordine-nel-giorno"}),
+            reverse("gadly_product_en", kwargs={"slug": "giornata-sotto-controllo"}),
             HTTP_ACCEPT_LANGUAGE="it",
         )
         self.assertEqual(page.status_code, 200)
-        self.assertContains(page, 'data-da-product-start="ordine-nel-giorno"')
-        self.assertContains(page, "Ordine nel giorno")
+        self.assertContains(page, 'data-da-product-start="giornata-sotto-controllo"')
+        self.assertContains(page, "Giornata sotto controllo")
         self.assertContains(page, "Produttività")
-        self.assertContains(page, "Soldi sotto controllo")
+        self.assertContains(page, "15\u00a0€")
+        self.assertContains(page, "da-product-brochure__cat")
+        self.assertNotContains(page, "Soldi sotto controllo")
+        self.assertNotContains(page, "Daily Core")
+        self.assertNotContains(page, "Pacchetti")
+        self.assertNotContains(page, 'data-da-product-prev')
+        self.assertNotContains(page, "In arrivo")
         money = self.client.get(
             reverse("gadly_product_en", kwargs={"slug": "soldi-sotto-controllo"}),
             HTTP_ACCEPT_LANGUAGE="it",
         )
-        self.assertEqual(money.status_code, 200)
-        self.assertContains(money, 'data-da-product-start="soldi-sotto-controllo"')
-        self.assertContains(money, "Soldi sotto controllo")
-        self.assertContains(money, "15 €")
-        self.assertContains(money, "4 strumenti")
-        self.assertContains(money, "Cosa ricevi")
-        self.assertContains(money, "La\xa0mappa")
+        self.assertEqual(money.status_code, 302)
+        self.assertIn("/products/giornata-sotto-controllo/", money["Location"])
+        old_name = self.client.get(
+            reverse("gadly_product_en", kwargs={"slug": "ordine-nel-giorno"}),
+            HTTP_ACCEPT_LANGUAGE="it",
+        )
+        self.assertEqual(old_name.status_code, 302)
+        self.assertIn("/products/giornata-sotto-controllo/", old_name["Location"])
         unknown = self.client.get(reverse("gadly_product_en", kwargs={"slug": "non-esiste"}))
         self.assertEqual(unknown.status_code, 404)
 
     def test_daily_order_product_page(self):
         it_alias = self.client.get(
-            reverse("gadly_product", kwargs={"slug": "ordine-nel-giorno"}),
+            reverse("gadly_product", kwargs={"slug": "giornata-sotto-controllo"}),
             HTTP_ACCEPT_LANGUAGE="it",
         )
         self.assertEqual(it_alias.status_code, 302)
-        self.assertIn("/products/ordine-nel-giorno/", it_alias["Location"])
+        self.assertIn("/products/giornata-sotto-controllo/", it_alias["Location"])
 
         page = self.client.get(
-            reverse("gadly_product_en", kwargs={"slug": "ordine-nel-giorno"}),
+            reverse("gadly_product_en", kwargs={"slug": "giornata-sotto-controllo"}),
             HTTP_ACCEPT_LANGUAGE="it",
         )
         self.assertEqual(page.status_code, 200)
-        self.assertContains(page, "Ordine nel giorno")
-        self.assertContains(page, "15 €")
-        self.assertContains(page, "4 strumenti")
-        self.assertContains(page, "Il\xa0metodo")
-        self.assertContains(page, "Il\xa0foglio\xa0del\xa0giorno")
+        self.assertContains(page, "Giornata sotto controllo")
+        self.assertContains(page, "15\u00a0€")
+        self.assertContains(page, "Kit interattivo")
         self.assertContains(page, "da-product-brochure__price")
+        self.assertContains(page, "da-product-brochure__prose")
+        self.assertContains(page, "da-product-pdf-mock")
+        self.assertContains(page, "da-product-pdf-mock__device")
+        self.assertContains(page, "Un kit")
+        self.assertNotContains(page, "da-product-brochure__list")
         self.assertContains(
             page,
-            reverse("gadly_product_checkout_en", kwargs={"slug": "ordine-nel-giorno"}),
+            reverse("gadly_product_en", kwargs={"slug": "giornata-sotto-controllo"}),
         )
+        self.assertContains(page, 'name="email"')
+        self.assertContains(page, "da-product-preorder-form")
+        self.assertContains(page, 'action="/products/giornata-sotto-controllo/"')
+        self.assertNotContains(page, 'action="/products/giornata-sotto-controllo/buy/"')
         self.assertContains(page, "/products/")
         self.assertNotContains(page, 'href="/prodotti/')
-        # Live product CTA (EN msgid until IT catalog string is used in template)
+        body = page.content.decode("utf-8")
         self.assertTrue(
-            ("Buy -" in page.content.decode("utf-8"))
-            or ("Acquista -" in page.content.decode("utf-8"))
-            or ("Preordine" in page.content.decode("utf-8"))
+            ("Preorder kit -" in body)
+            or ("Preordina kit -" in body)
+            or ("Buy kit -" in body)
+            or ("Acquista kit -" in body)
         )
-        self.assertContains(page, "Anteprima")
         self.assertContains(
             page,
-            reverse("gadly_product_preview_en", kwargs={"slug": "ordine-nel-giorno"}),
+            reverse("gadly_product_preview_en", kwargs={"slug": "giornata-sotto-controllo"}),
+        )
+        self.assertTrue(
+            ("See the kit" in body)
+            or ("Vedi il kit" in body)
         )
         self.assertNotContains(page, "In arrivo")
         self.assertNotContains(page, "Coming soon")
         preview = self.client.get(
-            reverse("gadly_product_preview_en", kwargs={"slug": "ordine-nel-giorno"}),
+            reverse("gadly_product_preview_en", kwargs={"slug": "giornata-sotto-controllo"}),
             HTTP_ACCEPT_LANGUAGE="it",
         )
         self.assertEqual(preview.status_code, 200)
-        self.assertContains(preview, "Anteprima")
-        self.assertContains(preview, "Preordine")
-        self.assertContains(preview, "Torna indietro")
-        self.assertContains(preview, "da-preview-shell")
-        self.assertContains(preview, "da-product-arrows")
-        self.assertContains(preview, "da-preview-pack")
-        self.assertContains(preview, "Cosa ricevi")
-        self.assertContains(preview, "Il metodo")
-        self.assertNotContains(preview, "Un solo file PDF")
-        self.assertNotContains(preview, "One PDF file")
+        self.assertContains(preview, "da-product-pdf-mock")
+        self.assertContains(preview, "da-kit-screen")
+        self.assertContains(preview, "da-preview-page--kit")
         preview_file = self.client.get(
-            reverse("gadly_product_preview_file_en", kwargs={"slug": "ordine-nel-giorno"}),
+            reverse("gadly_product_preview_file_en", kwargs={"slug": "giornata-sotto-controllo"}),
             HTTP_ACCEPT_LANGUAGE="it",
         )
         self.assertEqual(preview_file.status_code, 200)
         self.assertEqual(preview_file["Content-Type"], "application/pdf")
         pdf = self.client.get(
-            reverse("gadly_product_pdf_en", kwargs={"slug": "ordine-nel-giorno"}),
+            reverse("gadly_product_pdf_en", kwargs={"slug": "giornata-sotto-controllo"}),
             HTTP_ACCEPT_LANGUAGE="it",
         )
         self.assertEqual(pdf.status_code, 302)
-        self.assertIn("/buy/", pdf["Location"])
+        self.assertIn("/products/giornata-sotto-controllo/", pdf["Location"])
+        self.assertNotIn("/buy/", pdf["Location"])
         money_pdf = self.client.get(
             reverse("gadly_product_pdf_en", kwargs={"slug": "soldi-sotto-controllo"}),
             HTTP_ACCEPT_LANGUAGE="it",
         )
         self.assertEqual(money_pdf.status_code, 302)
+        self.assertIn("/products/giornata-sotto-controllo/", money_pdf["Location"])
         checkout = self.client.get(
-            reverse("gadly_product_checkout_en", kwargs={"slug": "ordine-nel-giorno"}),
+            reverse("gadly_product_checkout_en", kwargs={"slug": "giornata-sotto-controllo"}),
             HTTP_ACCEPT_LANGUAGE="it",
         )
-        self.assertEqual(checkout.status_code, 200)
-        self.assertContains(checkout, "Ordine nel giorno")
-        self.assertContains(checkout, 'name="email"')
-        self.assertContains(checkout, "Anteprima")
-        self.assertContains(
-            checkout,
-            reverse("gadly_product_preview_en", kwargs={"slug": "ordine-nel-giorno"}),
+        self.assertEqual(checkout.status_code, 302)
+        self.assertIn("/products/giornata-sotto-controllo/", checkout["Location"])
+        self.assertNotIn("/buy/", checkout["Location"])
+
+        empty = self.client.post(
+            reverse("gadly_product_en", kwargs={"slug": "giornata-sotto-controllo"}),
+            {"email": ""},
+            HTTP_ACCEPT_LANGUAGE="it",
         )
+        self.assertEqual(empty.status_code, 200)
+        self.assertContains(empty, "da-product-preorder-form")
+        self.assertContains(empty, "da-checkout-email-error")
+        self.assertNotContains(empty, "da-checkout-kit-prose")
+        # Legacy /buy/ must not render a second page (always redirect).
+        buy_post = self.client.post(
+            reverse("gadly_product_checkout_en", kwargs={"slug": "giornata-sotto-controllo"}),
+            {"email": "x@example.com"},
+            HTTP_ACCEPT_LANGUAGE="it",
+        )
+        self.assertEqual(buy_post.status_code, 302)
+        self.assertIn("/products/giornata-sotto-controllo/", buy_post["Location"])
 
         from tools.models import GadlyProductPass
         from tools.gadly_payments import SESSION_TOKENS_KEY
 
         paid = GadlyProductPass.objects.create(
             email="buyer@example.com",
-            product_slug="ordine-nel-giorno",
+            product_slug="giornata-sotto-controllo",
             paid_at=timezone.now(),
         )
         session = self.client.session
-        session[SESSION_TOKENS_KEY] = {"ordine-nel-giorno": paid.access_token}
+        session[SESSION_TOKENS_KEY] = {"giornata-sotto-controllo": paid.access_token}
         session.save()
         unlocked = self.client.get(
-            reverse("gadly_product_pdf_en", kwargs={"slug": "ordine-nel-giorno"}),
+            reverse("gadly_product_pdf_en", kwargs={"slug": "giornata-sotto-controllo"}),
             HTTP_ACCEPT_LANGUAGE="it",
         )
         self.assertEqual(unlocked.status_code, 200)
@@ -214,18 +233,17 @@ class DroseAwakeningTests(TestCase):
 
     def test_products_en_alias_and_closed_passthrough(self):
         en = self.client.get(reverse("gadly_products_en"), HTTP_ACCEPT_LANGUAGE="en")
-        self.assertEqual(en.status_code, 200)
-        self.assertContains(en, "Order in the Day")
-        self.assertContains(en, "Money Under Control")
-        self.assertContains(en, 'data-da-product-prev')
-        self.assertContains(en, 'data-da-product-next')
+        self.assertEqual(en.status_code, 302)
+        self.assertIn("/products/giornata-sotto-controllo/", en["Location"])
         page = self.client.get(
-            reverse("gadly_product_en", kwargs={"slug": "ordine-nel-giorno"}),
+            reverse("gadly_product_en", kwargs={"slug": "giornata-sotto-controllo"}),
             HTTP_ACCEPT_LANGUAGE="en",
         )
         self.assertEqual(page.status_code, 200)
-        self.assertContains(page, "Order in the Day")
-        self.assertContains(page, 'data-da-product-start="ordine-nel-giorno"')
+        self.assertContains(page, "Day Under Control")
+        self.assertContains(page, 'data-da-product-start="giornata-sotto-controllo"')
+        self.assertNotContains(page, "Money Under Control")
+        self.assertNotContains(page, 'data-da-product-prev')
         self.assertNotContains(page, "Coming soon")
         self.assertNotContains(page, "The first product is on the way")
 
@@ -248,9 +266,14 @@ class SiteClosedTests(TestCase):
         body = terms.content.decode("utf-8")
         self.assertTrue("Terms" in body or "Termini" in body)
         products = self.client.get(reverse("gadly_products_en"), HTTP_ACCEPT_LANGUAGE="it")
-        self.assertEqual(products.status_code, 200)
-        self.assertContains(products, "Strumenti")
-        self.assertContains(products, "Ordine nel giorno")
+        self.assertEqual(products.status_code, 302)
+        self.assertIn("/products/giornata-sotto-controllo/", products["Location"])
+        product = self.client.get(
+            reverse("gadly_product_en", kwargs={"slug": "giornata-sotto-controllo"}),
+            HTTP_ACCEPT_LANGUAGE="it",
+        )
+        self.assertEqual(product.status_code, 200)
+        self.assertContains(product, "Giornata sotto controllo")
         self.assertEqual(reverse("drose_awakening_privacy"), "/privacy/")
         self.assertEqual(reverse("drose_awakening_contact"), "/contact/")
         privacy = self.client.get("/privacy/", HTTP_ACCEPT_LANGUAGE="it")
@@ -274,10 +297,37 @@ class CorePagesSmokeTests(TestCase):
     def test_key_pages_return_200(self):
         for name in [
             "home",
-            "gadly_products_en",
             "drose_awakening_privacy",
             "drose_awakening_contact",
         ]:
             with self.subTest(url_name=name):
                 response = self.client.get(reverse(name))
                 self.assertEqual(response.status_code, 200)
+        product = self.client.get(
+            reverse("gadly_product_en", kwargs={"slug": "giornata-sotto-controllo"})
+        )
+        self.assertEqual(product.status_code, 200)
+        hub = self.client.get(reverse("gadly_products_en"))
+        self.assertEqual(hub.status_code, 302)
+
+
+@override_settings(
+    AUTH_THROTTLE_GADLY_INTEREST_EMAIL_LIMIT=2,
+    AUTH_THROTTLE_GADLY_INTEREST_IP_LIMIT=5,
+    AUTH_THROTTLE_GADLY_INTEREST_WINDOW_SECONDS=900,
+)
+class GadlyInterestThrottleTests(TestCase):
+    @patch("tools.gadly_mail.send_interest_email", return_value=True)
+    def test_interest_email_throttled_per_address(self, send_mail):
+        url = reverse("gadly_product_en", kwargs={"slug": "giornata-sotto-controllo"})
+        for _ in range(2):
+            res = self.client.post(url, {"email": "limit@example.com"})
+            self.assertEqual(res.status_code, 302)
+            self.assertIn("/interest/", res["Location"])
+        self.assertEqual(send_mail.call_count, 2)
+
+        # Third attempt: still confirms, but no extra email.
+        res = self.client.post(url, {"email": "limit@example.com"})
+        self.assertEqual(res.status_code, 302)
+        self.assertIn("/interest/", res["Location"])
+        self.assertEqual(send_mail.call_count, 2)

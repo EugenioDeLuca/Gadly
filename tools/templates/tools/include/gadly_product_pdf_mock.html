@@ -1,0 +1,244 @@
+{% load i18n %}
+{# Card interattiva: progressione della giornata (partenza → focus → chiusura). #}
+<div class="da-product-pdf-mock" data-da-mock-deck>
+  <div class="da-product-pdf-mock__glow"></div>
+  <div class="da-product-pdf-mock__device">
+    <div class="da-product-pdf-mock__chrome">
+      <span class="da-product-pdf-mock__dot"></span>
+      <span class="da-product-pdf-mock__dot"></span>
+      <span class="da-product-pdf-mock__dot"></span>
+      <span class="da-product-pdf-mock__win">{{ product.name }}</span>
+    </div>
+    <div class="da-product-pdf-mock__app">
+      <div class="da-product-pdf-mock__promise">
+        <span class="da-product-pdf-mock__brand">Gadly</span>
+        <p class="da-product-pdf-mock__promise-line" data-da-mock-caption>{% trans "Morning · pick 3 things" %}</p>
+      </div>
+
+      <div class="da-product-pdf-mock__views" data-da-mock-views>
+        {# 1 — Partenza #}
+        <div class="da-product-pdf-mock__view is-active" data-da-mock-view="0" data-da-mock-caption-text="{% trans 'Morning · pick 3 things' %}">
+          <div class="da-product-pdf-mock__panel da-product-pdf-mock__panel--start">
+            <div class="da-product-pdf-mock__panel-head">
+              <span class="da-product-pdf-mock__section">{% trans "Kickoff" %}</span>
+              <span class="da-product-pdf-mock__badge">0 / 3</span>
+            </div>
+            <div class="da-product-pdf-mock__meta">
+              <span>{% trans "Wednesday" %}</span>
+              <span>{% trans "Day open" %}</span>
+            </div>
+            <div class="da-product-pdf-mock__phase">
+              <span class="da-product-pdf-mock__phase-step is-on">1</span>
+              <span class="da-product-pdf-mock__phase-line"></span>
+              <span class="da-product-pdf-mock__phase-step">2</span>
+              <span class="da-product-pdf-mock__phase-line"></span>
+              <span class="da-product-pdf-mock__phase-step">3</span>
+            </div>
+            <div class="da-product-pdf-mock__block" aria-hidden="true">
+              <span class="da-product-pdf-mock__chip da-product-pdf-mock__chip--warm">AM</span>
+              <span class="da-product-pdf-mock__chip">Focus</span>
+              <span class="da-product-pdf-mock__chip">PM</span>
+            </div>
+            <div class="da-product-pdf-mock__start-meter" aria-hidden="true">
+              <div class="da-product-pdf-mock__start-meter-top">
+                <span>{% trans "Focus today" %}</span>
+                <span>0:00 / 45:00</span>
+              </div>
+              <div class="da-product-pdf-mock__progress da-product-pdf-mock__progress--empty">
+                <span class="da-product-pdf-mock__progress-fill da-product-pdf-mock__progress-fill--empty"></span>
+              </div>
+            </div>
+            <div class="da-product-pdf-mock__checklist">
+              <div class="da-product-pdf-mock__task is-active">
+                <span class="da-product-pdf-mock__checkoff"></span>
+                <span class="da-product-pdf-mock__task-text">{% trans "10am brief" %}<span class="da-product-pdf-mock__tag">{% trans "now" %}</span><span class="da-product-pdf-mock__caret"></span></span>
+              </div>
+              <div class="da-product-pdf-mock__task">
+                <span class="da-product-pdf-mock__checkoff"></span>
+                <span class="da-product-pdf-mock__task-text">{% trans "Focus 45 min" %}<span class="da-product-pdf-mock__tag">{% trans "later" %}</span></span>
+              </div>
+              <div class="da-product-pdf-mock__task">
+                <span class="da-product-pdf-mock__checkoff"></span>
+                <span class="da-product-pdf-mock__task-text">{% trans "Three key replies" %}<span class="da-product-pdf-mock__tag">{% trans "eve" %}</span></span>
+              </div>
+            </div>
+            <div class="da-product-pdf-mock__note">{% trans "Off-list → stays out until tomorrow" %}</div>
+            <div class="da-product-pdf-mock__weekstrip" aria-hidden="true">
+              <span></span><span></span><span class="is-on"></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+
+        {# 2 — In corso #}
+        <div class="da-product-pdf-mock__view" data-da-mock-view="1" data-da-mock-caption-text="{% trans 'Day · one protected block' %}" hidden>
+          <div class="da-product-pdf-mock__panel da-product-pdf-mock__panel--focus-hero">
+            <div class="da-product-pdf-mock__panel-head">
+              <span class="da-product-pdf-mock__section">{% trans "Underway" %}</span>
+              <span class="da-product-pdf-mock__badge">1 / 3</span>
+            </div>
+            <div class="da-product-pdf-mock__meta">
+              <span>{% trans "Protected block" %}</span>
+              <span>{% trans "left 20:42" %}</span>
+            </div>
+            <div class="da-product-pdf-mock__phase">
+              <span class="da-product-pdf-mock__phase-step is-done">1</span>
+              <span class="da-product-pdf-mock__phase-line is-on"></span>
+              <span class="da-product-pdf-mock__phase-step is-on">2</span>
+              <span class="da-product-pdf-mock__phase-line"></span>
+              <span class="da-product-pdf-mock__phase-step">3</span>
+            </div>
+            <div class="da-product-pdf-mock__block" aria-hidden="true">
+              <span class="da-product-pdf-mock__chip">AM</span>
+              <span class="da-product-pdf-mock__chip da-product-pdf-mock__chip--lit">Focus</span>
+              <span class="da-product-pdf-mock__chip">PM</span>
+            </div>
+            <p class="da-product-pdf-mock__focus-label">{% trans "Protected focus" %}</p>
+            <p class="da-product-pdf-mock__focus-time">24:18</p>
+            <div class="da-product-pdf-mock__progress" aria-hidden="true">
+              <span class="da-product-pdf-mock__progress-fill"></span>
+            </div>
+            <div class="da-product-pdf-mock__guards" aria-hidden="true">
+              <span class="is-on">{% trans "Silent" %}</span>
+              <span class="is-on">{% trans "No mail" %}</span>
+              <span>{% trans "Chat later" %}</span>
+            </div>
+            <div class="da-product-pdf-mock__checklist">
+              <div class="da-product-pdf-mock__task is-done">
+                <span class="da-product-pdf-mock__checkon"></span>
+                <span class="da-product-pdf-mock__task-text">{% trans "10am brief" %}<span class="da-product-pdf-mock__tag">{% trans "done" %}</span></span>
+              </div>
+              <div class="da-product-pdf-mock__task is-active">
+                <span class="da-product-pdf-mock__checkoff"></span>
+                <span class="da-product-pdf-mock__task-text">{% trans "Focus 45 min" %}<span class="da-product-pdf-mock__tag">{% trans "now" %}</span><span class="da-product-pdf-mock__caret"></span></span>
+              </div>
+              <div class="da-product-pdf-mock__task">
+                <span class="da-product-pdf-mock__checkoff"></span>
+                <span class="da-product-pdf-mock__task-text">{% trans "Three key replies" %}<span class="da-product-pdf-mock__tag">{% trans "later" %}</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {# 3 — Arrivo / chiusura #}
+        <div class="da-product-pdf-mock__view" data-da-mock-view="2" data-da-mock-caption-text="{% trans 'Evening · close and restart' %}" hidden>
+          <div class="da-product-pdf-mock__panel da-product-pdf-mock__panel--close">
+            <div class="da-product-pdf-mock__panel-head">
+              <span class="da-product-pdf-mock__section">{% trans "Arrival" %}</span>
+              <span class="da-product-pdf-mock__badge">3 / 3</span>
+            </div>
+            <div class="da-product-pdf-mock__meta">
+              <span>{% trans "Evening" %}</span>
+              <span>{% trans "Ready to close" %}</span>
+            </div>
+            <div class="da-product-pdf-mock__phase">
+              <span class="da-product-pdf-mock__phase-step is-done">1</span>
+              <span class="da-product-pdf-mock__phase-line is-on"></span>
+              <span class="da-product-pdf-mock__phase-step is-done">2</span>
+              <span class="da-product-pdf-mock__phase-line is-on"></span>
+              <span class="da-product-pdf-mock__phase-step is-on">3</span>
+            </div>
+            <div class="da-product-pdf-mock__block" aria-hidden="true">
+              <span class="da-product-pdf-mock__chip">AM</span>
+              <span class="da-product-pdf-mock__chip">Focus</span>
+              <span class="da-product-pdf-mock__chip da-product-pdf-mock__chip--done">PM</span>
+            </div>
+            <div class="da-product-pdf-mock__stats" aria-hidden="true">
+              <span><strong>45</strong> {% trans "min focus" %}</span>
+              <span><strong>3</strong> {% trans "priorities" %}</span>
+              <span><strong>0</strong> {% trans "pending" %}</span>
+            </div>
+            <div class="da-product-pdf-mock__checklist da-product-pdf-mock__checklist--close">
+              <div class="da-product-pdf-mock__task is-done">
+                <span class="da-product-pdf-mock__checkon"></span>
+                <span class="da-product-pdf-mock__task-text">{% trans "10am brief" %}</span>
+              </div>
+              <div class="da-product-pdf-mock__task is-done">
+                <span class="da-product-pdf-mock__checkon"></span>
+                <span class="da-product-pdf-mock__task-text">{% trans "Focus 45 min" %}</span>
+              </div>
+              <div class="da-product-pdf-mock__task is-done">
+                <span class="da-product-pdf-mock__checkon"></span>
+                <span class="da-product-pdf-mock__task-text">{% trans "Three key replies" %}</span>
+              </div>
+            </div>
+            <div class="da-product-pdf-mock__tomorrow">{% trans "Tomorrow: only what earns a place" %}</div>
+            <span class="da-product-pdf-mock__cta-mini da-product-pdf-mock__cta-mini--block">{% trans "Close day" %}</span>
+          </div>
+        </div>
+      </div>
+      {# Sync slide da sessionStorage prima del paint (niente flash slide 0 al hard refresh) #}
+      <script>
+      (function () {
+        var deck = document.currentScript && document.currentScript.closest
+          ? document.currentScript.closest("[data-da-mock-deck]")
+          : null;
+        if (!deck) return;
+        var views = deck.querySelectorAll("[data-da-mock-view]");
+        if (!views.length) {
+          deck.setAttribute("data-da-mock-ready", "1");
+          return;
+        }
+        var decks = document.querySelectorAll("[data-da-mock-deck]");
+        var deckIndex = 0;
+        for (var d = 0; d < decks.length; d++) {
+          if (decks[d] === deck) { deckIndex = d; break; }
+        }
+        var n = 0;
+        try {
+          var raw = sessionStorage.getItem("da-gadly-mock-view:" + deckIndex);
+          if (raw != null) {
+            var parsed = parseInt(raw, 10);
+            if (!isNaN(parsed) && parsed >= 0 && parsed < views.length) n = parsed;
+          }
+        } catch (e) {}
+        var caption = deck.querySelector("[data-da-mock-caption]");
+        var dots = deck.querySelectorAll("[data-da-mock-dot]");
+        for (var i = 0; i < views.length; i++) {
+          var on = i === n;
+          views[i].classList.toggle("is-active", on);
+          if (on) {
+            views[i].removeAttribute("hidden");
+            views[i].setAttribute("aria-hidden", "false");
+          } else {
+            views[i].setAttribute("hidden", "");
+            views[i].setAttribute("aria-hidden", "true");
+          }
+        }
+        for (var j = 0; j < dots.length; j++) {
+          var don = j === n;
+          dots[j].classList.toggle("is-on", don);
+          dots[j].setAttribute("aria-current", don ? "true" : "false");
+        }
+        if (caption && views[n]) {
+          var text = views[n].getAttribute("data-da-mock-caption-text") || "";
+          if (text) caption.textContent = text;
+        }
+        deck.setAttribute("data-da-mock-ready", "1");
+      })();
+      </script>
+
+      <div class="da-product-pdf-mock__nav" data-da-mock-nav>
+        <button type="button" class="da-product-pdf-mock__nav-btn" data-da-mock-prev aria-label="{% trans 'Previous' %}">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+            <path d="M15.5 4.5L8 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="da-product-pdf-mock__nav-dots" role="tablist" aria-label="{% trans 'Day progress' %}">
+          <button type="button" class="da-product-pdf-mock__nav-dot is-on" data-da-mock-dot="0" aria-label="{% trans 'Start' %}" aria-current="true"></button>
+          <button type="button" class="da-product-pdf-mock__nav-dot" data-da-mock-dot="1" aria-label="{% trans 'In progress' %}" aria-current="false"></button>
+          <button type="button" class="da-product-pdf-mock__nav-dot" data-da-mock-dot="2" aria-label="{% trans 'Done' %}" aria-current="false"></button>
+        </div>
+        <button type="button" class="da-product-pdf-mock__nav-btn" data-da-mock-next aria-label="{% trans 'Next' %}">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+            <path d="M8.5 4.5L16 12l-7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      {% if show_kit_back %}
+      <p class="da-product-pdf-mock__back">
+        <a href="{% url product_url_name slug=product.slug %}">{% trans "Back to tool" %}</a>
+      </p>
+      {% endif %}
+    </div>
+  </div>
+</div>

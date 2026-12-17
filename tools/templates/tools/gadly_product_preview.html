@@ -8,201 +8,24 @@
   <meta name="description" content="{% blocktrans with name=product.name %}Short preview of {{ name }}.{% endblocktrans %}">
 
   {% include "tools/include/drose_fonts_boot.html" %}
-  <link rel="stylesheet" href="{% static 'tools/css/drose-awakening.css' %}?v=1059">
+  <link rel="stylesheet" href="{% static 'tools/css/drose-awakening.css' %}?v=1218">
 </head>
-<body class="drose-awake da-doc-page da-doc-page--privacy da-checkout-page da-preview-page"{% if product.category_key %} data-da-wm-cat="{{ product.category_key }}"{% endif %}>
+<body class="drose-awake da-doc-page da-doc-page--privacy da-checkout-page da-preview-page da-preview-page--kit"{% if product.category_key %} data-da-wm-cat="{{ product.category_key }}"{% endif %}>
   <div class="da-wrap da-wrap--short">
     <div class="da-panel da-panel--doc">
       {% include "tools/include/drose_awakening_nav.html" %}
 
-      <div class="da-preview-browser" data-da-preview-deck data-da-preview-slug="{{ product.slug }}">
-        <div class="da-preview-shell">
-          <div class="da-preview-shell__body">
-            <div class="da-checkout-hero">
-              <p class="da-checkout-cat{% if product.category_key %} da-checkout-cat--{{ product.category_key }}{% endif %}">{% trans "Preview" %}</p>
-              <h1>{{ product.name }}</h1>
-              {% if preview_blurb_lines %}
-              <p class="da-preview-hero__desc da-privacy-split">
-                {% for line in preview_blurb_lines %}<span>{{ line }}</span>{% endfor %}
-              </p>
-              {% elif product.blurb %}
-              <p class="da-preview-hero__desc">{{ product.blurb }}</p>
-              {% endif %}
-            </div>
-
-            <div class="da-preview-deck__viewport">
-              <div class="da-preview-window__chrome" role="tablist" aria-label="{% trans 'Slide position' %}">
-                <button type="button" class="da-preview-window__dot" data-da-preview-chrome-dot="0" aria-label="{% blocktrans with n=1 %}Slide {{ n }}{% endblocktrans %}"></button>
-                <button type="button" class="da-preview-window__dot" data-da-preview-chrome-dot="1" aria-label="{% blocktrans with n=2 %}Slide {{ n }}{% endblocktrans %}"></button>
-                <button type="button" class="da-preview-window__dot" data-da-preview-chrome-dot="2" aria-label="{% blocktrans with n=3 %}Slide {{ n }}{% endblocktrans %}"></button>
-              </div>
-              <div class="da-preview-window__stage">
-              {% for slide in preview_slides %}
-              <article
-                class="da-preview-slide{% if slide.kind == 'pack' %} da-preview-slide--pack{% endif %}{% if forloop.first %} is-active{% endif %}"
-                data-da-preview-slide
-                aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
-              >
-                {% if slide.visual %}{% include "tools/include/gadly_preview_visual.html" with visual=slide.visual %}{% endif %}
-                {% if slide.kicker %}<p class="da-preview-slide__kicker">{{ slide.kicker }}</p>{% endif %}
-                {% if slide.title %}<p class="da-preview-slide__title">{{ slide.title }}</p>{% endif %}
-                {% if slide.body_lines %}
-                <p class="da-preview-slide__body da-preview-slide__body--split">
-                  {% for line in slide.body_lines %}<span>{{ line }}</span>{% endfor %}
-                </p>
-                {% elif slide.body %}<p class="da-preview-slide__body">{{ slide.body }}</p>{% endif %}
-                {% if slide.kind == "pack" and slide.cards %}
-                <div class="da-preview-pack da-preview-pack--n{{ slide.cards|length }}" aria-hidden="true">
-                  {% for card in slide.cards %}
-                  <div class="da-preview-mini{% if forloop.counter0 == 1 %} da-preview-mini--b{% elif forloop.counter0 == 2 %} da-preview-mini--c{% elif forloop.counter0 == 3 %} da-preview-mini--d{% elif forloop.counter0 == 4 %} da-preview-mini--e{% else %} da-preview-mini--a{% endif %}">
-                    <div class="da-preview-mini__chrome">
-                      <span></span><span></span><span></span>
-                    </div>
-                    <div class="da-preview-mini__body">
-                      {% include "tools/include/gadly_preview_icon.html" with icon=card.icon %}
-                    </div>
-                    <p class="da-preview-mini__label">{{ card.title }}</p>
-                  </div>
-                  {% endfor %}
-                </div>
-                {% endif %}
-              </article>
-              {% endfor %}
-              </div>
-            </div>
-
-            <div class="da-preview-cta">
-              <div class="da-product-brochure__cta-wrap">
-                <p class="da-product-brochure__cta">
-                  <a class="da-privacy-foot__link" href="{% url product_checkout_url_name slug=product.slug %}">{% blocktrans with price=product.price_label %}Preorder - {{ price }}{% endblocktrans %}</a>
-                </p>
-              </div>
-              <p class="da-preview-back">
-                <a href="{% url product_url_name slug=product.slug %}">{% trans "Back to tool" %}</a>
-              </p>
-            </div>
+      <div class="da-kit-screen">
+        <div class="da-kit-screen__stage">
+          <div class="da-kit-screen__fit">
+            {% include "tools/include/gadly_product_pdf_mock.html" with product=product show_kit_back=True %}
           </div>
         </div>
-
-        {% if preview_slides|length > 1 %}
-        <div class="da-product-arrows" aria-label="{% trans 'Browse preview' %}">
-          <button type="button" class="da-product-arrow" data-da-preview-prev aria-label="{% trans 'Previous slide' %}">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-              <path d="M15.5 4.5L8 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <div class="da-product-dots" role="tablist" aria-label="{% trans 'Slide position' %}">
-            {% for slide in preview_slides %}
-            <button
-              type="button"
-              class="da-product-dot{% if forloop.first %} is-active{% endif %}"
-              data-da-preview-dot="{{ forloop.counter0 }}"
-              aria-label="{% blocktrans with n=forloop.counter %}Slide {{ n }}{% endblocktrans %}"
-              aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
-            ></button>
-            {% endfor %}
-          </div>
-          <button type="button" class="da-product-arrow" data-da-preview-next aria-label="{% trans 'Next slide' %}">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-              <path d="M8.5 4.5L16 12l-7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-        </div>
-        {% endif %}
       </div>
 
       {% include "tools/include/drose_awakening_footer.html" %}
     </div>
   </div>
-  <script>
-  (function () {
-    var deck = document.querySelector("[data-da-preview-deck]");
-    if (!deck) return;
-    var slides = Array.prototype.slice.call(deck.querySelectorAll("[data-da-preview-slide]"));
-    if (slides.length < 2) return;
-    var dots = Array.prototype.slice.call(deck.querySelectorAll("[data-da-preview-dot]"));
-    var chromeDots = Array.prototype.slice.call(deck.querySelectorAll("[data-da-preview-chrome-dot]"));
-    var prev = deck.querySelector("[data-da-preview-prev]");
-    var next = deck.querySelector("[data-da-preview-next]");
-    var storageKey = "da-preview-slide:" + (deck.getAttribute("data-da-preview-slug") || location.pathname);
-    var i = 0;
-
-    function isReload() {
-      try {
-        var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
-        if (nav && nav.type) return nav.type === "reload";
-      } catch (err) {}
-      try {
-        return performance.navigation && performance.navigation.type === 1;
-      } catch (err2) {}
-      return false;
-    }
-
-    function readSaved() {
-      try {
-        var n = parseInt(sessionStorage.getItem(storageKey), 10);
-        if (!isNaN(n) && n >= 0 && n < slides.length) return n;
-      } catch (err) {}
-      return 0;
-    }
-
-    function persist() {
-      try {
-        sessionStorage.setItem(storageKey, String(i));
-      } catch (err) {}
-    }
-
-    function show(n, opts) {
-      var silent = opts && opts.silent;
-      var nextIndex = (n + slides.length) % slides.length;
-      if (!silent && nextIndex === i) return;
-      i = nextIndex;
-      slides.forEach(function (slide, idx) {
-        var on = idx === i;
-        slide.classList.toggle("is-active", on);
-        slide.classList.remove("is-entering");
-        slide.setAttribute("aria-hidden", on ? "false" : "true");
-      });
-      var active = slides[i];
-      if (active && !silent) {
-        void active.offsetWidth;
-        active.classList.add("is-entering");
-      }
-      dots.forEach(function (dot, idx) {
-        var on = idx === i;
-        dot.classList.toggle("is-active", on);
-        dot.setAttribute("aria-current", on ? "true" : "false");
-      });
-      chromeDots.forEach(function (dot, idx) {
-        var on = idx === i;
-        dot.classList.toggle("is-lit", on);
-        dot.setAttribute("aria-current", on ? "true" : "false");
-      });
-      persist();
-    }
-
-    /* Entrando da prodotto: sempre slide 1. Solo al refresh resta dove eri. */
-    show(isReload() ? readSaved() : 0, { silent: true });
-
-    if (prev) prev.addEventListener("click", function () { show(i - 1); });
-    if (next) next.addEventListener("click", function () { show(i + 1); });
-    dots.forEach(function (dot) {
-      dot.addEventListener("click", function () {
-        var raw = parseInt(dot.getAttribute("data-da-preview-dot"), 10);
-        if (!isNaN(raw)) show(raw);
-      });
-    });
-    chromeDots.forEach(function (dot) {
-      dot.addEventListener("click", function () {
-        var raw = parseInt(dot.getAttribute("data-da-preview-chrome-dot"), 10);
-        if (!isNaN(raw)) show(raw);
-      });
-    });
-    document.addEventListener("keydown", function (ev) {
-      if (ev.key === "ArrowLeft") show(i - 1);
-      if (ev.key === "ArrowRight") show(i + 1);
-    });
-  })();
-  </script>
+  <script src="{% static 'tools/js/gadly-products.js' %}?v=59" defer></script>
 </body>
 </html>
