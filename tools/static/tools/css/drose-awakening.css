@@ -2767,7 +2767,7 @@ body.da-checkout-page .da-checkout-kit-prose {
   text-wrap: pretty;
 }
 
-/* Desktop: mock + copy allineati in alto, blocco centrato nel viewport */
+/* Desktop: card + descrizione centrate tra loro (un blocco, non top-allineate) */
 @media (min-width: 901px) {
   body.da-doc-page--products-browser .da-product-rail {
     background: transparent;
@@ -2781,7 +2781,7 @@ body.da-checkout-page .da-checkout-kit-prose {
   body.da-doc-page--products-browser .da-product-slide__inner {
     display: grid;
     grid-template-columns: minmax(18rem, 1.05fr) minmax(18rem, 1fr);
-    align-items: start;
+    align-items: center;
     justify-items: stretch;
     column-gap: clamp(1.75rem, 3.8vw, 3.25rem);
     width: min(68rem, 100%);
@@ -2795,9 +2795,9 @@ body.da-checkout-page .da-checkout-kit-prose {
 
   body.da-doc-page--products-browser .da-product-slide__stage {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
-    align-self: start;
+    align-self: center;
     grid-column: 1;
     grid-row: 1;
     min-height: 0;
@@ -4183,7 +4183,7 @@ body.da-checkout-page .da-product-pdf-mock {
     }
   }
 
-/* Desktop: colonna copy a destra del mock (stessa quota top della card) */
+/* Desktop: colonna copy a destra del mock (centro verticale con la card) */
 @media (min-width: 901px) {
   body.da-doc-page--products-browser .da-product-slide__copy {
     display: flex;
@@ -4197,9 +4197,8 @@ body.da-checkout-page .da-product-pdf-mock {
     width: 100%;
     grid-column: 2;
     grid-row: 1;
-    align-self: start;
-    /* Compensa la rotazione del mock: altrimenti il chrome “sale” di ~8px rispetto al badge */
-    margin-top: -0.5rem;
+    align-self: center;
+    margin-top: 0;
     overflow: visible;
     scrollbar-width: none;
     text-align: left;
