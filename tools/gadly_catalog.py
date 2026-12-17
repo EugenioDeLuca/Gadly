@@ -340,14 +340,12 @@ PRODUCTS: list[dict] = [
 
 
 def _no_orphan_line(text: str, tail: int = 2) -> str:
-    """Keep the last words together so EN wrap doesn’t leave one word alone."""
+    """Keep the last words together so wrap doesn’t leave one word alone."""
     text = (text or "").strip()
     if not text:
         return text
-    # Già con NBSP manuali (es. blurb IT bilanciati): non ritoccare
-    if "\u00a0" in text:
-        return text
-    words = text.split(" ")
+    # Se ci sono già NBSP, rinforza comunque la coda (ultime `tail` parole)
+    words = [w for w in text.replace("\u00a0", " ").split(" ") if w]
     if len(words) <= tail:
         return "\u00a0".join(words)
     return " ".join(words[:-tail]) + "\u00a0" + "\u00a0".join(words[-tail:])

@@ -1024,11 +1024,11 @@ msgstr "Sempre occupato. Sempre indietro."
 #: .\tools\gadly_catalog.py:42
 #: .\tools\templates\tools\drose_awakening_landing.html:25
 msgid "Priorities get lost in the noise."
-msgstr "Le priorità si perdono nel rumore."
+msgstr "Le priorità spariscono nel rumore."
 
 #: .\tools\gadly_catalog.py:43
 msgid "One clear method. A day you can finally close."
-msgstr "Un metodo chiaro. Una giornata che finalmente si chiude."
+msgstr "Un metodo chiaro. Una giornata che si chiude."
 
 #: .\tools\gadly_catalog.py:48
 msgid "Interactive kit"

@@ -2623,8 +2623,8 @@ body.da-doc-page--products-browser .da-product-brochure__desc.da-privacy-split {
 body.da-doc-page--products-browser .da-product-brochure__desc.da-privacy-split > span {
   display: block;
   max-width: 100%;
-  /* Le code restano unite via NBSP in catalogo; niente pretty qui */
-  text-wrap: unset;
+  /* Balance + NBSP in catalogo: niente coda con una sola parola */
+  text-wrap: balance;
 }
 
 body.da-doc-page--products-browser .da-product-brochure__box {
@@ -4278,7 +4278,7 @@ body.da-checkout-page .da-product-pdf-mock {
     white-space: normal;
     max-width: 100%;
     overflow: visible;
-    text-wrap: pretty;
+    text-wrap: balance;
     text-align: left;
   }
 
