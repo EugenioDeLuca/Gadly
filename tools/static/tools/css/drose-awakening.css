@@ -7721,10 +7721,9 @@ body.da-preview-page--kit .da-bg-watermark {
     border-radius: 0.65rem;
     overflow: hidden;
     background: #fff;
-    /* Bordo completo (anche sotto): 1px su tutti i lati */
-    box-shadow:
-      0 0 0 1px rgba(20, 55, 82, 0.14),
-      0 10px 24px rgba(20, 55, 82, 0.08);
+    /* Solo bordo netto: niente ombra/patina grigia intorno */
+    border: 1px solid rgba(20, 55, 82, 0.14);
+    box-shadow: none;
   }
 
   body.da-preview-page--kit .da-product-pdf-mock__app {
