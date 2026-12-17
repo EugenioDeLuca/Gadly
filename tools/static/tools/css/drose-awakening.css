@@ -1302,9 +1302,8 @@ body.da-doc-page--contact .da-brand-tagline {
   border-radius: 0.4rem;
   background: linear-gradient(145deg, #0d2436 0%, #143752 48%, #1a4060 100%);
   color: #fff;
-  box-shadow:
-    0 12px 28px rgba(8, 28, 48, 0.38),
-    0 1px 0 rgba(255, 255, 255, 0.08) inset;
+  /* Niente ombra/patina grigia intorno al banner */
+  box-shadow: none;
   font-family: var(--font-brand);
   /* Evita morph a scatti (due fasi) su minimize/expand */
   transition: none !important;
