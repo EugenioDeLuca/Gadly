@@ -372,7 +372,7 @@ else:
     EMAIL_HOST_USER = _email_user_raw or 'apikey'
     EMAIL_HOST_PASSWORD = _email_pass_raw or _sendgrid_key_raw
     EMAIL_TIMEOUT = int((os.environ.get('EMAIL_TIMEOUT') or '20').strip() or '20')
-DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'Gadly Support <contact@gadly.it>')
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'Gadly Support <info@gadly.it>')
 DROSE_QUOTE_EMAIL = (os.environ.get('DROSE_QUOTE_EMAIL') or '').strip()
 try:
     DROSE_QUOTE_TRASH_RETENTION_DAYS = max(

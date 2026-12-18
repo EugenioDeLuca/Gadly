@@ -331,3 +331,26 @@ class GadlyInterestThrottleTests(TestCase):
         self.assertEqual(res.status_code, 302)
         self.assertIn("/interest/", res["Location"])
         self.assertEqual(send_mail.call_count, 2)
+
+    @patch("tools.gadly_mail.send_interest_email", return_value=False)
+    def test_interest_is_saved_even_if_email_fails(self, send_mail):
+        from django.contrib.auth import get_user_model
+        from tools.models import GadlyProductPass
+
+        url = reverse("gadly_product_en", kwargs={"slug": "giornata-sotto-controllo"})
+        res = self.client.post(url, {"email": "seen@example.com"})
+        self.assertEqual(res.status_code, 302)
+        self.assertTrue(
+            GadlyProductPass.objects.filter(
+                email="seen@example.com",
+                product_slug="giornata-sotto-controllo",
+            ).exists()
+        )
+
+        User = get_user_model()
+        ops = User.objects.create_superuser("ops", "ops@gadly.it", "pass-ops-123")
+        self.client.force_login(ops)
+        admin_list = self.client.get("/admin/tools/gadlyproductpass/")
+        self.assertEqual(admin_list.status_code, 200)
+        self.assertContains(admin_list, "seen@example.com")
+        self.assertContains(admin_list, "giornata-sotto-controllo")

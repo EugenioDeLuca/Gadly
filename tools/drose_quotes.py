@@ -22,7 +22,7 @@ def _staff_inbox() -> str:
     raw = (getattr(settings, "DROSE_QUOTE_EMAIL", "") or "").strip()
     if raw:
         return raw
-    from_email = getattr(settings, "DEFAULT_FROM_EMAIL", "contact@gadly.it")
+    from_email = getattr(settings, "DEFAULT_FROM_EMAIL", "info@gadly.it")
     if "<" in from_email:
         return from_email.split("<")[-1].rstrip(">").strip()
     return from_email

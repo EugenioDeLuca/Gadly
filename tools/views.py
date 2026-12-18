@@ -108,7 +108,7 @@ def _send_via_sendgrid_api(from_email, to_email, subject, plain_message, html_me
     if not api_key:
         return False
     name, email_addr = parseaddr(from_email or "")
-    sender_email = (email_addr or "").strip() or "contact@gadly.it"
+    sender_email = (email_addr or "").strip() or "info@gadly.it"
     sender_name = (name or "").strip() or "Gadly Support"
     payload = {
         "personalizations": [{"to": [{"email": to_email}]}],

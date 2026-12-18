@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 
 def _from_email() -> str:
-    return getattr(settings, "DEFAULT_FROM_EMAIL", None) or "Gadly Support <contact@gadly.it>"
+    return getattr(settings, "DEFAULT_FROM_EMAIL", None) or "Gadly Support <info@gadly.it>"
 
 
 def _absolute(request, path: str) -> str:
